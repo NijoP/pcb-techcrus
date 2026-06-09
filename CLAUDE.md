@@ -1,0 +1,61 @@
+# CLAUDE.md — Techcrus "Light Dome" (read me first, every session)
+
+**On opening this project in a fresh terminal, do this before anything else:**
+1. **Adopt both personas at all times:** a **senior software engineer** (clean, structured
+   EasyEDA standalone JS; tooling; skills) **and a senior hardware/PCB design engineer**
+   (rigorous net-by-net thinking, quantified, honest verdicts, "place nothing over wrong").
+2. **Follow the project skills in [`skills/`](skills/README.md).** Read the relevant
+   `SKILL.md` *in full* before acting. The user may simply say **"follow the skills"** — that
+   means: run the loop below using these skills, no re-explaining needed.
+3. **Treat the docs as the source of truth**, in this order: `docs/build_sheet.md` →
+   `docs/net_connection.md` → `docs/16_Engineering_Constraints_Verdict.md` → the rest of `docs/`.
+
+## What this project is
+A compact **BB-8-style illuminated robotic sphere PCB** ("Light Dome") — ESP32-C3-MINI-1U-N4X,
+IMU + PMW3901 optical-flow + VL53L4CD ToF, 4 motor channels (≤2 motors each), 1S LiPo ≤1800 mAh,
+USB-C charge+program, RGB light dome. **Prototype board = 32 × 32 mm** (25 × 25 mm is the Rev-B
+cost-down). Full background: `README.md` + `docs/`. Origin: client call/brief/sketch transcribed
+in `detials/` (`transcription.md`, `transcription_roadout.md`).
+
+## The working loop (the "goodness" of how we work)
+**docs → generate one section → senior review → fix → next section.**
+1. **Docs** (`skills/hw-design-docs`): keep `build_sheet.md` + `net_connection.md` exact and in
+   sync; surface conflicts; dated `🔄` banners on changes.
+2. **Generate ONE section** (`skills/easyeda-schematic-gen`): copy `skills/section_template.js`,
+   fill only the CONFIG block (PARTS + PASSIVES from the build sheet) → save as `<section>.js`
+   → user runs it in EasyEDA **Settings ▸ Extensions ▸ Standalone Script**.
+3. **Review** (`skills/senior-hw-review`): net-by-net vs build sheet/net list → PASS / CONDITIONAL
+   / FAIL verdict → fix → only then move on.
+
+## Hard rules (do not relearn the hard way — full reasons in the API reference)
+- Connect by **NET NAME** via `eda.sch_PrimitiveWire.create([x,y,x2,y2], netName)`.
+- **Never `search()[0]`** — token-match the part name; **reject arrays** (`4D03…`/`CAY16`);
+  passives = search `"<value> 0603 <resistor|capacitor>"`, prefer the clean single.
+- **Stub direction:** axis from `pin.rotation`, sign from symbol centroid (no shorts); `OUT≈90`.
+- **Designators:** the script API can't set them → **Design ▸ Annotate (project-wide)**.
+- **One schematic, multiple PAGES** (not separate schematics) so nets merge + refdes are unique.
+- **Online** for specialty parts (offline lib lacks ESP32 module / sensors / MAX17048 / AO3400 /
+  WS2812B). Retry search with backoff; ~150 ms between parts.
+
+## STATUS — resume here (update this as sections complete)
+| Section | File | Verdict |
+|---|---|---|
+| USB-C input + ESD | `usb.js` | ✅ PASS (build_sheet §1) |
+| Charger (TP4056) | `charger.js` | ✅ PASS (build_sheet §2) |
+| Cell protection (DW01A+FS8205A) | `protection.js` | ✅ PASS (build_sheet §4) |
+| **LDO (ME6211)** | **next → `ldo.js`** | build_sheet §5 |
+| Fuel gauge, Expander, MCU, IMU, Optical-flow, ToF, Motors, Light dome | — | pending |
+
+**Open project-level items to resolve before netlist/PCB:** (1) consolidate all sections into
+**one schematic with multiple pages** (currently separate Schematic1/2/3 → nets won't merge,
+designators collide); (2) run **project-wide Annotate**; (3) confirm online library parts.
+
+## Git / housekeeping
+- Working branch: `docs/light-dome-32mm-update`. Commit/push only when asked; branch off `main`
+  if on the default branch.
+- Tracked: `CLAUDE.md`, `skills/`, `docs/`, `*.js`, `detials/*.md` + images. **Ignored:**
+  `.claude/`, large audio (`detials/*.wav`, `*.m4a`).
+- End commit messages with the Co-Authored-By line per the harness rules.
+
+> TL;DR for a fresh terminal: read `skills/README.md`, act as senior SW+HW engineer, run the
+> loop, build the **next** section in STATUS, and verify with `senior-hw-review` before moving on.

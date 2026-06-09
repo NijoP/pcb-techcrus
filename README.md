@@ -52,6 +52,7 @@ A full **end-to-end net-connection list** for EasyEDA capture is now in [`docs/n
 | 14 | Design Readiness Review | [docs/14_Design_Readiness_Review.md](docs/14_Design_Readiness_Review.md) |
 | 15 | **Net Connection List** (EasyEDA net-label wiring, end-to-end) | [docs/net_connection.md](docs/net_connection.md) |
 | 16 | **Engineering Constraints & Verdict** (senior HW/PCB audit) | [docs/16_Engineering_Constraints_Verdict.md](docs/16_Engineering_Constraints_Verdict.md) |
+| — | **Schematic Build Sheet** (place-and-wire checklist for EasyEDA Pro) | [docs/build_sheet.md](docs/build_sheet.md) |
 
 Diagrams are rendered with Mermaid (viewable directly on GitHub).
 
