@@ -1,9 +1,11 @@
 # 02 — System Architecture
 
-**Project:** Techcrus "Light Dome" · Pre-schematic architecture · 7 June 2026
+**Project:** Techcrus "Light Dome" · Pre-schematic architecture · 7 June 2026 · **Updated 9 June 2026 (client call)**
 **Cross-refs:** [01 Requirements](01_Project_Requirement_Analysis.md) · [03 Component Research](03_Component_Research.md) · [05 Power](05_Power_Architecture.md) · [06 RF](06_RF_Design_Guide.md) · [07 Schematic Plan](07_Schematic_Design_Plan.md) · [08 PCB Plan](08_PCB_Design_Plan.md)
 
-> Architecture follows the governing interpretation in [01 §0](01_Project_Requirement_Analysis.md): a nano-drone-class, IMU+ToF-stabilized, RGB-lit, BLE/Wi-Fi sphere on a single 25×25 mm board.
+> Architecture follows the governing interpretation in [01 §0](01_Project_Requirement_Analysis.md): a nano-drone-class, **IMU + optical-flow + ToF**-stabilized, RGB-lit, BLE/Wi-Fi sphere on a single **~32 × 32 mm** board (prototype; 25 × 25 mm is the Rev-B cost-down target — [16](16_Engineering_Constraints_Verdict.md) C-1).
+
+> **🔄 9 Jun 2026 update:** added **PMW3901 optical-flow** sensor (SPI, exact bottom-centre) alongside the VL53L4CD ToF; battery **≤1800 mAh**; **each motor channel can drive up to 2 motors (≤8 total)**; **ESP32-C3-MINI-1U-N4X confirmed**; power switch is a **true whole-board master latch**. **AF-1 resolved** (§2) — a **PCF8574 I²C GPIO expander (U9)** was added during net-list design to fit 15 GPIO with the IMU interrupt-driven; see [`net_connection.md`](net_connection.md).
 
 ---
 
@@ -15,8 +17,8 @@ flowchart TB
         UC[USB-C U262-161N<br/>VBUS 5V]
         TP[TP4056<br/>1S Charger]
         PR[DW01A + 8205A<br/>Protection]
-        BAT[(1S LiPo 1200mAh)]
-        SW[Soft Power Latch<br/>P-FET load switch]
+        BAT[(1S LiPo ≤1800mAh high-C)]
+        SW[Whole-board Master Latch<br/>P-FET load switch]
         LDO[ME6211<br/>3.3V LDO]
     end
     subgraph CORE[Compute + RF]
@@ -26,13 +28,14 @@ flowchart TB
     end
     subgraph SENSE[Sensors]
         IMU[ICM-42688-P]
-        TOF[VL53L4CD center/down]
+        OF[PMW3901 optical-flow center/down]
+        TOF[VL53L4CD ToF near-center/down]
         FG[MAX17048 Fuel Gauge]
     end
     subgraph ACT[Actuation + Indication]
         Q[4x AO3400A + flyback]
-        M[4x Coreless Motors]
-        RGB[WS2812B]
+        M[up to 8 Coreless Motors<br/>2 per channel]
+        RGB[WS2812B light dome]
     end
     subgraph IO[Test / Expansion]
         HDR[Break-out headers: all GPIO]
@@ -44,9 +47,10 @@ flowchart TB
     VSYS --> LDO --> V33((3.3V))
     VSYS --> Q --> M
     VSYS --> RGB
-    V33 --> MCU & IMU & TOF & FG
+    V33 --> MCU & IMU & OF & TOF & FG
     MCU --- UFL --- ANT
     IMU -. SPI .-> MCU
+    OF -. SPI .-> MCU
     TOF -. I2C .-> MCU
     FG -. I2C .-> MCU
     MCU -. PWM x4 .-> Q
@@ -63,30 +67,32 @@ flowchart TB
 |-----------|---------------------|------------------|-----------|-----------|
 | Compute + RF | ESP32-C3-MINI-1U-N4X | — | 3.3 V | [03 §1](03_Component_Research.md) |
 | Inertial sensing | ICM-42688-P | SPI (preferred) or I²C | 3.3 V | [03 §2](03_Component_Research.md) |
+| Optical-flow (X/Y) | **PMW3901** | SPI (shared bus, own CS) + MOTION INT | 3.3 V | [03 §3b](03_Component_Research.md) |
 | Ranging / altitude | VL53L4CD | I²C + GPIO (XSHUT/INT) | 3.3 V | [03 §3](03_Component_Research.md) |
 | Fuel gauge | MAX17048 | I²C + ALRT | 3.3 V (senses VBAT) | [03 §5](03_Component_Research.md) |
 | Charging | TP4056 | STAT GPIO (optional) | VBUS→VBAT | [03 §4](03_Component_Research.md) |
 | Protection | DW01A + 8205A | — | inline VBAT | [05 §10](05_Power_Architecture.md) |
 | Regulation | ME6211-3.3 | EN (from latch) | VSYS→3.3 V | [03 §6](03_Component_Research.md) |
-| Motor drive | 4× AO3400A | 4× PWM (LEDC) | VSYS | [03 §7](03_Component_Research.md) |
+| Motor drive | 4× AO3400A (each drives 1–2 motors) | 4× PWM (LEDC) | VSYS | [03 §7](03_Component_Research.md) |
 | Indication | WS2812B | RMT 1-wire | VSYS (see R-04) | [03 §10](03_Component_Research.md) |
-| Power control | Tactile + soft-latch | GPIO (hold/kill) | VSYS | [07 §9](07_Schematic_Design_Plan.md) |
+| Power control | Tactile + whole-board master latch | HOLD via U9 expander | VSYS | [07 §9](07_Schematic_Design_Plan.md) |
+| GPIO expander | **PCF8574 (U9)** | I²C (0x20) + /INT | 3.3 V | [net_connection.md](net_connection.md) §16 |
 | Test/expansion | 0.05"/0.1" headers or castellations | all spare GPIO | mixed | [09 §1](09_Component_Placement.md) |
 
 ### MCU pin-budget feasibility (ESP32-C3, ~15 usable GPIO)
 | Function | Pins | Notes |
 |----------|------|-------|
-| 4× motor PWM | 4 | LEDC channels |
+| 4× motor PWM | 4 | LEDC channels (each ch = 1–2 motors) |
 | I²C (ToF + fuel gauge) | 2 | shared bus |
-| IMU SPI | 4 | SCLK/MOSI/MISO/CS (or 2 if I²C) |
-| IMU INT | 1 | data-ready |
+| SPI (IMU **+ PMW3901**) | 3 + 2 CS | SCLK/MOSI/MISO shared + 1 CS each |
+| IMU INT + PMW3901 MOTION INT | 2 | data-ready / motion (1 may be polled) |
 | ToF XSHUT + INT | 2 | |
 | WS2812B data | 1 | RMT |
 | Power-latch hold + button sense | 2 | |
 | Charger STAT / fuel-gauge ALRT | 1–2 | |
-| **Subtotal** | **17–18** | **⚠ exceeds ~15 GPIO** |
+| **Subtotal** | **~19–21** | **⚠⚠ now well over ~15 GPIO** |
 
-> **Architectural finding AF-1:** Pin demand slightly exceeds ESP32-C3 GPIO count. Mitigations: put IMU on **I²C** (saves 2–3 pins, shares bus with ToF/fuel-gauge), drop ToF INT (poll), make charger STAT optional. Documented in [07](07_Schematic_Design_Plan.md). This also reduces the "all pins broken out" header count. Confirm scope via [01 OQ-12](01_Project_Requirement_Analysis.md).
+> **Architectural finding AF-1 — RESOLVED (net list, 9 Jun 2026):** Adding the **PMW3901 optical-flow** sensor (SPI) pushed pin demand over the ESP32-C3 GPIO count. **Resolution:** keep **IMU + PMW3901 on a shared SPI bus** (separate CS) with the **IMU interrupt-driven** (real INT pin), and **add a PCF8574 I²C GPIO expander (U9)** that hosts all *slow* lines (HOLD, button-sense, charger STAT, fuel-gauge ALRT, ToF XSHUT/INT, optical-flow MOTION). This yields an **exact 15-GPIO fit** with the IMU staying interrupt-driven — full pin map and net list in [`net_connection.md`](net_connection.md) §1. Confirms the "all pins broken out" header scope via [01 OQ-12](01_Project_Requirement_Analysis.md).
 
 ---
 
@@ -103,7 +109,7 @@ flowchart LR
     VSYS --> LDO[ME6211 3.3V]
     VSYS --> MOTR[Motor rail]
     VSYS --> WS[WS2812B]
-    LDO --> D33[3.3V logic: MCU, IMU, ToF, FG]
+    LDO --> D33[3.3V logic: MCU, IMU, PMW3901, ToF, FG]
 ```
 
 - **Two rails:** `VSYS` (raw battery / USB, 3.0–4.2 V) feeds high-current/noise-tolerant loads (motors, RGB); `3.3 V` (LDO) feeds quiet logic.
@@ -137,18 +143,20 @@ flowchart TB
       TOF[VL53L4CD 0x29]
       FG[MAX17048 0x36]
     end
-    subgraph SPI0[SPI @ up to 24MHz]
-      IMU[ICM-42688-P]
+    subgraph SPI0[SPI @ up to 24MHz - shared bus]
+      IMU[ICM-42688-P · CS1]
+      OF[PMW3901 optical-flow · CS2]
     end
     MCU[ESP32-C3] --- I2C0
     MCU --- SPI0
     IMU -- INT1 data-ready --> MCU
+    OF -- MOTION int --> MCU
     TOF -- XSHUT/GPIO1 --> MCU
 ```
 
-- **IMU on SPI** for low-latency, deterministic data-ready (best for control loops). Fallback to I²C if pin-constrained (AF-1).
+- **IMU + PMW3901 share one SPI bus** (separate CS) for low-latency, deterministic reads (best for control loops). PMW3901 runs SPI ≤2 MHz; IMU ≤24 MHz — set the bus per-transaction. Fallback IMU→I²C if pin-constrained (AF-1).
 - **ToF + fuel gauge share I²C** (distinct addresses, no conflict).
-- ToF mounted **bottom-side, exact board center, facing down** — drives the placement keepout in [09 §3](09_Component_Placement.md).
+- **PMW3901 optical-flow mounted bottom-side, EXACT board center, facing down** (client: "optical flow at the exact centre of the bottom"); **VL53L4CD ToF immediately adjacent, also facing down**. Two optical apertures at centre — drives the placement keepout in [09 §3](09_Component_Placement.md).
 
 ## 6. Motor Driver Architecture
 
@@ -172,7 +180,8 @@ flowchart LR
     M4 -. D4 .- VSYS
 ```
 
-- **Low-side N-MOSFET, one per motor**, gate driven directly by 3.3 V PWM (AO3400A Vgs(th) low enough; gate fully enhanced by ~3.3 V → verify Rds(on) at Vgs=3.3 V, not 4.5 V — see [03 §7](03_Component_Research.md)).
+- **Low-side N-MOSFET, one per channel** (4 channels), gate driven directly by 3.3 V PWM (AO3400A Vgs(th) low enough; gate fully enhanced by ~3.3 V → verify Rds(on) at Vgs=3.3 V, not 4.5 V — see [03 §7](03_Component_Research.md)).
+- **Per client (9 Jun 2026): each channel may drive 1 or 2 paralleled motors** (4 outputs → up to 8 motors). **Size each FET, flyback and VSYS copper for two motors' worth of current** (~6 A aggregate typ, ~10 A peak — [05 §4](05_Power_Architecture.md)).
 - Each motor needs a **flyback Schottky** (e.g. SS14 / B5819W) across the winding to VSYS to clamp inductive kick.
 - **Gate series R (~22–47 Ω) + pulldown (~100 kΩ)** for EMI control and defined-off at boot.
 - PWM frequency target **16–24 kHz** (above audible, below switching-loss knee).
@@ -205,7 +214,7 @@ flowchart LR
     BAT --- PROT[DW01A+8205A]
 ```
 
-- **TP4056** linear CC/CV, **Ichg set by Rprog** (e.g. 1.2 kΩ→1 A; 2 kΩ→0.58 A). Recommend **~0.5–0.8 A** to limit self-heating on 25×25 mm (thermal, [05 §9](05_Power_Architecture.md)).
+- **TP4056** linear CC/CV, **Ichg set by Rprog** (e.g. 1.2 kΩ→1 A; 2 kΩ→0.58 A). Recommend **~0.5–0.8 A** to limit self-heating on the compact board (thermal, [05 §9](05_Power_Architecture.md)).
 - **Separate protection** (DW01A + dual 8205A) because the **bare TP4056 IC has no cell protection** (unlike the Robu *modules*). Mandatory for LiPo safety.
 - Charge state to app via **STAT pin → GPIO** or fuel-gauge inference.
 

@@ -1,19 +1,19 @@
 # 08 — PCB Design Plan
 
-**Project:** Techcrus "Light Dome" · 25×25 mm · 7 June 2026
-**Cross-refs:** [04 BOM](04_BOM_Selection.md) · [05 Power](05_Power_Architecture.md) · [06 RF](06_RF_Design_Guide.md) · [09 Placement](09_Component_Placement.md) · [10 Routing](10_Routing_Guide.md) · [11 Manufacturing](11_Manufacturing_Guide.md)
+**Project:** Techcrus "Light Dome" · **32 × 32 mm prototype** (expandable to 35; 25 × 25 mm = Rev-B target) · 7 June 2026 · **Updated 9 June 2026 (client call + constraint audit)**
+**Cross-refs:** [04 BOM](04_BOM_Selection.md) · [05 Power](05_Power_Architecture.md) · [06 RF](06_RF_Design_Guide.md) · [09 Placement](09_Component_Placement.md) · [10 Routing](10_Routing_Guide.md) · [11 Manufacturing](11_Manufacturing_Guide.md) · [16 Constraints](16_Engineering_Constraints_Verdict.md)
 
-> **Headline feasibility:** On-board footprint sum ≈ **580 mm²** ([04 §2](04_BOM_Selection.md)) vs **625 mm² per side**. **Double-sided assembly is mandatory**, and a **4-layer stack** is strongly recommended to meet RF + high-current + density + the central ToF aperture simultaneously (R-01).
+> **Headline feasibility (updated 9 Jun 2026):** On-board footprint sum ≈ **640 mm²** ([04 §2](04_BOM_Selection.md)). At 25 × 25 mm (**625 mm²/side**) this did **not** close once the module shadow, **two centre optical apertures** (PMW3901 + VL53L4CD), RF keepout, USB-C and a 10 A plane are placed ([16 C-1](16_Engineering_Constraints_Verdict.md)). **The prototype is therefore 32 × 32 mm (~1,024 mm²/side)**, which closes the area with margin. **Double-sided 4-layer is mandatory** (module top / sensors bottom). 25 × 25 mm is the **Rev-B cost-down** goal.
 
 ---
 
 ## 1. Board Dimensions
 | Param | Value |
 |-------|-------|
-| Outline | **25 × 25 mm ± 1.5 mm** (NFR-01) |
+| Outline | **32 × 32 mm ± 1.5 mm (prototype)**, expandable to 35 × 35 mm; **25 × 25 mm = Rev-B cost-down** (NFR-01, [16 C-1](16_Engineering_Constraints_Verdict.md)) |
 | Shape | square; corners may be rounded for sphere fit |
-| Usable/side | ~625 mm² minus keepouts |
-| Center | **reserved for ToF aperture, bottom side, facing down** (FR-07) |
+| Usable/side | ~1,024 mm² (32 mm) minus keepouts |
+| Center | **exact centre = PMW3901 optical-flow aperture; VL53L4CD ToF aperture immediately adjacent** — both bottom side, facing down (FR-07/FR-07b) |
 | Mounting | sphere-shell standoffs/holes per mechanical (TBD with client) |
 | Thickness | **0.8 mm** recommended (weight + stiffness trade) |
 
@@ -34,7 +34,7 @@ L2 (inner1) : GROUND plane (solid, RF reference)       [0.035mm Cu]
    core     : ~0.50 mm
 L3 (inner2) : POWER (VSYS pour + 3.3V pour) + routing   [0.035mm Cu]
    prepreg  : ~0.10 mm
-L4 (bottom) : Signal + ToF(center) + some components    [0.035mm Cu]
+L4 (bottom) : Signal + optical-flow+ToF(center) + parts  [0.035mm Cu]
 ```
 - **L2 solid ground** directly under L1 RF → clean 50 Ω reference ([06 §4](06_RF_Design_Guide.md)).
 - **L3 carries VSYS high-current pour** (motor rail) + 3.3 V island; keep VSYS pour away from RF region.
@@ -54,7 +54,7 @@ L4 (bottom) : Signal + ToF(center) + some components    [0.035mm Cu]
 
 ## 6. Placement Strategy (summary; detail in [09](09_Component_Placement.md))
 - **Top (L1):** ESP32 module + RF/U.FL at one edge; USB-C at opposite edge; LDO + charger + fuel gauge clustered near battery input; WS2812B at a visible edge.
-- **Bottom (L4):** **ToF dead-center facing down**; 4 MOSFETs distributed near their motor output pads/edges; IMU near board CoM.
+- **Bottom (L4):** **PMW3901 optical-flow dead-centre + VL53L4CD ToF adjacent, both facing down**; 4 MOSFETs (each ≤2 motors) distributed near their motor output pads/edges; IMU near board CoM.
 - **Edges:** castellated I/O all around (FR-17).
 - Heavy/tall parts balanced for the sphere's mass distribution.
 
@@ -83,7 +83,7 @@ L4 (bottom) : Signal + ToF(center) + some components    [0.035mm Cu]
 - [ ] Courtyards respected; no overlapping placements top/bottom causing reflow issues
 - [ ] Panelization with rails + fiducials for assembly ([11](11_Manufacturing_Guide.md))
 - [ ] Edge castellations dimensioned for plating + depanel
-- [ ] ToF optical aperture: no mask/copper obstruction; window defined
+- [ ] **Two centre optical apertures** (PMW3901 optical-flow + VL53L4CD ToF): no mask/copper obstruction; windows defined; lens standoff/focus for the optical-flow accounted for
 - [ ] Silkscreen legible (may be sparse at this density)
 
 ## 10. DFA Checklist
@@ -107,8 +107,9 @@ flowchart TB
       LED[WS2812B @ visible edge]
     end
     subgraph BOT[Bottom L4]
-      TOF[VL53L4CD — exact center, down]
-      MOS[4x AO3400A near motor pads]
+      OF[PMW3901 optical-flow — exact center, down]
+      TOF[VL53L4CD ToF — adjacent, down]
+      MOS[4x AO3400A near motor pads, ≤2 motors each]
       IMU[ICM-42688-P near CoM]
     end
     subgraph EDGE[Perimeter]

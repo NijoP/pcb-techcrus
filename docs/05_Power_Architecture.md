@@ -1,6 +1,8 @@
 # 05 — Power Architecture & Analysis
 
-**Project:** Techcrus "Light Dome" · 7 June 2026
+**Project:** Techcrus "Light Dome" · 7 June 2026 · **Updated 9 June 2026 (client call)**
+
+> **🔄 9 Jun 2026 update:** battery **≤1800 mAh** (was 1200); **+PMW3901 optical-flow** (~8 mA) on the 3.3 V rail; **each motor channel drives up to 2 motors (≤8)** so VSYS/FET copper sized for two motors' current; call gives **aggregate ≈ 6 A typ / ~10 A peak**; power switch is a **true whole-board master latch**. Charge-time and runtime figures below recomputed for 1800 mAh.
 **Cross-refs:** [02 Architecture](02_System_Architecture.md) · [03 Components](03_Component_Research.md) · [04 BOM](04_BOM_Selection.md) · [07 Schematic Plan](07_Schematic_Design_Plan.md) · [10 Routing](10_Routing_Guide.md) · [13 Risk](13_Project_Risk_Report.md)
 
 > **All current/thermal/life figures below are engineering estimates** built on assumptions in [01 §13–14](01_Project_Requirement_Analysis.md). The dominant unknown is **motor current** ([01 OQ-06](01_Project_Requirement_Analysis.md)); numbers are bracketed and must be re-run once the client confirms motor stall/hover current and battery C-rating.
@@ -12,13 +14,13 @@
 | Parameter | Value | Note |
 |-----------|-------|------|
 | Chemistry / config | LiPo, **1S** | 3.0 V (cut) – 3.7 V (nom) – 4.2 V (full) |
-| Capacity | **1200 mAh** | per spec |
-| Required discharge | **≥10–15C** (≈12–18 A capability) | to source motor peaks without sag (R-02) |
-| Typical hobby 1200 mAh | often 5–10C only | **⚠ standard cell may not deliver peaks** |
-| Mass | ~20–25 g | excluded from <3 g electronics target ([01 A-11](01_Project_Requirement_Analysis.md)) |
-| Envelope | ~30×20×6 mm typ | **larger than the 25×25 mm PCB** — mechanical note |
+| Capacity | **up to 1800 mAh** | per client brief (9 Jun 2026; was 1200) |
+| Required discharge | **≥6–8C** (≈11–14 A capability at 1800 mAh) | to source ~10 A motor peaks without sag (R-02) |
+| Typical hobby 1800 mAh | often 5–10C | **⚠ confirm cell delivers the peak (A-14)** |
+| Mass | ~25–30 g (at 1800 mAh) | excluded from <3 g electronics target ([01 A-11](01_Project_Requirement_Analysis.md)) |
+| Envelope | ~35×20×7 mm typ (larger at 1800 mAh) | **comparable to the 32 mm PCB footprint** — mechanical note |
 
-**Finding PA-1:** Battery C-rating is a *gating* spec. A 1S 1200 mAh at only 5C = 6 A continuous; motor peaks of 6–8 A would sag the rail, brown out logic, and corrupt SoC. **Specify a high-C 1S cell** and confirm via [01 OQ-06](01_Project_Requirement_Analysis.md).
+**Finding PA-1 (updated):** Battery C-rating is a *gating* spec. The larger **1800 mAh** cell eases the C requirement (≥6–8C reaches the ~10 A peak vs ≥10C at 1200 mAh) but adds **mass and envelope**. Call gives **aggregate motor current ≈ 6 A typ / ~10 A peak** (A-14); **specify a high-C 1S 1800 mAh cell** and confirm per-motor stall + C-rating via [01 OQ-06](01_Project_Requirement_Analysis.md).
 
 ## 2. Power Tree
 
@@ -26,16 +28,17 @@
 flowchart TD
     VBUS[USB-C VBUS 5V / up to 3A] -->|charge path| TP[TP4056 linear CC/CV 4.2V]
     TP --> VBAT[VBAT]
-    CELL[(1S LiPo 1200mAh high-C)] --- PROT[DW01A + 8205A] --- VBAT
-    VBAT --> LATCH[Soft-latch P-FET load switch]
+    CELL[(1S LiPo ≤1800mAh high-C)] --- PROT[DW01A + 8205A] --- VBAT
+    VBAT --> LATCH[Whole-board master latch P-FET]
     VBUS -->|power-path OR| LATCH
     LATCH --> VSYS[[VSYS rail 3.0-4.2V]]
     VSYS --> LDO[ME6211 3.3V LDO]
-    VSYS --> MOT[Motor rail → 4x AO3400A → motors]
-    VSYS --> WS[WS2812B]
+    VSYS --> MOT[Motor rail → 4x AO3400A → up to 8 motors]
+    VSYS --> WS[WS2812B light dome]
     LDO --> V33[[3.3V rail]]
     V33 --> ESP[ESP32-C3-MINI]
     V33 --> IMU[ICM-42688-P]
+    V33 --> OF[PMW3901 optical-flow]
     V33 --> TOF[VL53L4CD]
     V33 --> FG[MAX17048]
     SENSE[VBAT sense] --- FG
@@ -50,7 +53,7 @@ flowchart TD
 | VBUS | USB-C | 5.0 V | 4.5–5.5 V | TP4056, power-path | ESD + bulk |
 | VBAT | cell | 3.7 V | 3.0–4.2 V | protection, fuel gauge sense | |
 | VSYS | latch | 3.7 V | 3.0–4.2 V | motors, WS2812B, LDO in | high-current plane |
-| 3.3 V | LDO | 3.3 V | 3.27–3.33 V | MCU, IMU, ToF, fuel gauge | quiet rail |
+| 3.3 V | LDO | 3.3 V | 3.27–3.33 V | MCU, IMU, **PMW3901**, ToF, fuel gauge | quiet rail |
 
 ## 4. Current Budget
 
@@ -60,24 +63,25 @@ flowchart TD
 | ESP32-C3 (RX/idle) | 80 | — |
 | ESP32-C3 Wi-Fi **TX peak** | — | 350 |
 | ICM-42688-P | 0.7 | 1 |
+| **PMW3901 optical-flow** | 8 | 9 |
 | VL53L4CD (ranging) | 20 | 40 (VCSEL pulse) |
 | MAX17048 | 0.02 | 0.05 |
-| **3.3 V total** | **~100** | **~390** |
+| **3.3 V total** | **~109** | **~400** |
 
-> **LDO check (R-06):** ME6211 rated **500 mA** → headroom only **~110 mA** at TX+ToF coincidence. **Mitigation:** ≥10 µF bulk + 1 µF + 100 nF at LDO out to supply the short TX bursts from charge; firmware can defer ToF ranging during Wi-Fi TX. If bench testing shows droop, escalate to a ≥600 mA low-dropout Robu LDO. **Action carried to [12](12_Validation_Test_Plan.md) (power test).**
+> **LDO check (R-06, updated):** ME6211 rated **500 mA** → headroom only **~100 mA** at TX+ToF+optical-flow coincidence (PMW3901 adds ~8 mA). **Mitigation:** ≥10 µF bulk + 1 µF + 100 nF at LDO out to supply the short TX bursts from charge; firmware can defer ToF ranging during Wi-Fi TX. If bench testing shows droop, escalate to a ≥600 mA low-dropout Robu LDO. **Action carried to [12](12_Validation_Test_Plan.md) (power test).**
 
 ### 4b. VSYS (power) rail — motors dominate
 | Load | Idle (A) | Hover/active (A) | Peak/stall (A) |
 |------|---------:|-----------------:|---------------:|
-| 4× coreless motors | 0 | **3.2–4.8** | **6–10** |
-| WS2812B | 0.01 | 0.02 | 0.06 |
-| LDO input (→logic) | 0.1 | 0.1 | 0.4 |
-| **VSYS total** | **~0.11** | **~3.4–4.9** | **~6.5–10.5** |
+| Motors (4 channels, **up to 2 motors each → ≤8**) | 0 | **3.2–4.8** | **~6 typ – ~10 ceiling** |
+| WS2812B (light dome) | 0.01 | 0.02 | 0.06 |
+| LDO input (→logic) | 0.11 | 0.11 | 0.4 |
+| **VSYS total** | **~0.12** | **~3.4–4.9** | **~6.5–10.5** |
 
-*(Per-motor 0.8–1.2 A hover, 1.5–2.5 A stall — **estimates pending [01 OQ-06](01_Project_Requirement_Analysis.md)**.)*
+*(Per-motor 0.8–1.2 A hover, 1.5–2.5 A stall; **each channel carries up to 2 motors**, so per-channel current can double. Call confirms aggregate **≈ 6 A typ / ~10 A peak ceiling** (A-14) — per-motor stall still pending [01 OQ-06](01_Project_Requirement_Analysis.md).)*
 
-### MOSFET dissipation (per FET)
-P = I²·Rds(on)@Vgs=2.5 V (~50 mΩ). At 2 A → **0.20 W**; at 2.5 A → **0.31 W**. SOT-23 θJA ~250 °C/W → ~50–78 °C rise → **acceptable with copper pour**, marginal if stall sustained. Conduction + switching loss budgeted in [10](10_Routing_Guide.md) copper sizing.
+### MOSFET dissipation (per channel FET)
+P = I²·Rds(on)@Vgs=2.5 V (~50 mΩ). With **2 motors per channel**, channel current can reach ~4–5 A: at 4 A → **0.80 W**, at 5 A → **1.25 W** in a single SOT-23 — **too hot** (θJA ~250 °C/W). **Mitigation:** copper-pour heatsink + thermal vias keep θJA lower, but if a single AO3400A exceeds its derating at the 2-motor peak, **parallel two FETs per channel** or choose a lower-Rds logic-level FET. At 1 motor/channel (~2–2.5 A) a single FET is fine (0.20–0.31 W). Conduction + switching loss budgeted in [10](10_Routing_Guide.md) copper sizing.
 
 ## 5. Worst-Case Current
 - **Instantaneous VSYS peak:** ~**10.5 A** (4 motors stall + TX + LED). Trace/plane/protection-FET/connector must survive this transient ([10 §5](10_Routing_Guide.md)).
@@ -102,8 +106,8 @@ P = I²·Rds(on)@Vgs=2.5 V (~50 mΩ). At 2 A → **0.20 W**; at 2.5 A → **0.31
 
 ## 8. Charging Analysis
 - TP4056 CC/CV, **Ichg = Rprog** (Vprog 1.2 V, Ichg≈1200/Rprog): 2 kΩ→0.58 A, 1.2 kΩ→1 A.
-- **Recommend 0.5–0.6 A** (Rprog ≈ 2–2.4 kΩ) to cap self-heat on 25×25 mm.
-- **Charge time:** 1200 mAh at 0.58 A ≈ **2.5–3 h** (CC+CV). At 1 A ≈ 1.5 h but hotter.
+- **Recommend 0.5–0.6 A** (Rprog ≈ 2–2.4 kΩ) to cap self-heat on the compact board.
+- **Charge time (1800 mAh):** at 0.58 A ≈ **3.5–4 h** (CC+CV). At 1 A ≈ **2–2.5 h** but hotter. (Larger cell → longer charge; consider whether the proto needs faster charge, trading thermal.)
 - Charge **while system idle** OK (power-path); **avoid charging during motor use** (USB 3 A << motor draw).
 - **STAT pin → GPIO** for charge state to app (FR-11), or infer via fuel gauge.
 
@@ -152,16 +156,17 @@ sequenceDiagram
 ```
 - **Boot-safe motors:** gate **pulldowns (100 kΩ)** guarantee MOSFETs OFF during rail ramp/boot — no motor twitch at power-on.
 - **LDO EN** tied to latch so 3.3 V tracks VSYS; MCU takes over HOLD within boot.
+- **Whole-board master latch (client must-have, 9 Jun 2026):** the latch sits **after the battery/USB OR-node and feeds ALL loads**, so pressing OFF removes power from the **entire PCB even when the battery is connected** (true ≈µA off, not MCU deep-sleep). [OQ-10 resolved] — see [07 §9](07_Schematic_Design_Plan.md).
 
 ## 12. Battery Life Estimation
-| Scenario | Load | Runtime (1200 mAh, ~85 % usable) |
+| Scenario | Load | Runtime (1800 mAh, ~85 % usable) |
 |----------|------|-----------------------------------|
-| Active hover | ~4 A | **~13–15 min** |
-| Aggressive | ~6 A | ~9–10 min |
-| Idle (logic only, BLE) | ~0.1 A | ~9–10 h |
+| Active hover | ~4 A | **~20–23 min** |
+| Aggressive | ~6 A | ~14–15 min |
+| Idle (logic only, BLE) | ~0.11 A | ~13–14 h |
 | Deep sleep | <0.1 mA | months |
-| OFF | <20 µA | shelf-life limited |
-- **Finding PA-4:** Active runtime is **~10–15 min** — inherent to high-thrust coreless motors on 1200 mAh; matches nano-drone expectations. Set app/UX accordingly; low-batt alert at 15 % (FR-13) gives ~2 min reserve.
+| OFF (master latch) | <20 µA | shelf-life limited |
+- **Finding PA-4 (updated):** The larger **1800 mAh** cell lifts active runtime to **~15–23 min** (was ~10–15 min at 1200 mAh) at the cost of mass/envelope — still inherent to high-thrust coreless motors. Set app/UX accordingly; low-batt alert at 15 % (FR-13) gives ~2–3 min reserve.
 
 ---
 

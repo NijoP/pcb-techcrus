@@ -1,6 +1,8 @@
 # 10 — PCB Routing Guide
 
-**Project:** Techcrus "Light Dome" · 4-layer, 0.8 mm · 7 June 2026
+**Project:** Techcrus "Light Dome" · 4-layer, 0.8 mm · 7 June 2026 · **Updated 9 June 2026 (client call)**
+
+> **🔄 9 Jun 2026 update:** SPI bus now serves **IMU + PMW3901 optical-flow** (shared, separate CS); motor copper sized for **≤2 motors per channel** (~4–5 A/channel, ~10 A aggregate peak); VBAT sense path noted for the **client ESP32-ADC option** alongside the MAX17048.
 **Cross-refs:** [05 Power](05_Power_Architecture.md) · [06 RF](06_RF_Design_Guide.md) · [08 PCB Plan](08_PCB_Design_Plan.md) · [09 Placement](09_Component_Placement.md) · [11 Manufacturing](11_Manufacturing_Guide.md)
 
 > Routing order of operations: **RF → power/motor → high-speed buses → everything else.** Width/space figures assume 1 oz outer copper unless noted; **re-validate against the final fab stackup and capability.**
@@ -12,8 +14,8 @@
 |-------|------|------|
 | RF | module RF pad → U.FL | 50 Ω GCPW, <5 mm, no vias/stubs, ground-flanked ([06](06_RF_Design_Guide.md)) |
 | High-speed USB | D+/D− | ~90 Ω differential, length-matched, away from RF/motor, ESD at connector |
-| Sensor digital | SPI (≤24 MHz), I²C (≤1 MHz) | short, over solid ground, away from motor traces |
-| Control | PWM1..4 (16–24 kHz) | keep edges contained; gate-side short |
+| Sensor digital | SPI (IMU ≤24 MHz **+ PMW3901 ≤2 MHz**, shared bus + 2 CS), I²C (≤1 MHz) | short, over solid ground, away from motor traces; keep PMW3901 CS/MOTION clear of motor noise |
+| Control | PWM1..4 (16–24 kHz, each ≤2 motors) | keep edges contained; gate-side short |
 | 1-wire | WS_DIN (800 kHz) | series R, short |
 | Low-speed/static | EN, IO9, HOLD, STAT, ALRT, XSHUT, INT | standard, respect strap levels |
 
@@ -29,8 +31,8 @@
 ## 3. Motor Classes
 | Net | Current | Rule |
 |-----|---------|------|
-| M1..M4 (FET drain ↔ motor pad) | 1.5–2.5 A each, peak higher | wide copper/pour, **short tight loop** with flyback + 0.1 µF |
-| VSYS to FET cluster | sum to ~10 A peak | from VSYS plane, bulk 22 µF at cluster |
+| M1..M4 (FET drain ↔ motor pad) | **~3–5 A/channel** (≤2 motors each), peak higher | wide copper/pour, **short tight loop** with flyback + 0.1 µF; size for two motors |
+| VSYS to FET cluster | sum to ~10 A peak (aggregate, A-14) | from VSYS plane, bulk 22 µF at cluster |
 | Motor return → battery − | full motor current | dedicated wide return, funnel to battery −, **not** through RF/analog ground |
 
 ## 4. RF Classes
@@ -87,9 +89,10 @@
 - D+/D− ~90 Ω differential, matched, short, referenced to solid ground, ESD at connector, away from RF/motor.
 - VBUS with bulk; CC resistors at connector.
 
-## 13. I²C Routing
-- SDA/SCL short, 4.7 kΩ pull-ups to 3.3 V, away from motor; shared by ToF + fuel gauge (distinct addresses).
-- If IMU on I²C (AF-1), keep total bus capacitance in spec at chosen speed.
+## 13. I²C / SPI Routing
+- **I²C:** SDA/SCL short, 4.7 kΩ pull-ups to 3.3 V, away from motor; shared by ToF + fuel gauge (distinct addresses). If IMU on I²C (AF-1), keep total bus capacitance in spec at chosen speed.
+- **SPI (IMU + PMW3901 optical-flow):** shared SCLK/MOSI/MISO with **separate `IMU_CS`/`OF_CS`**; keep stubs short, route over solid ground, away from motor/PWM traces; PMW3901 runs ≤2 MHz so length is forgiving, but its **MOTION/CS lines must stay clear of motor-switching noise** to avoid false motion.
+- **VBAT sense:** Kelvin to MAX17048; **also reserve a VBAT→divider→ESP32-ADC route** (client ESP32-ADC battery-% option, [01 OQ-08](01_Project_Requirement_Analysis.md)).
 
 ## 14. Programming Interface Routing
 - USB native path = primary. Break out **TX0/RX0/EN/IO9/3V3/GND** to castellations for backup UART/factory programming; keep EN/IO9 strap-correct; debounce/RC on EN.

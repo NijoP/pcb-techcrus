@@ -1,3 +1,12 @@
 *.log
 .DS_Store
 node_modules/
+.venv/
+__pycache__/
+
+# session/internal
+.claude/
+
+# large source media (kept local; transcripts in detials/*.md capture the content)
+detials/*.wav
+detials/*.m4a

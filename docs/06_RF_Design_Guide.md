@@ -1,6 +1,8 @@
 # 06 — RF Design Guide
 
-**Project:** Techcrus "Light Dome" · 2.4 GHz Wi-Fi + BLE · 7 June 2026
+**Project:** Techcrus "Light Dome" · 2.4 GHz Wi-Fi + BLE · 7 June 2026 · **Updated 9 June 2026 (client call)**
+
+> **🔄 9 Jun 2026 update:** client **confirmed the -1U-N4X (U.FL) variant** ("U1 N4X… already has an IPX antenna slot") and that **Wi-Fi + BLE must both be enabled** — so the **external IPEX antenna + 50 Ω RF chain is the active design path** (the -1-H4 PCB-antenna option drops to a procurement-only fallback). RF approach unchanged otherwise.
 **Cross-refs:** [02 Architecture](02_System_Architecture.md) · [03 Components](03_Component_Research.md) · [08 PCB Plan](08_PCB_Design_Plan.md) · [09 Placement](09_Component_Placement.md) · [10 Routing](10_Routing_Guide.md) · [13 Risk](13_Project_Risk_Report.md)
 
 > **Key expectation correction:** ESP32-C3 has **one** 2.4 GHz radio. "Simultaneous Wi-Fi + BLE" (FR-18) is achieved by **firmware time-division coexistence (IEEE 802.15.2-style)**, not two parallel RF chains. This is normal and works well, but the client should know there is no true concurrency. Logged for [01](01_Project_Requirement_Analysis.md)/[14](14_Design_Readiness_Review.md).
@@ -24,7 +26,7 @@
 | **External IPEX dipole via U.FL** (-1U) | higher gain (~2–3 dBi), placement flexible, "extended range" per spec | +0.4–0.8 g, height, cost, cable strain (R-05) | spec default |
 | **Module PCB antenna** (-1-H4) | lightest, cheapest, no RF routing, certified | lower gain, fixed orientation, needs board-edge keepout | fallback ([01 OQ-04](01_Project_Requirement_Analysis.md)) |
 
-- **Decision:** follow spec → **U.FL + 2.4 GHz IPEX antenna** *if -1U procurable on Robu*; else **-1-H4** PCB antenna. **Design the layout to support both** (U.FL footprint = DNP option, antenna keepout reserved at a board edge).
+- **Decision:** **U.FL + 2.4 GHz IPEX antenna** — **client-confirmed -1U-N4X (9 Jun 2026)**; **-1-H4** PCB antenna is now only a procurement fallback if -1U is unobtainable on Robu. **Design the layout to support both** (U.FL footprint = DNP option, antenna keepout reserved at a board edge).
 - **Weight caution:** for a hovering <3 g object, the U.FL + pigtail + antenna mass is significant; the PCB-antenna variant may actually be the better *engineering* choice for flight even though spec asks for external. Flag to client.
 
 ## 3. U.FL / IPEX Selection & RF Trace
@@ -62,7 +64,7 @@ flowchart LR
 | Antenna far-field | keep metal (battery, motors, U.FL antenna body) out of the immediate near-field |
 | Under module | follow Espressif "restricted area" drawing exactly |
 
-**Conflict note RF-1:** With the central **ToF aperture** and a large **battery beneath/around** the board, achieving a clean antenna keepout on 25×25 mm is hard. Place module + antenna at one **board edge**, battery offset, ToF dead-center on the **opposite (bottom) side** ([09](09_Component_Placement.md)).
+**Conflict note RF-1:** With the **two central optical apertures** and a large **battery beneath/around** the board, a clean antenna keepout was hard at 25×25 mm; the **32 mm proto** gives enough edge length to place module + antenna at one **board edge**, battery offset, optical-flow+ToF on the **opposite (bottom) side** ([09](09_Component_Placement.md)).
 
 ## 7. Antenna Placement
 - Put the **module's antenna edge / U.FL** at a **PCB corner or edge**, pointing **outward**, away from battery and motors.
@@ -105,4 +107,4 @@ flowchart LR
 ---
 
 ### RF gate
-RF is **low-risk if the pre-matched module + external antenna are used and the keepout/ground rules are followed**, but **placement on 25×25 mm is the binding constraint** (RF-1) and the **MCU variant is unresolved** ([01 OQ-04](01_Project_Requirement_Analysis.md)). Carried to [09](09_Component_Placement.md) and [14](14_Design_Readiness_Review.md).
+RF is **low-risk if the pre-matched module + external antenna are used and the keepout/ground rules are followed**, but **placement was the binding constraint at 25×25 mm** (RF-1, now eased by the 32 mm proto) and the **MCU -1U Robu stock is unconfirmed** ([01 OQ-04](01_Project_Requirement_Analysis.md)). Carried to [09](09_Component_Placement.md) and [14](14_Design_Readiness_Review.md).

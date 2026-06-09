@@ -1,10 +1,12 @@
 # 03 — Component Research
 
-**Project:** Techcrus "Light Dome" · 7 June 2026
+**Project:** Techcrus "Light Dome" · 7 June 2026 · **Updated 9 June 2026 (client call)**
 **Sourcing rule:** Robu.in only. RoHS + active + production-suitable mandatory.
+
+> **🔄 9 Jun 2026 update:** **NEW §3b — PMW3901 optical-flow sensor** added (client explicitly named "optical flow"), kept **alongside** the VL53L4CD ToF. ESP32 **-1U-N4X confirmed** as client intent. MOSFET sizing now assumes **2 motors per channel**. RGB is the **top light dome** (client mentioned two light outputs). MAX17048 retained though client prefers ESP32-ADC (see §5).
 **Cross-refs:** [01](01_Project_Requirement_Analysis.md) · [02](02_System_Architecture.md) · [04 BOM](04_BOM_Selection.md) · [05 Power](05_Power_Architecture.md) · [06 RF](06_RF_Design_Guide.md)
 
-> **Sourcing-data honesty note.** Robu.in URLs and availability below were verified by live web search on 7 June 2026. **Stock levels and prices fluctuate**; INR prices are marked **"est."** and **MUST be re-confirmed on the live Robu.in page before PO**. Where a *bare reflowable* part vs a *breakout board* matters, it is called out — this is the single biggest sourcing risk for a 25×25 mm SMT board (see [13](13_Project_Risk_Report.md)).
+> **Sourcing-data honesty note.** Robu.in URLs and availability below were verified by live web search on 7 June 2026. **Stock levels and prices fluctuate**; INR prices are marked **"est."** and **MUST be re-confirmed on the live Robu.in page before PO**. Where a *bare reflowable* part vs a *breakout board* matters, it is called out — this is the single biggest sourcing risk for a compact (~32 mm proto) SMT board (see [13](13_Project_Risk_Report.md)).
 
 Legend: ✅ confirmed on Robu · ⚠ partial / needs confirmation · ❌ gap.
 
@@ -23,8 +25,8 @@ Legend: ✅ confirmed on Robu · ⚠ partial / needs confirmation · ❌ gap.
 - **Power:** 3.0–3.6 V; RX ~80 mA, **TX peak ~0.35 A** (drives LDO sizing, [05](05_Power_Architecture.md)).
 - **Advantages:** native USB-Serial-JTAG (no FTDI), tiny, certified module, Arduino-IDE supported (FR-03), 4 MB flash for OTA.
 - **Disadvantages:** single 2.4 GHz radio → Wi-Fi/BLE are **time-shared** ([06](06_RF_Design_Guide.md)); single-core RISC-V (adequate for this control loop).
-- **Selection decision:** **ESP32-C3-MINI-1U-N4X if procurable on Robu; otherwise -1-H4** (PCB antenna) as approved fallback. Layout will support both (U.FL DNP option).
-- **Risk:** **HIGH** procurement — the exact U.FL part was not found; this is blocking ([01 OQ-04](01_Project_Requirement_Analysis.md), [14](14_Design_Readiness_Review.md)).
+- **Selection decision:** **ESP32-C3-MINI-1U-N4X** — **confirmed as the client's intended part (call 9 Jun 2026: "U1 N4X… already has an IPX antenna slot")**. **-1-H4** (PCB antenna) is retained as a fallback **only if -1U is unobtainable on Robu**. Layout will support both (U.FL DNP option).
+- **Risk:** **HIGH** procurement — the exact U.FL part was not found in search; client intent is now clear, so this narrows to a **Robu stock confirmation** ([01 OQ-04](01_Project_Requirement_Analysis.md), [14](14_Design_Readiness_Review.md)).
 - *Alternatives rejected:* ESP32-S3-MINI (bigger, more power, dual-core overkill for <3 g), nRF52832 (no Wi-Fi).
 
 ## 2. IMU
@@ -46,7 +48,7 @@ Legend: ✅ confirmed on Robu · ⚠ partial / needs confirmation · ❌ gap.
 
 ## 3. Optical / ToF Sensor
 
-**Required:** "Optical sensor", named **VL53L4CD** in prose — short-range (≤1.3 m) high-accuracy ToF; mount **center, facing down**.
+**Required:** "Optical sensor", named **VL53L4CD** in prose — short-range (≤1.3 m) high-accuracy ToF; mount **adjacent to centre, facing down** (the **exact centre** is the PMW3901 optical-flow sensor, §3b).
 
 | Candidate | Robu | RoHS | Package | Notes |
 |-----------|------|------|---------|-------|
@@ -58,7 +60,26 @@ Legend: ✅ confirmed on Robu · ⚠ partial / needs confirmation · ❌ gap.
 - **Advantages:** 1 mm–1.3 m, ±~7 mm, I²C, integrated VCSEL — ideal low-altitude ground reference.
 - **Disadvantages:** **optical aperture** demands a clear window / PCB cutout area at center; **Robu mainly stocks breakouts**, not bare reflow modules — sourcing risk for a custom SMT board.
 - **Selection decision:** **VL53L4CD bare module** (preferred) — *if bare part unprocurable on Robu, mount the VL53L4CD **breakout** on the bottom-center as a sub-assembly* (heavier, taller; weight/▼ impact). Confirm [01 OQ-03](01_Project_Requirement_Analysis.md).
-- **Risk:** HIGH (bare-part availability + central placement conflict, [09 §3](09_Component_Placement.md)).
+- **Placement (revised 9 Jun):** ToF now sits **immediately adjacent to centre** — the **exact centre** is taken by the PMW3901 optical-flow sensor (§3b), per the client brief. Both face down.
+- **Risk:** HIGH (bare-part availability + central placement conflict — now **two** optical apertures at centre, [09 §3](09_Component_Placement.md)).
+
+## 3b. Optical-Flow Sensor (NEW — client-named, 9 Jun 2026)
+
+**Required:** client brief/call explicitly says **"Optical Flow sensor"**, placed at the **exact centre of the bottom of the PCB**, facing down — for **lateral (X/Y) position hold** (drone-style). This is *distinct from* the ToF (which gives vertical distance).
+
+| Candidate | Robu | RoHS | Package | Interface | Notes |
+|-----------|------|------|---------|-----------|-------|
+| **PMW3901MB-TXQT** (bare) | ⚠ mostly as **breakout** (e.g. PMW3901 / "optical flow" modules) | Yes | 28-pin **COB / optical**, ~6×6 mm + lens | **SPI ≤2 MHz** | PixArt; 80 mm–∞ range; the standard nano-drone optical-flow IC |
+| PAA5100JE (near-field) | ⚠ via breakout | Yes | optical | SPI | works closer (15 mm–) — better for very low hover |
+| Bottom mouse-sensor (ADNS-class) | ➖ | — | optical | SPI | rejected — needs surface contact/lens, not ranging |
+
+- **Power:** ~7–9 mA active (3.3 V); low standby.
+- **Interface:** **SPI** (4-wire) + **MOTION** interrupt → **shares the IMU SPI bus** with its own CS (AF-1, [02 §2](02_System_Architecture.md)).
+- **Optics:** needs a **lens + clear downward aperture** and adequate **standoff/focus distance**; the lens assembly adds **height** under the board and a **second shell window** next to the ToF — a real mechanical/placement challenge (eased on the 32 mm proto).
+- **Advantages:** gives true lateral drift/position (the client's stated need); pairs with ToF (altitude) + IMU (attitude) for a complete nano-drone sensing set.
+- **Disadvantages:** **bare COB optical part is hard to reflow / source on Robu** (mostly breakouts) — likely a **breakout sub-assembly**, costing height + weight + the centre keepout; needs good lighting/texture on the ground to track.
+- **Selection decision:** **PMW3901-class optical-flow sensor at the exact bottom-centre** (breakout sub-assembly if no bare part on Robu). **Optional per client** ("optical flow is optional, but we still have to fit it") → **provide the footprint/slot + SPI + aperture even if not always populated**.
+- **Risk:** **HIGH** (bare-part/breakout sourcing on Robu, central-placement conflict with the ToF, optical standoff/height, pin budget). New sourcing action in [04 §3](04_BOM_Selection.md); confirm [01 OQ-03](01_Project_Requirement_Analysis.md).
 
 ## 4. Battery Charger
 
@@ -70,10 +91,10 @@ Legend: ✅ confirmed on Robu · ⚠ partial / needs confirmation · ❌ gap.
 | MCP73831 (via module) | ⚠ on SmartElex module | Yes | SOT-23-5 | 500 mA | smaller, no thermal pad, lower I |
 | TP4056 charge modules | ✅ many | Yes | board | rejected — module, not IC |
 
-- **Advantages (TP4056):** 1 A, exposed thermal pad (good for 25×25 mm dissipation), Rprog programmable, ubiquitous on Robu, cheap.
+- **Advantages (TP4056):** 1 A, exposed thermal pad (good for compact-board dissipation), Rprog programmable, ubiquitous on Robu, cheap.
 - **Disadvantages:** **linear** (heat at 1 A), and **bare IC has NO cell protection** → must add DW01A+8205A (§ below). Soft-start/thermal-reg present.
 - **Selection decision:** **TP4056** at **~0.5–0.8 A** charge (thermal-limited) + external protection.
-- *MCP73831 rejected:* 500 mA → slow charge (≥2.4 h for 1200 mAh) and no thermal pad. Keep as space-saving alt if charge time relaxes ([04](04_BOM_Selection.md)).
+- *MCP73831 rejected:* 500 mA → slow charge (≥3.6 h for 1800 mAh) and no thermal pad. Keep as space-saving alt if charge time relaxes ([04](04_BOM_Selection.md)).
 - **Risk:** Medium (thermal at charge; protection BOM additions).
 
 ### 4b. Battery Protection (mandatory companion)
@@ -96,7 +117,8 @@ Legend: ✅ confirmed on Robu · ⚠ partial / needs confirmation · ❌ gap.
 - **Selection decision:** **MAX17048** — **no current-sense resistor** (saves area + insertion loss in a high-current path), tiny TDFN, I²C, low-batt ALRT (FR-13).
 - **Tradeoff:** voltage-based SoC is **noisy under heavy dynamic motor load** (R-02); coulomb-counters are more accurate but cost a sense-R and board area we don't have. Acceptable for % display + 15 % alert.
 - *Alt:* if cost-down needed, **ESP32 ADC battery sense** (resolves [01 OQ-08](01_Project_Requirement_Analysis.md)) — removes a part but loses accuracy/ALRT.
-- **Risk:** Low–Medium (SoC accuracy under load).
+- **⚠ Client preference (9 Jun 2026):** the client asked for **"battery % without additional ICs — tap with the ESP32 itself."** We **retain MAX17048** here for SoC accuracy under heavy/noisy motor load, but this is **pending client sign-off**; if they insist, switch to a **VBAT→divider→ESP32 ADC** sense (reserve the divider footprint either way). Tracked at [01 OQ-08](01_Project_Requirement_Analysis.md).
+- **Risk:** Low–Medium (SoC accuracy under load; plus client-preference deviation).
 
 ## 6. LDO (3.3 V)
 
@@ -122,9 +144,9 @@ Legend: ✅ confirmed on Robu · ⚠ partial / needs confirmation · ❌ gap.
 | SL6244 | ✅ | Yes | SOT-23 | 20 V | 30 mΩ | alt |
 
 - **CRITICAL CHECK:** gate is driven by **3.3 V** PWM. AO3400A Vgs(th) ≈ 1.4 V (logic level) → fully usable at 3.3 V, but **Rds(on) must be read at Vgs=2.5 V (~50 mΩ)**, not the 4.5 V datasheet figure. At 50 mΩ and ~1.5 A/motor → ~0.11 W/FET (fine); verify at peak ([05 §4](05_Power_Architecture.md)).
-- **Selection decision:** **AO3400A**, **one per motor (4 total), low-side**. "Up to 2 motors per FET" is interpreted as *headroom*, but **independent control needs 1:1** ([01 OQ-05](01_Project_Requirement_Analysis.md), [07 §6](07_Schematic_Design_Plan.md)).
-- **Companion:** **flyback Schottky per motor** — **SS14 / B5819W** (✅ Robu) across winding.
-- **Risk:** Low for the FET; Medium for thermal/EMI at high PWM current.
+- **Selection decision:** **AO3400A**, **one per channel (4 total), low-side**. **Per client (9 Jun 2026), each channel may drive 2 paralleled motors** (4 outputs → up to 8 motors) — so **size each FET for two motors** (~2–3 A continuous, higher peak). AO3400A (≈5.8 A, ~50 mΩ @ Vgs=2.5 V) supports this with copper-pour heatsinking; **verify FET temperature at the 2-motor peak** ([05 §4](05_Power_Architecture.md)). If a single AO3400A runs hot at 2 motors, **parallel two FETs per channel** or pick a lower-Rds logic-level FET.
+- **Companion:** **flyback Schottky per channel** sized for both motors — **SS14 / B5819W** (✅ Robu) across the winding(s).
+- **Risk:** Low for the FET itself; **Medium-High for thermal/EMI** at 2-motor PWM current (mitigated by the 32 mm proto's added copper).
 
 ## 8. USB-C Connector
 
@@ -163,7 +185,8 @@ Legend: ✅ confirmed on Robu · ⚠ partial / needs confirmation · ❌ gap.
 
 - **CRITICAL (R-04):** WS2812B **typical Vdd min ~3.5 V** > our **3.3 V** rail and > VSYS at low battery. Color/data integrity may degrade. Bare 5050 reflow part availability on Robu to confirm (mostly modules/strips listed).
 - **Selection decision:** **WS2812B per spec, powered from VSYS** (not 3.3 V) to maximize headroom, with the **known low-batt risk logged**. **Recommend client approve SK6812 / 3.3 V-capable variant** ([01 OQ-09](01_Project_Requirement_Analysis.md)). Data line from 3.3 V GPIO is within VIH for VSYS≈3.7 V.
-- **Risk:** Medium (under-voltage behavior at low battery).
+- **Role (9 Jun 2026):** this is the **illuminated "light" at the top dome** (the top of the sphere has no motor — just the light). Client mentioned **"two light outputs"** → confirm **how many LEDs/zones** ([01 OQ-13](01_Project_Requirement_Analysis.md)); a short addressable chain (1-wire) covers either case with a single GPIO.
+- **Risk:** Medium (under-voltage behavior at low battery; LED count TBC).
 
 ## 11. Antenna (2.4 GHz IPEX/U.FL)
 
@@ -199,7 +222,8 @@ Legend: ✅ confirmed on Robu · ⚠ partial / needs confirmation · ❌ gap.
 |-------|-----------------|:-----:|----------|
 | MCU | ESP32-C3-MINI-1U-N4X / **-1-H4 fallback** | ⚠ | -1U variant not confirmed |
 | IMU | ICM-42688-P (LGA-14) | ✅ | LGA assembly yield |
-| ToF | VL53L4CD | ⚠ | bare vs breakout + center placement |
+| **Optical-flow** | **PMW3901-class** | ⚠ | bare/breakout sourcing + centre aperture + height |
+| ToF | VL53L4CD | ⚠ | bare vs breakout + near-center placement |
 | Charger | TP4056 (+DW01A/8205A) | ✅ | thermal + protection BOM |
 | Fuel gauge | MAX17048 | ✅ | SoC accuracy under load |
 | LDO | ME6211-3.3 | ✅ | 500 mA marginal |

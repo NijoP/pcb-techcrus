@@ -1,9 +1,13 @@
 # 14 — Design Readiness Review (DRR)
 
-**Project:** Techcrus "Light Dome" · 7 June 2026
+**Project:** Techcrus "Light Dome" · 7 June 2026 · **Updated 9 June 2026 (client call)**
 **Review type:** Pre-schematic gate (no schematic/PCB produced — per project rules)
 **Reviewer role:** Principal Hardware Architect
-**Cross-refs:** [01](01_Project_Requirement_Analysis.md)–[13](13_Project_Risk_Report.md)
+**Cross-refs:** [01](01_Project_Requirement_Analysis.md)–[13](13_Project_Risk_Report.md) · **[16 Constraints & Verdict](16_Engineering_Constraints_Verdict.md)**
+
+> **🧭 Constraint audit ([16](16_Engineering_Constraints_Verdict.md)), 9 Jun 2026.** A senior HW/PCB review drove two decisions now baked into the package: **board adopted at 32 × 32 mm** (25 mm was infeasible → C-1 resolved) and **OFF made hardware-guaranteed** (C-6). Verdict upgraded to **🟡 CONDITIONAL GO**; remaining blockers are the **peak-current path + high-C cell** and the **motor-control topology**. See §8/§9.
+
+> **🔄 9 Jun 2026 client-call update.** **Resolved:** purpose (hover/"jump", OQ-01), power-switch behaviour (true whole-board master latch, OQ-10), and ESP32 variant **intent** (-1U-N4X — now a Robu-stock question only). **Added scope:** a **PMW3901 optical-flow** sensor at the exact bottom-centre (alongside the ToF), **battery ≤1800 mAh**, **2 motors per channel (≤8)**, **top light dome (two outputs)**. **Net effect:** several blockers closed, but the **optical-flow addition raises the fit/placement and sourcing risk** (T-1↑, new T-3b) — partly offset by the client's **prototype size relief**. Verdict stays **🟡 Conditional GO**.
 
 ---
 
@@ -11,7 +15,7 @@
 
 | Domain | Doc | Completion | Note |
 |--------|-----|:----------:|------|
-| Requirement analysis | [01](01_Project_Requirement_Analysis.md) | **90 %** | complete pending purpose confirmation (OQ-01) |
+| Requirement analysis | [01](01_Project_Requirement_Analysis.md) | **93 %** | purpose confirmed (OQ-01 ✓); optical-flow + battery/motor updates folded in |
 | System architecture | [02](02_System_Architecture.md) | **85 %** | sound; GPIO/IMU-bus to finalize (AF-1) |
 | Component research | [03](03_Component_Research.md) | **80 %** | Robu-grounded; 3 parts need confirmation |
 | BOM | [04](04_BOM_Selection.md) | **80 %** | costs est.; AVL locked to Robu; 5 actions open |
@@ -23,7 +27,8 @@
 | Routing | [10](10_Routing_Guide.md) | **80 %** | rules ready; depends on placement |
 | Manufacturing | [11](11_Manufacturing_Guide.md) | **85 %** | buildable at capable house |
 | Validation | [12](12_Validation_Test_Plan.md) | **90 %** | full test plan ready |
-| Risk | [13](13_Project_Risk_Report.md) | **90 %** | register complete |
+| Risk | [13](13_Project_Risk_Report.md) | **92 %** | register complete; severities reconciled to [16](16_Engineering_Constraints_Verdict.md) |
+| Constraints & Verdict | [16](16_Engineering_Constraints_Verdict.md) | **100 %** | senior-engineer audit; C-1…C-12 + verdict |
 
 > **Overall pre-schematic engineering readiness: ≈ 80 %.**
 > The package is **architecturally complete and decision-justified**, but **not yet schematic-locked** because of a small set of client-dependent blockers (below). This is the correct, expected state for a pre-capture design review.
@@ -38,42 +43,46 @@ pie title Pre-schematic readiness
 ## 2. Unknowns
 | # | Unknown | Owner | Impact |
 |---|---------|-------|--------|
-| 1 | Product purpose (hover vs static) | Client | battery C, control authority, certification |
-| 2 | Motor stall/hover current + battery C-rating | Client/test | power, copper, protection, connector |
-| 3 | ESP32 **-1U** availability on Robu | Client/procurement | RF chain, weight, placement |
-| 4 | VL53L4CD bare reflow part vs breakout on Robu | Client/procurement | placement, weight, assembly |
-| 5 | Battery connector + cell envelope | Client/mechanical | current, mass, fit |
+| 1 | ~~Product purpose (hover vs static)~~ — **✅ RESOLVED 9 Jun: hover/"jump"** | Client | — |
+| 2 | Motor **per-motor** stall/hover current + battery C-rating (aggregate ~6 A typ/~10 A peak known) | Client/test | power, copper, protection, connector |
+| 3 | ESP32 **-1U** availability on Robu (intent confirmed) | Client/procurement | RF chain, weight, placement |
+| 4 | **PMW3901 optical-flow + VL53L4CD ToF** bare vs breakout on Robu; **two centre apertures** | Client/procurement | placement, weight, assembly |
+| 5 | Battery connector + **≤1800 mAh** cell envelope | Client/mechanical | current, mass, fit |
 | 6 | Certification scope (BIS/FCC/CE) | Client | schedule, cost |
 | 7 | Robu live prices/stock at PO time | Procurement | cost, lead time |
+| 8 | Light/LED count & zones (client said "two outputs") | Client | LED BOM, GPIO/drive |
 
 ## 3. Assumptions (carried, see [01 §14](01_Project_Requirement_Analysis.md))
-A-01 hovering sphere · A-02 ICM-42688-P (not MPU6050) · A-03 VL53L4CD ToF · A-04 TP4056 + DW01A/8205A · A-05 MAX17048 fuel gauge · A-06 4× AO3400A low-side unidirectional · A-07 0603 passives · A-08 LDO=logic-only / motors on VSYS · A-09 USB2.0 native · A-10 4-layer · A-11 weight excl. battery · A-12 8520/0615 coreless.
+A-01 hovering/"jumping" sphere **(✓ confirmed)** · A-02 ICM-42688-P (not MPU6050) · **A-03 PMW3901 optical-flow (exact centre) + VL53L4CD ToF (adjacent)** · A-04 TP4056 + DW01A/8205A · A-05 MAX17048 fuel gauge (retained vs client ESP32-ADC pref) · A-06 4× AO3400A low-side unidirectional · A-07 0603 passives · A-08 LDO=logic-only / motors on VSYS · A-09 USB2.0 native · A-10 4-layer · A-11 weight excl. battery · A-12 8520/0615 coreless · **A-13 ≤2 motors/channel (≤8) · A-14 ~6 A typ/~10 A peak · battery ≤1800 mAh**.
 
 ## 4. Open Questions (consolidated — **client to answer**)
+**✅ Resolved by the 9 Jun call:** **OQ-01** (purpose = hover/"jump"), **OQ-10** (true whole-board master latch).
+
 **Blocking (must answer before capture):**
-- **OQ-01** Product purpose? · **OQ-04** ESP32 -1U vs -1-H4? · **OQ-06** Motor current + battery C? · **OQ-07** Battery connector/envelope? · **OQ-03** ToF bare vs breakout?
+- **OQ-04** ESP32 -1U **Robu stock** (intent confirmed)? · **OQ-06** **per-motor** current + battery C (≤1800 mAh)? · **OQ-07** Battery connector/envelope? · **OQ-03** **PMW3901 optical-flow + VL53L4CD ToF** parts (bare vs breakout) + **two-aperture mechanics**?
 
 **Important (answer before layout finalize):**
-- **OQ-05** Motor direction (uni vs reverse/brake)? · **OQ-09** WS2812B vs SK6812? · **OQ-08** Fuel-gauge IC vs ADC? · **OQ-12** "All pins" scope? · **OQ-11** Certification scope?
+- **OQ-05** Motor direction (uni vs reverse/brake; note 2-motors/channel confirmed)? · **OQ-09** WS2812B vs SK6812? · **OQ-08** Keep MAX17048 vs client's ESP32-ADC preference? · **OQ-12** "All pins" scope? · **OQ-11** Certification scope? · **OQ-13** light/LED count & zones?
 
-**Minor:** OQ-02 (IMU — assumed resolved to ICM-42688-P), OQ-10 (latch vs deep-sleep behavior).
+**Minor:** OQ-02 (IMU — assumed resolved to ICM-42688-P).
 
 ## 5. Items Blocking Schematic Design
 | Blocker | From | Resolution |
 |---------|------|------------|
-| ESP32 variant (-1U/-1-H4) | OQ-04 | RF chain present or not |
-| Motor direction topology | OQ-05 | low-side vs H-bridge → FET count/nets |
-| IMU bus (SPI vs I²C) | AF-1 | finalize GPIO map |
-| Fuel gauge IC vs ADC | OQ-08 | net + part |
-| RGB part choice | OQ-09 | WS2812B vs SK6812 |
+| ESP32 variant (-1U Robu stock) | OQ-04 | RF chain present or not |
+| Motor direction topology | OQ-05 | low-side vs H-bridge → FET count/nets (2 motors/ch confirmed) |
+| **Optical-flow + ToF parts/apertures** | OQ-03 | central placement, SPI/I²C nets, two apertures |
+| IMU **+ PMW3901** SPI bus / GPIO budget | AF-1 | finalize GPIO map (now tighter) |
+| Fuel gauge MAX17048 vs ESP32-ADC | OQ-08 | net + part (client preference) |
+| RGB part + count | OQ-09/OQ-13 | WS2812B vs SK6812; how many |
 
-➡ With these five answered, **[07 Schematic Plan](07_Schematic_Design_Plan.md)** can proceed to capture.
+➡ With these answered, **[07 Schematic Plan](07_Schematic_Design_Plan.md)** can proceed to capture.
 
 ## 6. Items Blocking PCB Design
 | Blocker | From | Resolution |
 |---------|------|------------|
-| **Fit feasibility on 25×25 mm** | T-1 | **full-scale placement mockup** ([09](09_Component_Placement.md)) |
-| ToF form factor (bare/breakout) | OQ-03 | central placement + aperture |
+| Fit feasibility — **board adopted at 32 × 32 mm** (resolves C-1) | T-1 | confirm via **full-scale placement mockup** at 32 mm ([09](09_Component_Placement.md), [16](16_Engineering_Constraints_Verdict.md)) |
+| Optical-flow + ToF form factor (bare/breakout) | OQ-03 | central placement + **two apertures** + lens standoff |
 | Battery connector + cell envelope | OQ-07 | edge placement, copper, mechanical |
 | Motor current magnitude | OQ-06 | copper/plane/via sizing ([10 §5](10_Routing_Guide.md)) |
 | Mechanical shell interface | OQ-01/mech | mounting, ToF window, antenna location |
@@ -87,22 +96,28 @@ A-01 hovering sphere · A-02 ICM-42688-P (not MPU6050) · A-03 VL53L4CD ToF · A
 - ✅ Routing class rules incl. high-current planes + motor isolation ([10](10_Routing_Guide.md)).
 - ✅ Manufacturing + full Pass/Fail validation plan ([11](11_Manufacturing_Guide.md)/[12](12_Validation_Test_Plan.md)).
 - ✅ Quantified risk register with mitigations ([13](13_Project_Risk_Report.md)).
-- ✅ Two contradictions resolved (IMU; optical sensor) with documented reasoning.
+- ✅ IMU contradiction resolved; **optical sensing clarified with the client → optical-flow (PMW3901) + ToF (VL53L4CD)** at the bottom-centre.
+- ✅ **Client call (9 Jun 2026) folded in**: purpose, power-latch, ESP32 intent, battery 1800 mAh, 2-motors/channel, light dome — see each doc's update banner and [01 §16](01_Project_Requirement_Analysis.md).
 
 ## 8. Final Engineering Verdict
 
-The concept is **electrically coherent and buildable** as a nano-drone-class stabilized illuminated sphere, and the design package is **decision-complete at ~80 %**. However, it carries **three 🔴 critical risks** — **(T-1) physical fit on 25×25 mm**, **(B-1) battery high-current capability**, and **(S-1) the 5-day design timeline** — plus a short list of **client-dependent blockers**. None are fundamentally unsolvable, but **schematic capture should not begin until the five blocking open questions are answered and a placement mockup confirms fit.** Proceeding before that risks a guaranteed re-spin (C-3) — unacceptable on the stated schedule and budget.
+The concept is **electrically coherent and buildable** as a nano-drone-class stabilized illuminated sphere, and the design package is **decision-complete at ~80 %**. The **9 Jun 2026 client call confirmed the purpose and power-latch and the ESP32 intent** (closing OQ-01/OQ-10 and narrowing OQ-04), but **added a centre optical-flow sensor**, which raises the fit/placement and sourcing risk.
+
+The **senior-engineer constraint audit ([16](16_Engineering_Constraints_Verdict.md))** drove two decisions now adopted: **the prototype board is 32 × 32 mm** (25 mm was infeasible — C-1 resolved; 25 mm = Rev-B), and **OFF is hardware-guaranteed** (C-6). That clears the area showstopper. The remaining blockers are concrete and bounded: the **~10 A peak-current path** (C-2: 8205A ~6 A, JST ~2 A, plane/copper) plus a **real high-C 1S cell** (C-3), and the **motor-control topology** (C-7: unidirectional + 2-motors-per-channel ≠ 8 independent), which could still force a control/mechanical change. None are fundamentally unsolvable; **schematic capture should begin once the cell/connector and motor topology are confirmed and a 32 mm placement mockup signs off.**
 
 ## 9. GO / NO-GO Recommendation
 
-> ### 🟡 **CONDITIONAL GO ("GO on conditions")**
+> ### 🟡 **CONDITIONAL GO** — board adopted at **32 × 32 mm**; OFF hardware-guaranteed (per [16](16_Engineering_Constraints_Verdict.md))
 >
-> **GO** to finalize design **immediately after** the following are cleared:
+> **Already cleared:** ✅ purpose (OQ-01), ✅ power-latch behaviour (OQ-10), ✅ **fit — board = 32 × 32 mm (C-1)**, ✅ **hardware-guaranteed OFF (C-6)**.
 >
-> 1. **Client answers blocking OQs:** OQ-01 (purpose), OQ-03 (ToF form), OQ-04 (ESP32 variant), OQ-06 (motor current + battery C), OQ-07 (battery connector).
-> 2. **Full-scale placement mockup** proves all parts + central ToF + antenna keepout + I/O co-fit on 25×25 mm double-sided (clears T-1).
-> 3. **High-C 1S cell + current-rated connector** specified (clears B-1/B-3).
-> 4. **Schedule re-planned** to a realistic phase-gated timeline (clears S-1/S-3).
+> **GO** to capture **immediately after** these remaining items:
+>
+> 1. **Re-architect the peak-current path** — solder tabs (not JST), 2 oz + VSYS/GND planes + via farms, **upsized protection FETs**, and a **confirmed high-C 1S cell** (clears C-2/C-3, B-1/B-2/B-3). *Already baked into [net_connection.md](net_connection.md).*
+> 2. **Confirm motor-control topology** with client — unidirectional + 2-per-channel vs braking/independent (C-7/OQ-05); a different answer is a control/mechanical redesign.
+> 3. **De-risk optical-flow** — PMW3901 vs PAA5100 by hover height; bare vs breakout (C-5/C-4/C-11).
+> 4. **Full-scale placement mockup at 32 mm** signs off the two-aperture layout (confirms C-1 in copper).
+> 5. **Client answers remaining OQs** (OQ-03, OQ-04, OQ-06, OQ-07) and the **schedule is re-planned** to a phase-gated timeline (clears S-1/S-3/C-12).
 >
 > **NO-GO** for *immediate* schematic/PCB capture under the current 5-day timeline with open blockers — that path leads to a re-spin.
 >
