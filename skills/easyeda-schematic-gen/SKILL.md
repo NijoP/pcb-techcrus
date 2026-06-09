@@ -26,7 +26,7 @@ the source of truth.
 1. **Read the truth source.** Open `build_sheet.md` (and `net_connection.md` if present).
    Identify the section's parts (ICs/connectors/FETs) and passives with their **exact
    nets** (pin → net) and values. The build sheet wins over any assumption.
-2. **Copy the template** `scripts/section_template.js` and fill **only the CONFIG block**
+2. **Copy the template** `../section_template.js` and fill **only the CONFIG block**
    at the top: `BASE_X/Y`, the `PARTS` array (ref, search query, match token(s), pin-map),
    and the `PASSIVES` array (ref, R|C, value, netA, netB). One section per file
    (e.g. `charger.js`). Do NOT change the engine below the CONFIG line.

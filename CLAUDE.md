@@ -6,7 +6,10 @@
    (rigorous net-by-net thinking, quantified, honest verdicts, "place nothing over wrong").
 2. **Follow the project skills in [`skills/`](skills/README.md).** Read the relevant
    `SKILL.md` *in full* before acting. The user may simply say **"follow the skills"** — that
-   means: run the loop below using these skills, no re-explaining needed.
+   means: run the loop below using these skills, no re-explaining needed. These skills are
+   packaged as the **`light-dome-hw`** plugin (see [`skills/README.md`](skills/README.md));
+   on a **fresh clone** activate them once: `claude plugin marketplace add <repo>` then
+   `claude plugin install light-dome-hw@light-dome-skills --scope project`.
 3. **Treat the docs as the source of truth**, in this order: `docs/build_sheet.md` →
    `docs/net_connection.md` → `docs/16_Engineering_Constraints_Verdict.md` → the rest of `docs/`.
 
@@ -43,8 +46,16 @@ in `detials/` (`transcription.md`, `transcription_roadout.md`).
 | USB-C input + ESD | `usb.js` | ✅ PASS (build_sheet §1) |
 | Charger (TP4056) | `charger.js` | ✅ PASS (build_sheet §2) |
 | Cell protection (DW01A+FS8205A) | `protection.js` | ✅ PASS (build_sheet §4) |
-| **LDO (ME6211)** | **next → `ldo.js`** | build_sheet §5 |
-| Fuel gauge, Expander, MCU, IMU, Optical-flow, ToF, Motors, Light dome | — | pending |
+| LDO (ME6211C33M5G-N) | `ldo.js` | ✅ PASS (build_sheet §5) |
+| Fuel gauge (MAX17048) | `fuelgauge.js` | ✅ PASS (build_sheet §6) |
+| I²C pull-ups + Expander (PCF8574T) | `expander.js` | ✅ PASS (build_sheet §7) |
+| MCU (ESP32-C3-MINI-1U-N4X) | `mcu.js` | ✅ PASS (build_sheet §8) |
+| RF — U.FL (J2) | — | ✅ DROPPED — -1U onboard IPEX (build_sheet §9) |
+| IMU — ICM-42688-P (SPI) | `imu.js` | ✅ PASS (build_sheet §10) |
+| Optical-flow — PMW3901 + 1.8V LDO (U10) | `optflow.js` | ✅ PASS (build_sheet §11) — VDD on new `+1V8` rail |
+| ToF — VL53L4CD (I²C) | `tof.js` | ✅ PASS (build_sheet §12) |
+| **Motor drivers ×4 (AO3400A + flyback)** | **next → `motors.js`** | build_sheet §13 |
+| Light dome | — | pending |
 
 **Open project-level items to resolve before netlist/PCB:** (1) consolidate all sections into
 **one schematic with multiple pages** (currently separate Schematic1/2/3 → nets won't merge,
@@ -53,8 +64,11 @@ designators collide); (2) run **project-wide Annotate**; (3) confirm online libr
 ## Git / housekeeping
 - Working branch: `docs/light-dome-32mm-update`. Commit/push only when asked; branch off `main`
   if on the default branch.
-- Tracked: `CLAUDE.md`, `skills/`, `docs/`, `*.js`, `detials/*.md` + images. **Ignored:**
-  `.claude/`, large audio (`detials/*.wav`, `*.m4a`).
+- Tracked: `CLAUDE.md`, `skills/`, `.claude-plugin/marketplace.json` (the `light-dome-hw`
+  plugin definition), `docs/`, `*.js`, `detials/*.md` + images. **Ignored:** `.claude/`
+  (incl. the per-clone plugin enable-state), large audio (`detials/*.wav`, `*.m4a`).
+- After editing a skill, **commit** then `claude plugin marketplace update light-dome-skills`
+  — the plugin caches the *committed* `skills/` tree, not the working copy.
 - End commit messages with the Co-Authored-By line per the harness rules.
 
 > TL;DR for a fresh terminal: read `skills/README.md`, act as senior SW+HW engineer, run the

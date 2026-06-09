@@ -21,5 +21,18 @@ quantified, honest verdicts; "place nothing over wrong"; verify each section bef
 - `section_template.js` — the clean section-builder engine (edit only the CONFIG block).
 - `easyeda-schematic-gen/`, `hw-design-docs/`, `senior-hw-review/` — the three skills.
 
-> These also exist globally in `~/.claude/skills/`; this committed copy makes them travel with
-> the repo so any clone/fresh terminal has the full workflow.
+## How these load (packaged as a plugin)
+These three skills are bundled into the **`light-dome-hw`** plugin, defined by the repo's
+[`.claude-plugin/marketplace.json`](../.claude-plugin/marketplace.json) (marketplace
+`light-dome-skills`, `source: ./skills`). This committed manifest makes the skills travel with
+the repo. A **fresh clone** activates them once with:
+
+```
+claude plugin marketplace add /abs/path/to/this/repo
+claude plugin install light-dome-hw@light-dome-skills --scope project
+```
+
+The plugin caches the **committed** `skills/` tree (keyed by commit), so after editing a skill,
+**commit** then `claude plugin marketplace update light-dome-skills` to refresh the cache. The
+enable-state lives in the gitignored `.claude/settings.json`, so the install step is per-clone;
+the skill *content* is fully tracked in git.

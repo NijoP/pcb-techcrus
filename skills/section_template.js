@@ -79,16 +79,26 @@
   function isWrongType(n,kind){ var s=(n||"").toLowerCase();
     if(kind==="R") return /(x7r|x5r|np0|c0g|\bcap\b|capacitor)/.test(s) && !/(res|ohm|waf|rc0603|crcw|erj)/.test(s);
     return /(resistor|\bres\b|0603waf|crcw|erj)/.test(s) && !/(cap|x7r|x5r|np0|c0g|cl10|cl05|grm|gcm)/.test(s); }
+  // value verification via EIA code in the part name (online search is non-deterministic)
+  function capPF(v){ var m=/^([\d.]+)\s*([pnu]?)/i.exec(v); if(!m) return null; var n=parseFloat(m[1]),u=m[2].toLowerCase(); return n*(u==="u"?1e6:u==="n"?1e3:1); }
+  function ohms(v){ var m=/^([\d.]+)\s*([kmr]?)/i.exec(v); if(!m) return null; var n=parseFloat(m[1]),u=m[2].toLowerCase(); return n*(u==="k"?1e3:u==="m"?1e6:1); }
+  function eia(x,minv,step){ if(!(x>=minv)) return null; var s=x,e=0; while(s>=step){ s/=10; e++; } return String(Math.round(s))+String(e); }
+  function valueCode(kind,val){ return kind==="C" ? eia(capPF(val),1,100) : eia(ohms(val),100,1000); } // C:1uF=105,100nF=104; R:100k=1003,5.1k=5101
   async function pickPassive(kind,val){
-    var q = valStr(kind,val)+" 0603 "+(kind==="R"?"resistor":"capacitor");
-    var r = await searchRetry(q); if(r===null) return null;
-    var arr = Array.isArray(r)?r:(r&&(r.deviceList||r.list||r.items||r.result||r.data));
-    if(!arr||!arr.length) return null;
-    L("  pass['"+q+"'] -> "+arr.slice(0,3).map(function(x){return x.name;}).join(" | "));
-    var clean = arr.filter(function(it){ var n=it.name||it.symbolName; return !isArray(n) && !isWrongType(n,kind); });
-    if(clean.length){ L("    -> "+clean[0].name); return clean[0]; }
-    var nonArr = arr.filter(function(it){ return !isArray(it.name||it.symbolName); });
-    return nonArr[0] || arr[0];
+    var code = valueCode(kind,val);
+    var queries=[ valStr(kind,val)+" 0603 "+(kind==="R"?"resistor":"capacitor") ];
+    if(kind==="C") queries.push(valStr(kind,val)+" 0603 X7R capacitor");
+    var seen=[];
+    for(var qi=0; qi<queries.length; qi++){
+      var r=await searchRetry(queries[qi]); if(r===null) continue;
+      var arr=Array.isArray(r)?r:(r&&(r.deviceList||r.list||r.items||r.result||r.data)); if(!arr||!arr.length) continue;
+      L("  pass['"+queries[qi]+"'] -> "+arr.slice(0,3).map(function(x){return x.name;}).join(" | "));
+      var clean=arr.filter(function(it){ var n=it.name||it.symbolName; return !isArray(n)&&!isWrongType(n,kind); });
+      seen=seen.concat(clean);
+      if(code){ for(var i=0;i<clean.length;i++){ if((clean[i].name||"").indexOf(code)>=0){ L("    -> "+clean[i].name+" (value "+val+", code "+code+")"); return clean[i]; } } }
+    }
+    if(seen.length){ if(code) L("    VALUE MISMATCH: wanted "+val+" (code "+code+") — none matched; picked "+seen[0].name+" — VERIFY"); else L("    -> "+seen[0].name); return seen[0]; }
+    return null;
   }
   var DESIG_KEY=null;
   async function discoverProps(){ try{ var n=await eda.sch_PrimitiveComponent.getAllPropertyNames();

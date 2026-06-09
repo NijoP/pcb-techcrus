@@ -59,10 +59,19 @@ early/unstable. Confirmed working on V2.2.45 "Full Online". Run from
    4-element array) as [0]; the 2-pin wiring then shorted it. **Fix:** `isArray()` rejects
    `^4D\d`, `CAY16`, `EXB`, "array/network"; prefer the first clean single.
 
-3. **Passive value precision.** `"10µF"` once returned 10 nF, and `isType` wrongly rejected
-   `CL10A106` (a real 10 µF). **Fix:** search `"<value> 0603 <resistor|capacitor>"`, use ASCII
-   `uF` (not `µF`), and only reject the *obviously* wrong type — trust the clean top hit.
-   Always sanity-check the chosen value in the log (`106`=10 µF, `104`=100 nF, `103`=10 nF).
+3. **Passive value precision — verify the EIA code (online search is non-deterministic).**
+   `"1µF"` came back with **only 100 nF / 470 pF / 30 pF** one run → the picker placed 100 nF for
+   the 1 µF caps. **Fix:** compute the expected **EIA code** and require it in the chosen part's
+   name; do a **2nd query** for caps (add `X7R`); if still missing, **log `VALUE MISMATCH`** and
+   fix by hand / LCSC. Cap codes: `1µF=105, 100nF=104, 10µF=106, 10nF=103, 4.7µF=475, 22µF=226`.
+   Resistor 4-digit: `100k=1003, 10k=1002, 1k=1001, 5.1k=5101, 2k=2001, 47k=4702, 100Ω=1000`.
+   Use ASCII `uF` (not `µF`) in queries; only reject the *obviously* wrong type.
+
+3b. **Pin the exact PACKAGE variant from the build sheet.** A family search returns multiple
+   packages — `"ME6211C33"` returned the **DFN `U4AG-N`** first, but the build sheet wants the
+   **SOT-23-5 `M5G-N`** (hand-rework-friendly per NFR-07). **Fix:** put the package suffix in the
+   query/token (e.g. `query "ME6211C33M5G"`, `token "me6211c33m5g|m5g"`) so wrong-package variants
+   are skipped. Always pick the footprint the build sheet specifies, not just the first match.
 
 4. **Two-pin nets shorted to one net.** `(pin.pinNumber=="1" || i===0)` double-fired when a
    symbol returned pins reversed → both ends got net A (R1 = CC1/CC1). **Fix:** assign **by

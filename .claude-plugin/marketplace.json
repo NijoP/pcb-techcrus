@@ -1,0 +1,23 @@
+{
+  "name": "light-dome-skills",
+  "owner": {
+    "name": "NijoP"
+  },
+  "metadata": {
+    "description": "Techcrus \"Light Dome\" project skills: hardware design docs, EasyEDA section generation, and senior hardware review.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "light-dome-hw",
+      "description": "Senior SW+HW workflow for the Techcrus Light Dome PCB: maintain build_sheet/net_connection docs, generate EasyEDA schematic sections by net name, and review them net-by-net for a PASS/CONDITIONAL/FAIL verdict.",
+      "source": "./skills",
+      "strict": false,
+      "skills": [
+        "./hw-design-docs",
+        "./easyeda-schematic-gen",
+        "./senior-hw-review"
+      ]
+    }
+  ]
+}
