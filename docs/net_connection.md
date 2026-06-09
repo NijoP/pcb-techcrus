@@ -20,6 +20,8 @@
 | `B-` | Raw cell negative (between cell and the protection FETs Q7) |
 | `VSYS` | Post-master-latch system rail (3.0–4.2 V) — motors, WS2812B, LDO input |
 | `+3V3` | LDO output — all logic + sensors + expander |
+| `+1V8` | 1.8 V LDO (U10) output — **PMW3901 VDD only** (abs-max 2.1 V); see §12 |
+| `OF_VREG` | PMW3901 internal-regulator output node — bypass caps only (not a rail) |
 | `GND` | System ground (single net; analog ref `GNDA` joins here at one point) |
 | `GNDA` | Quiet analog/RF ground island → single-point tie to `GND` |
 
@@ -64,7 +66,7 @@
 | `WS_DIN` | WS2812B chain data-in (top light dome) |
 | `WS_D2` | Data between LED1→LED2 |
 | `WS_DOUT` | End of LED chain (unused/expansion) |
-| `ANT` | ESP32 RF pad → U.FL center pin |
+| ~~`ANT`~~ | **Removed** — -1U module has no RF pad; antenna via module onboard IPEX (see §10) |
 | `EN` | ESP32 reset |
 | `IO9` | ESP32 boot strap / IMU_CS (idles high → normal boot) |
 
@@ -240,7 +242,7 @@ The master latch must turn the board OFF **even if firmware hangs or the I²C/ex
 
 ## 7. Fuel Gauge — MAX17048 (U6)
 
-**U6 — MAX17048 (TDFN-8):** VDD(CELL) ↔ `BAT+` (senses cell directly, no sense-R) · GND ↔ `GND` · SDA ↔ `I2C_SDA` · SCL ↔ `I2C_SCL` · ALRT ↔ `FG_ALRT` (→U9-P3) · QSTRT ↔ `GND` (or pad) · CTG/EN per datasheet.
+**U6 — MAX17048 (TDFN-8):** VDD(3) ↔ `BAT+` (single-cell supply, senses cell directly, no sense-R) · CELL(2) ↔ `BAT+` (MAX17048: internally NC — tie is benign / MAX17049 drop-in) · CTG(1) ↔ `GND` (datasheet "Connect to Ground", **not** a no-connect) · GND(4) ↔ `GND` · SDA(8) ↔ `I2C_SDA` · SCL(7) ↔ `I2C_SCL` · ALRT(5) ↔ `FG_ALRT` (→U9-P3) · QSTRT(6) ↔ `GND` · EP ↔ `GND` (datasheet "Connect to GND").
 
 | Part | Value | END-A | END-B | Note |
 |------|-------|-------|-------|------|
@@ -271,7 +273,7 @@ I²C devices (all share `I2C_SDA`/`I2C_SCL`, distinct addresses): **U3 VL53L4CD 
 | 3V3 | `+3V3` |
 | GND (all) | `GND` |
 | EN | `EN` |
-| ANT (RF pad) | `ANT` → U.FL |
+| ANT | *none* — RF is internal to the -1U module; no `ANT` pad/net (antenna → module onboard IPEX). See §10. |
 | IO18 | `USB_DM` |
 | IO19 | `USB_DP` |
 
@@ -283,16 +285,19 @@ I²C devices (all share `I2C_SDA`/`I2C_SCL`, distinct addresses): **U3 VL53L4CD 
 | C14 | 100 nF | `+3V3` | `GND` | module HF |
 | R19 | 10 kΩ | `EN` | `+3V3` | reset pull-up |
 | C15 | 100 nF | `EN` | `GND` | reset RC (power-on) |
-| R20 | 10 kΩ | `IO9` | `+3V3` | boot-strap pull-up (IMU_CS idles high) |
+| R20 | 10 kΩ | `IMU_CS` | `+3V3` | boot-strap pull-up (IO9==IMU_CS node, idles high) |
 
 > Flashing/debug is over **USB native** (no FTDI). `EN` and `IO9` are broken out to the header (§14) with a download test-pad on `IO9` as a fallback.
 
 ---
 
-## 10. RF — U.FL (J2)
+## 10. RF — Antenna (module onboard IPEX) — *no board connector*
 
-**J2 — U.FL-R-SMT01:** Center ↔ `ANT` (50 Ω GCPW < 5 mm from U1 RF pad, [06 §3](06_RF_Design_Guide.md)) · Shell/GND ↔ `GND` (ground-flanked + stitched).
-Off-board: U.FL pigtail → **ANT1** 2.4 GHz IPEX antenna.
+🔄 **2026-06-09:** **J2 U.FL DROPPED** (decision confirmed). U1 = **ESP32-C3-MINI-1U-N4X**:
+its RF is routed **internally to the module's own onboard IPEX/U.FL connector** — the module
+exposes **no RF pad**, so there is **no `ANT` net, no board RF trace, and no `J2`**. The
+2.4 GHz antenna plugs directly into U1's onboard IPEX.
+*Mechanical only:* keep U1's antenna-connector edge clear; pigtail → off-board 2.4 GHz antenna.
 
 ---
 
@@ -308,8 +313,9 @@ Off-board: U.FL pigtail → **ANT1** 2.4 GHz IPEX antenna.
 | SDI (MOSI) | `SPI_MOSI` |
 | SDO (MISO) | `SPI_MISO` |
 | CS | `IMU_CS` |
-| INT1 | `IMU_INT` (→ MCU IO3) |
-| INT2 | `GND` or header (unused) |
+| INT1/INT | `IMU_INT` (→ MCU IO3) |
+| INT2/FSYNC/CLKIN | NC — one **multiplexed** pin; INT2 (default, disabled output) / FSYNC / CLKIN all unused → leave NC (GND would short INT2 if firmware enables it) |
+| RESV (×5) | DNC (datasheet: do not connect reserved pins) |
 
 | Part | Value | END-A | END-B | Note |
 |------|-------|-------|-------|------|
@@ -322,22 +328,33 @@ Off-board: U.FL pigtail → **ANT1** 2.4 GHz IPEX antenna.
 
 ## 12. Optical-Flow — PMW3901 (U8, SPI, bottom-centre)
 
-**U8 — PMW3901 (4-wire SPI), at the EXACT board-bottom centre, facing down (lens + aperture):**
+🔄 **2026-06-09 POWER REWORK** — bare COB PMW3901MB **VDD abs-max 2.1 V** ⇒ added 1.8 V LDO **U10** (`+1V8`); `VREG` = bypass-only internal-reg output. Datasheet-verified (ref schematic Fig 8).
+
+**U8 — PMW3901MB-TXQT (bare COB, 4-wire SPI), EXACT board-bottom centre, facing down:**
 | U8 pin | Net |
 |--------|-----|
-| VDD / VDDIO | `+3V3` (via breakout reg if used) |
-| GND | `GNDA` |
+| VDDIO | `+3V3` (1.8–3.6 V) |
+| VDD | `+1V8` (**abs-max 2.1 V — NOT +3V3**) |
+| VREG | `OF_VREG` (internal-reg output → bypass caps only, do not load) |
+| GND / centre pad (29) | `GNDA` |
 | SCLK | `SPI_SCLK` |
 | MOSI | `SPI_MOSI` |
 | MISO | `SPI_MISO` |
 | NCS (CS) | `OF_CS` |
 | MOTION | `OF_INT` (→ U9-P6) |
-| RESET | `+3V3` via R (or per breakout) |
+| NRESET | `+3V3` — tied high (deasserted); no spare GPIO drives reset |
+| LED_N (20) | NC (ref schematic) |
+
+**U10 — ME6211C18M5G-N (1.8 V LDO):** VIN ↔ `+3V3` · EN ↔ `+3V3` (always on) · VOUT ↔ `+1V8` · GND ↔ `GNDA`.
 
 | Part | Value | END-A | END-B | Note |
 |------|-------|-------|-------|------|
-| C18 | 100 nF | `+3V3` | `GNDA` | decouple |
-| C19 | 1 µF | `+3V3` | `GNDA` | decouple |
+| C34 | 1 µF | `+3V3` | `GNDA` | U10 VIN |
+| C19 | 1 µF | `+1V8` | `GNDA` | U10 VOUT + VDD bulk |
+| C18 | 100 nF | `+1V8` | `GNDA` | VDD decap |
+| C35 | 100 nF | `+3V3` | `GNDA` | VDDIO decap |
+| C31 | 4.7 µF | `OF_VREG` | `GNDA` | VREG bypass (bulk) |
+| C33 | 100 nF | `OF_VREG` | `GNDA` | VREG bypass (HF) |
 | R21 | 10 kΩ | `OF_CS` | `+3V3` | CS idle-high |
 
 > Shares the SPI bus with U2 (separate CS). Needs clear downward optical cone + lens standoff (own shell window), [09 §3](09_Component_Placement.md).
@@ -372,12 +389,12 @@ Off-board: U.FL pigtail → **ANT1** 2.4 GHz IPEX antenna.
 Each channel = **one AO3400A low-side N-FET**, gate from `PWMn`, drain = `Mn`, **driving up to 2 motors** (motors wire between `VSYS` and `Mn`). Pattern repeats for n = 1..4.
 
 **Qn — AO3400A:** Gate ↔ `PWMn` (via Rg) · Drain ↔ `Mn` · Source ↔ `GND`.
-**Dn — SS14/B5819W flyback:** Anode ↔ `Mn` · Cathode ↔ `VSYS`.
-**Motor header J_Mn (2 motors):** pin1 ↔ `VSYS`, pin2 ↔ `Mn` (both motors in parallel: `VSYS`→motor→`Mn`).
+**Dn — SS54 flyback (5 A, SMC):** Anode ↔ `Mn` · Cathode ↔ `VSYS`. *(🔄 2026-06-10: upsized from SS14 — 1 A undersized for the ~4–5 A/channel sizing.)*
+**Motor solder pads (no connector):** `MPnV` ↔ `VSYS`, `MPnM` ↔ `Mn` — motor wires soldered directly (both motors in parallel: `VSYS`→motor→`Mn`). Size pads for wire gauge at layout.
 
 | Part | Value | END-A | END-B | Note (per channel n=1..4) |
 |------|-------|-------|-------|------|
-| Rg(n) — R24/26/28/30 | 33 Ω | `PWMn` | Qn gate | gate series (EMI) |
+| Rg(n) — R24/26/28/30 | 47 Ω | `PWMn` | Qn gate | gate series — 🔄 33→47Ω (GPIO peak ≤33 mA, in-spec) |
 | Rgs(n) — R25/27/29/31 | 100 kΩ | Qn gate | `GND` | gate pulldown → **off at boot** |
 | C(n) — C22/23/24/25 | 100 nF | `Mn` | `VSYS` | motor-terminal EMI cap |
 
@@ -412,7 +429,7 @@ Client mentioned **two light outputs** → a 2-LED 1-wire chain on a single GPIO
 
 ## 16. I²C GPIO Expander — PCF8574 (U9) *(new part)*
 
-**U9 — PCF8574(A):** VDD ↔ `+3V3` · GND ↔ `GND` · SDA ↔ `I2C_SDA` · SCL ↔ `I2C_SCL` · A0/A1/A2 ↔ `GND` (addr 0x20) · /INT ↔ header pad (polled).
+**U9 — PCF8574(A):** VDD ↔ `+3V3` · GND ↔ `GND` · SDA ↔ `I2C_SDA` · SCL ↔ `I2C_SCL` · A0/A1/A2 ↔ `GND` (addr 0x20 — **non-A PCF8574T**; PCF8574A would be 0x38) · /INT ↔ `EXP_INT` (header pad, polled; no pull-up per design).
 | U9 port | Net | Direction |
 |---------|-----|-----------|
 | P0 | `HOLD` | out → latch keep-alive |
@@ -433,13 +450,13 @@ Client mentioned **two light outputs** → a 2-LED 1-wire chain on a single GPIO
 ## 17. Break-out Headers / Castellations (H1) — FR-17
 
 Expose **every functional net** to perimeter castellations / a fine-pitch header (one pad per net):
-`VBUS · VSYS · +3V3 · BAT+ · GND · USB_DP · USB_DM · EN · IO9 · I2C_SDA · I2C_SCL · SPI_SCLK · SPI_MOSI · SPI_MISO · IMU_CS · OF_CS · IMU_INT · WS_DIN · PWM1 · PWM2 · PWM3 · PWM4 · M1 · M2 · M3 · M4 · CHG_STAT · FG_ALRT · TOF_XSHUT · TOF_INT · OF_INT · U9-/INT`.
+`VBUS · VSYS · +3V3 · +1V8 · BAT+ · GND · USB_DP · USB_DM · EN · IO9 · I2C_SDA · I2C_SCL · SPI_SCLK · SPI_MOSI · SPI_MISO · IMU_CS · OF_CS · IMU_INT · WS_DIN · PWM1 · PWM2 · PWM3 · PWM4 · M1 · M2 · M3 · M4 · CHG_STAT · FG_ALRT · TOF_XSHUT · TOF_INT · OF_INT · EXP_INT`.
 Each header pad simply carries the matching net label (no components). Scope per [OQ-12](01_Project_Requirement_Analysis.md).
 
 ---
 
 ## 18. Test Points
-Dedicated TPs (net label only): `VBUS`, `VSYS`, `+3V3`, `BAT+`, `B-`, `GND`, `GNDA`, `ANT`-GND-ref, each `Mn`. For bring-up ([12](12_Validation_Test_Plan.md)).
+Dedicated TPs (net label only): `VBUS`, `VSYS`, `+3V3`, `BAT+`, `B-`, `GND`, `GNDA`, each `Mn`. For bring-up ([12](12_Validation_Test_Plan.md)).
 
 ---
 
@@ -452,10 +469,12 @@ Dedicated TPs (net label only): `VBUS`, `VSYS`, `+3V3`, `BAT+`, `B-`, `GND`, `GN
 | `VBUS` | J1.VBUS×2, U4.VCC, U4.CE, D5.VBUS, D6.A, C1, C2, C4, H1 |
 | `BAT+` | Cell+, U4.BAT, U6.VDD, Q5.S, R6, R7, R9, R13, C3, C11, C12, H1 |
 | `B-` | Cell−, Q7.S1, U5.GND, C5 |
-| `VSYS` | Q5.D, D6.K, U7.VIN, R14, C7, C26, C27, LED1.VDD, LED2.VDD, C28, C29, D1..D4.K, C22..C25(END-B), J_M1..4.pin1, H1, TP |
-| `+3V3` | U7.VOUT, U1.3V3, U2.VDD/VDDIO, U3.VDD, U8.VDD, U6→(no, BAT+), U9.VDD, R5,R15,R17,R18,R19,R20,R21,R22,R23, C8,C9,C10,C13,C14,C16,C17,C18,C19,C20,C21,C30, H1, TP |
-| `GND` | system ground return — J1.GND, U1.GND, U4.GND, U7.GND, U6.GND, U9.GND, Q1..Q4.S, Q6.S, Q7.S2, SW1.2, R1,R2,R4,R10,R12,Rgs(n), C1,C2,C3,C4,C6(no→BAT+),C7,C8,C9,C10,C13,C14,C15,C26,C27,C28,C29,C30, LED1.GND, LED2.GND, D5.GND, TP |
-| `GNDA` | U2.GND, U3.GND, U8.GND, C16,C17,C18,C19,C20,C21 → single-point to `GND` |
+| `VSYS` | Q5.D, D6.K, U7.VIN, R14, C7, C26, C27, LED1.VDD, LED2.VDD, C28, C29, D1..D4.K, C22..C25(END-B), MP1V..MP4V (motor VSYS pads), H1, TP |
+| `+3V3` | U7.VOUT, U1.3V3, U2.VDD/VDDIO, U3.VDD, **U8.VDDIO**, U10.VIN, U10.EN, U6→(no, BAT+), U9.VDD, R5,R15,R17,R18,R19,R20,R21,R22,R23, C8,C9,C10,C13,C14,C16,C17,C20,C21,C34,C35,C30, H1, TP |
+| `+1V8` | U10.VOUT, U8.VDD, C18, C19 (PMW3901 core supply, abs-max 2.1 V) |
+| `OF_VREG` | U8.VREG, C31, C33 (bypass only — do not load) |
+| `GND` | system ground return — J1.GND, U1.GND, U4.GND, U7.GND, U6.GND/CTG/QSTRT/EP, U9.GND, Q1..Q4.S, Q6.S, Q7.S2, SW1.2, R1,R2,R4,R10,R12,Rgs(n), C1,C2,C3,C4,C6(no→BAT+),C7,C8,C9,C10,C13,C14,C15,C26,C27,C28,C29,C30, LED1.GND, LED2.GND, D5.GND, TP |
+| `GNDA` | U2.GND, U3.GND, U8.GND(+pad), U10.GND, C16,C17,C18,C19,C20,C21,C31,C33,C34,C35 → single-point to `GND` |
 | `USB_DP` | J1.D+×2, D5.IO1, U1.IO19, H1 |
 | `USB_DM` | J1.D−×2, D5.IO2, U1.IO18, H1 |
 | `CC1`/`CC2` | J1.CC1/CC2, R1/R2 |
@@ -481,11 +500,13 @@ Dedicated TPs (net label only): `VBUS`, `VSYS`, `+3V3`, `BAT+`, `B-`, `GND`, `GN
 | `EN` | U1.EN, R19, C15, H1 |
 | `IO9` | U1.IO9(=IMU_CS), R20, H1 |
 | `PWM1..4` | U1.IO0/IO1/IO20/IO21, Rg(n), H1 |
-| `M1..4` | Qn.D, Dn.A, C(n).END-A, J_Mn.pin2, H1, TP |
-| `WS_DIN` | U1.IO10, R32 |
+| `Q1_G..Q4_G` | Qn.G, Rg(n).END-B (47Ω from PWMn), Rgs(n).END-A (100k to GND) — gate node, off at boot |
+| `M1..4` | Qn.D, Dn.A, C(n).END-A, MPnM (motor Mn pad), H1, TP |
+| `WS_DIN` | U1.IO10, R32.END-A |
+| `LED1_DIN` | R32.END-B (330Ω series), LED1.DIN |
 | `WS_D2` | LED1.DOUT, LED2.DIN |
 | `WS_DOUT` | LED2.DOUT (unused/expansion) |
-| `ANT` | U1.RF pad, J2.center |
+| ~~`ANT`~~ | **Removed** — no RF pad on -1U; antenna → module onboard IPEX (no `J2`) |
 | `CHG_PROG` | U4.PROG, R3 |
 | `CHG_TEMP` | U4.TEMP, R4 |
 
@@ -516,6 +537,6 @@ What this net list does *beyond* a naïve schematic, and why:
 | **C-9 light** | **SK6812** (3.3 V-capable) recommended over WS2812B for low-batt color | §15 |
 | **C-5 optical-flow** | **PAA5100 near-field** drop-in if hover < 80 mm; optical-flow is optional-populate | §12 |
 | **AF-1 pins** | IMU **interrupt-driven on SPI**, PCF8574 expander for slow lines, **exact 15-GPIO fit** | §1, §16 |
-| **EMI/RF** | Star `GNDA`→`GND`, motor flyback + 0.1 µF at each `Mn`, gate series R + boot-safe pulldowns, RF on `ANT` only | §11–§14, §10 routing |
+| **EMI/RF** | Star `GNDA`→`GND`, motor flyback + 0.1 µF at each `Mn`, gate series R + boot-safe pulldowns, RF internal to -1U module (onboard IPEX) | §11–§14, §10 |
 
 **Still requires a human decision before capture (not solvable in the net list):** the **high-C cell + connector** (C-3), the **motor-control topology** (C-7 — 2/channel vs independent vs braking), and a **32 mm placement mockup** sign-off (C-1 residual). These are the gating items in [14 §9](14_Design_Readiness_Review.md).

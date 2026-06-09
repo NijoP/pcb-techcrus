@@ -14,7 +14,7 @@
 ---
 
 ## Build order (do in this sequence)
-1. Power rails & ports → 2. USB-C + ESD → 3. Charger → 4. Protection → 5. Master latch (+HW-OFF) → 6. LDO → 7. Fuel gauge → 8. I²C pull-ups + expander → 9. MCU → 10. RF/U.FL → 11. IMU → 12. Optical-flow → 13. ToF → 14. Motors → 15. Light dome → 16. Headers → 17. Compile/DRC.
+1. Power rails & ports → 2. USB-C + ESD → 3. Charger → 4. Protection → 5. Master latch (+HW-OFF) → 6. LDO → 7. Fuel gauge → 8. I²C pull-ups + expander → 9. MCU → 10. RF (module IPEX, no J2) → 11. IMU → 12. Optical-flow → 13. ToF → 14. Motors → 15. Light dome → 16. Headers → 17. Compile/DRC.
 
 Global power ports to drop first: `[ ] GND  [ ] +3V3  [ ] VSYS  [ ] BAT+  [ ] VBUS`
 
@@ -126,12 +126,15 @@ Passives: `[ ] R14` 100 kΩ `LDO_EN`–`VSYS` · `[ ] C7` 1 µF `VSYS`–`GND` �
 **`[ ] U6` — MAX17048G+T10** · *Lib:* `MAX17048` (TDFN-8)
 | Pin | NET |
 |-----|-----|
-| VDD (CELL) | `BAT+` |
-| GND | `GND` |
-| SDA | `I2C_SDA` |
-| SCL | `I2C_SCL` |
-| ALRT | `FG_ALRT` |
-| QSTRT | `GND` (or pad) |
+| VDD (3) | `BAT+` (single-cell supply 2.5–4.5 V; bypass 0.1 µF) |
+| CELL (2) | `BAT+` (MAX17048: NC internally — tie to BAT+ is benign / 17049 drop-in) |
+| CTG (1) | `GND` (datasheet "Connect to Ground" — **not** a no-connect) |
+| GND (4) | `GND` |
+| ALRT (5) | `FG_ALRT` |
+| QSTRT (6) | `GND` ("Connect to GND if not used") |
+| SCL (7) | `I2C_SCL` |
+| SDA (8) | `I2C_SDA` |
+| EP | `GND` (datasheet "Connect to GND") |
 
 Passives: `[ ] C11` 1 µF `BAT+`–`GND` · `[ ] C12` 100 nF `BAT+`–`GND` · `[ ] R15` 10 kΩ `FG_ALRT`–`+3V3`
 
@@ -157,6 +160,9 @@ Pull-ups: `[ ] R17` 4.7 kΩ `I2C_SDA`–`+3V3` · `[ ] R18` 4.7 kΩ `I2C_SCL`–
 | P5 | `TOF_INT` |
 | P6 | `OF_INT` |
 | P7 | (spare) |
+| /INT | `EXP_INT` (open-drain, polled → header pad; no pull-up per design) |
+
+Decoupling: `[ ] C30` 100 nF `+3V3`–`GND` (U9 VDD decouple)
 | /INT | test pad |
 
 Passive: `[ ] C30` 100 nF `+3V3`–`GND`
@@ -171,7 +177,7 @@ Passive: `[ ] C30` 100 nF `+3V3`–`GND`
 | 3V3 | `+3V3` | supply |
 | GND (all) | `GND` | ground |
 | EN | `EN` | reset |
-| RF / ANT pad | `ANT` | to U.FL |
+| RF | *internal* | -1U routes RF to its onboard IPEX — no board pad/net (see §9) |
 | IO18 | `USB_DM` | USB D− |
 | IO19 | `USB_DP` | USB D+ |
 | IO0 | `PWM1` | motor ch1 |
@@ -193,14 +199,16 @@ Passives: `[ ] C13` 10 µF `+3V3`–`GND` · `[ ] C14` 100 nF `+3V3`–`GND` · 
 
 ---
 
-## 9. RF — U.FL (J2)
+## 9. RF — Antenna (module onboard IPEX) — *no board connector*
 
-**`[ ] J2` — U.FL-R-SMT01** · *Lib:* `U.FL-R-SMT` / `IPEX`
-| Pin | NET |
-|-----|-----|
-| Center | `ANT` |
-| Shell/GND | `GND` |
-50 Ω GCPW < 5 mm from U1 RF pad. Off-board: J2 → IPEX 2.4 GHz antenna.
+🔄 **2026-06-09:** **J2 U.FL DROPPED.** U1 is the **ESP32-C3-MINI-1U-N4X**, whose RF is
+routed **internally to the module's own onboard IPEX/U.FL connector** — the module symbol
+exposes **no `ANT`/`RF` pad**, so there is no board-level RF net to route. The 2.4 GHz
+antenna **plugs directly into U1's onboard IPEX**. No board-edge connector, no `ANT` net,
+no RF trace, no `J2` BOM line. (Decision confirmed by client/owner; see [09] RF docs.)
+
+*Mechanical only:* keep the module's antenna/connector edge clear; route the IPEX pigtail
+to the off-board 2.4 GHz antenna.
 
 ---
 
@@ -215,28 +223,47 @@ Passives: `[ ] C13` 10 µF `+3V3`–`GND` · `[ ] C14` 100 nF `+3V3`–`GND` · 
 | SDI (MOSI) | `SPI_MOSI` |
 | SDO (MISO) | `SPI_MISO` |
 | CS | `IMU_CS` |
-| INT1 | `IMU_INT` |
-| INT2 | `GND`/pad |
+| INT1/INT | `IMU_INT` |
+| INT2/FSYNC/CLKIN | NC (one **multiplexed** pin; all three unused; defaults to INT2 output → leave NC, do **not** GND) |
+| RESV (all) | DNC (datasheet: do not connect reserved pins) |
+
+*Symbol pin names (LGA-14, verified):* `AP_SDO/AP_AD0`=MISO, `AP_SCL/AP_SCLK`=SCLK, `AP_SDA/AP_SDIO/AP_SDI`=MOSI, `AP_CS`=CS, `INT1/INT`, `INT2/FSYNC/CLKIN`, ×5 `RESV`.
 
 Passives: `[ ] C16` 100 nF `+3V3`–`GNDA` · `[ ] C17` 1 µF `+3V3`–`GNDA`
 
 ---
 
-## 11. Optical-Flow — PMW3901 (U8, SPI) — exact bottom-centre
+## 11. Optical-Flow — PMW3901MB (U8, SPI) + 1.8 V LDO (U10) — exact bottom-centre
 
-**`[ ] U8`** · *Lib:* `PMW3901` (or `PAA5100JE` near-field if hover < 80 mm — C-5)
+🔄 **2026-06-09:** **POWER REWORK.** The bare COB **PMW3901MB-TXQT** has **VDD abs-max
+2.1 V** (1.8–2.0 V nom) — it **cannot** sit on `+3V3`. Added a **dedicated 1.8 V LDO (U10)**
+making rail **`+1V8`** for VDD; `VDDIO`=`+3V3`; `VREG` is the **internal-regulator output =
+bypass only** (4.7 µF+100 nF), not a supply. Datasheet-verified (PMW3901MB ref schematic Fig 8).
+
+**`[ ] U8` — PMW3901MB-TXQT** (COB, face-down, centre pad = `GNDA`) · *Lib:* `PMW3901`
 | Pin | NET |
 |-----|-----|
-| VDD / VDDIO | `+3V3` |
-| GND | `GNDA` |
-| SCLK | `SPI_SCLK` |
-| MOSI | `SPI_MOSI` |
-| MISO | `SPI_MISO` |
+| VDDIO | `+3V3` |
+| VDD | `+1V8` (**not +3V3** — abs-max 2.1 V) |
+| VREG | `OF_VREG` (bypass only: 4.7 µF + 100 nF → `GNDA`) |
+| GND / centre pad (29) | `GNDA` |
+| SCLK / MOSI / MISO | `SPI_SCLK` / `SPI_MOSI` / `SPI_MISO` |
 | NCS | `OF_CS` |
 | MOTION | `OF_INT` |
-| RESET | `+3V3` (via R) |
+| NRESET | `+3V3` (tied high/deasserted — no spare GPIO drives reset) |
+| LED_N (20) | NC (ref schematic) |
 
-Passives: `[ ] C18` 100 nF `+3V3`–`GNDA` · `[ ] C19` 1 µF `+3V3`–`GNDA` · `[ ] R21` 10 kΩ `OF_CS`–`+3V3`
+**`[ ] U10` — ME6211C18M5G-N** (1.8 V LDO, SOT-23-5) · *Lib:* `ME6211C18`
+| Pin | NET |
+|-----|-----|
+| VIN | `+3V3` |
+| EN | `+3V3` (always on) |
+| VOUT | `+1V8` |
+| GND | `GNDA` |
+
+Passives: `[ ] C34` 1 µF `+3V3`–`GNDA` (U10 VIN) · `[ ] C19` 1 µF `+1V8`–`GNDA` (U10 VOUT + VDD bulk) ·
+`[ ] C18` 100 nF `+1V8`–`GNDA` (VDD decap) · `[ ] C35` 100 nF `+3V3`–`GNDA` (VDDIO decap) ·
+`[ ] C31` 4.7 µF `OF_VREG`–`GNDA` · `[ ] C33` 100 nF `OF_VREG`–`GNDA` · `[ ] R21` 10 kΩ `OF_CS`–`+3V3`
 
 ---
 
@@ -258,13 +285,13 @@ Passives: `[ ] C20` 100 nF `+3V3`–`GNDA` · `[ ] C21` 10 µF `+3V3`–`GNDA` �
 
 ## 13. Motor Drivers ×4 (Q1–Q4, D1–D4) — each ≤2 motors
 
-Repeat for **n = 1…4** (Q1/D1/J_M1 use `PWM1`/`M1`, etc.):
+Repeat for **n = 1…4** (Q1/D1/MP1 use `PWM1`/`M1`, etc.):
 
 **`[ ] Qn` — AO3400A** — G=`PWMn` (via Rg), D=`Mn`, S=`GND`
-**`[ ] Dn` — SS14/B5819W** flyback — A=`Mn`, K=`VSYS`
-**`[ ] J_Mn` — 2-pin motor header** — pin1=`VSYS`, pin2=`Mn` *(both motors in parallel)*
+**`[ ] Dn` — SS54** (5 A, SMC) flyback — A=`Mn`, K=`VSYS` *(🔄 upsized from SS14: 1 A was undersized for ~4–5 A/channel)*
+**`[ ] MPnV/MPnM` — motor SOLDER PADS** (no connector) — `MPnV`=`VSYS`, `MPnM`=`Mn` *(motor wires soldered; both motors in parallel across VSYS→Mn; size pads for wire gauge at layout)*
 
-Per-channel passives (n=1..4): `[ ] Rg(n)` 33 Ω `PWMn`–`Qn.G` · `[ ] Rgs(n)` 100 kΩ `Qn.G`–`GND` · `[ ] C(n)` 100 nF `Mn`–`VSYS`
+Per-channel passives (n=1..4): `[ ] Rg(n)` **47 Ω** `PWMn`–`Qn.G` *(🔄 33Ω→47Ω: limits ESP32 GPIO gate-drive peak to ~33 mA, in-spec)* · `[ ] Rgs(n)` 100 kΩ `Qn.G`–`GND` · `[ ] C(n)` 100 nF `Mn`–`VSYS`
 Shared: `[ ] C26` 22 µF `VSYS`–`GND` · `[ ] C27` 22 µF `VSYS`–`GND`
 `[ ] Option:` parallel FET **Qn′** per channel (DNP) for thermal — C-10. Route `Mn`/`VSYS` on **2 oz / planes**.
 

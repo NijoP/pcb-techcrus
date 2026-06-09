@@ -54,8 +54,9 @@ in `detials/` (`transcription.md`, `transcription_roadout.md`).
 | IMU — ICM-42688-P (SPI) | `imu.js` | ✅ PASS (build_sheet §10) |
 | Optical-flow — PMW3901 + 1.8V LDO (U10) | `optflow.js` | ✅ PASS (build_sheet §11) — VDD on new `+1V8` rail |
 | ToF — VL53L4CD (I²C) | `tof.js` | ✅ PASS (build_sheet §12) |
-| **Motor drivers ×4 (AO3400A + flyback)** | **next → `motors.js`** | build_sheet §13 |
-| Light dome | — | pending |
+| Motor drivers ×4 (AO3400A + SS54) | `motors.js` | ✅ PASS (build_sheet §13) — Rg 47Ω, solder pads |
+| Light Dome — WS2812B ×2 | `lightdome.js` | ✅ PASS (build_sheet §14) |
+| **— ALL SECTIONS COMPLETE —** | **next: consolidate → Annotate → netlist → DRC** | project-level wrap-up |
 
 **Open project-level items to resolve before netlist/PCB:** (1) consolidate all sections into
 **one schematic with multiple pages** (currently separate Schematic1/2/3 → nets won't merge,

@@ -83,11 +83,23 @@
   function capPF(v){ var m=/^([\d.]+)\s*([pnu]?)/i.exec(v); if(!m) return null; var n=parseFloat(m[1]),u=m[2].toLowerCase(); return n*(u==="u"?1e6:u==="n"?1e3:1); }
   function ohms(v){ var m=/^([\d.]+)\s*([kmr]?)/i.exec(v); if(!m) return null; var n=parseFloat(m[1]),u=m[2].toLowerCase(); return n*(u==="k"?1e3:u==="m"?1e6:1); }
   function eia(x,minv,step){ if(!(x>=minv)) return null; var s=x,e=0; while(s>=step){ s/=10; e++; } return String(Math.round(s))+String(e); }
-  function valueCode(kind,val){ return kind==="C" ? eia(capPF(val),1,100) : eia(ohms(val),100,1000); } // C:1uF=105,100nF=104; R:100k=1003,5.1k=5101
+  // UNI-ROYAL 0603WAF sub-100Ω 1% codes: 10..99Ω => "<3sig>J" (47->470J, 33->330J);
+  // 1..9.99Ω => "<d>R<dd>" (4.7->4R70); <1Ω => "R<ddd>".  (verified: 0603WAF470JT5E = 47Ω)
+  function rLowCode(R){
+    if(R>=10) return (""+Math.round(R*10))+"J";
+    if(R>=1){ var s2=(""+Math.round(R*100)); while(s2.length<3) s2="0"+s2; return s2.slice(0,1)+"R"+s2.slice(1); }
+    var s3=(""+Math.round(R*1000)); while(s3.length<3) s3="0"+s3; return "R"+s3;
+  }
+  function valueCode(kind,val){ // C:1uF=105,100nF=104; R>=100:100k=1003,5.1k=5101; R<100:33=33R0
+    if(kind==="C") return eia(capPF(val),1,100);
+    var R=ohms(val); if(R==null) return null;
+    return R>=100 ? eia(R,100,1000) : rLowCode(R);
+  }
   async function pickPassive(kind,val){
     var code = valueCode(kind,val);
     var queries=[ valStr(kind,val)+" 0603 "+(kind==="R"?"resistor":"capacitor") ];
     if(kind==="C") queries.push(valStr(kind,val)+" 0603 X7R capacitor");
+    if(kind==="R"){ var Rv=ohms(val); if(Rv!=null && Rv<100) queries.unshift("0603WAF"+rLowCode(Rv)+"T5E"); } // exact UNI-ROYAL PN: 47Ω=0603WAF470JT5E
     var seen=[];
     for(var qi=0; qi<queries.length; qi++){
       var r=await searchRetry(queries[qi]); if(r===null) continue;
