@@ -474,7 +474,7 @@ Dedicated TPs (net label only): `VBUS`, `VSYS`, `+3V3`, `BAT+`, `B-`, `GND`, `GN
 | `+1V8` | U10.VOUT, U8.VDD, C18, C19 (PMW3901 core supply, abs-max 2.1 V) |
 | `OF_VREG` | U8.VREG, C31, C33 (bypass only — do not load) |
 | `GND` | system ground return — J1.GND, U1.GND, U4.GND, U7.GND, U6.GND/CTG/QSTRT/EP, U9.GND, Q1..Q4.S, Q6.S, Q7.S2, SW1.2, R1,R2,R4,R10,R12,Rgs(n), C1,C2,C3,C4,C6(no→BAT+),C7,C8,C9,C10,C13,C14,C15,C26,C27,C28,C29,C30, LED1.GND, LED2.GND, D5.GND, TP |
-| `GNDA` | U2.GND, U3.GND, U8.GND(+pad), U10.GND, C16,C17,C18,C19,C20,C21,C31,C33,C34,C35 → single-point to `GND` |
+| `GNDA` | U2.GND, U3.GND, U8.GND(+pad), U10.GND, C16,C17,C18,C19,C20,C21,C31,C33,C34,C35, **R37** → single-point to `GND` via **R37 0Ω net-tie** |
 | `USB_DP` | J1.D+×2, D5.IO1, U1.IO19, H1 |
 | `USB_DM` | J1.D−×2, D5.IO2, U1.IO18, H1 |
 | `CC1`/`CC2` | J1.CC1/CC2, R1/R2 |
