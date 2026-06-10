@@ -14,7 +14,7 @@ the EasyEDA **DRC report (2026-06-10 16:00)** + the `[FINAL]` build log.
 > ### 🟡 CONDITIONAL GO — the merged schematic is electrically sound; **1 real blocker** (a broken library part), everything else is by-design or finishing work.
 > Build log: **36 parts + 67 passives, 0 skipped, 0 UNMATCHED, 0 value-mismatch** → every pin token-matched and every value verified by EIA code. DRC: **Fatal 0 · Error 1 · Warning 4 · Info 103**. The **single Error is a symbol/footprint pin-pad mismatch in the chosen ESP32 library device** (not a wiring error). The 4 warnings are all **intentional** (2 by-design single-pin nets + NC pins needing flags). The 103 info lines are **"not annotated yet"** (one Annotate pass clears ~100 of them). No shorts, no floating *driven* pins, no wrong-part/array picks, no designator collisions.
 
-**Must-fix before PCB:** (1) replace U1 with a sound ESP32-C3-MINI-1U-N4 device (LCSC C2911374); (2) add the `GNDA↔GND` net-tie; (3) project-wide Annotate; (4) add D7 + review the master-latch block. (1)+(2) are applied in the regenerated `final.js`.
+**Must-fix before PCB:** (1) **U1 ESP32 part — symbol/footprint pad mismatch (pins 54–61); fix at the PART level** (replace device / edit footprint so the EPAD maps to GND) — *the generator cannot fix this; a search swap to C2911374 did not clear it*; (2) ✅ `GNDA↔GND` net-tie — **done (R37 0 Ω, confirmed in re-run)**; (3) project-wide Annotate; (4) add D7 + review the master-latch block.
 
 ---
 
@@ -22,7 +22,7 @@ the EasyEDA **DRC report (2026-06-10 16:00)** + the `[FINAL]` build log.
 
 | Class | Count | What it is | Disposition |
 |---|---:|---|---|
-| 🔴 **Error** | **1** | `ESP32-C3-MINI-1U-N4` pins **54–61 have no corresponding pad` | **REAL** — defective library device (61-pin symbol vs 53-pad footprint). Fix by part swap. |
+| 🔴 **Error** | **1** | `ESP32-C3-MINI-1U-N4` pins **54–61 have no corresponding pad` | **REAL & PERSISTENT** — defective library device: 61-pin symbol vs the real module's **53 pads** (confirmed: Espressif datasheet = 53 pins). Pins 54–61 are **phantom EPAD/GND** splits. A search-based part swap did **not** clear it (the device family carries the broken symbol) → **fix at the PART level**, not the generator (see §5 item 1). |
 | 🟡 Warn | 1 | `EXP_INT` single-pin net | **By design** — PCF8574 /INT → header pad (polled in firmware). Bring to H1 pad or place a No-Connect. Not electrical. |
 | 🟡 Warn | 1 | `WS_DOUT` single-pin net | **By design** — LED chain expansion output. Bring to H1 pad or NC. Not electrical. |
 | 🟡 Warn | 2 | "Pins floating … place No-Connect" (two lists) | **Intentional NC pins** — USB-C SBU (B8/A8), ME6211 NC, ESP32 NC, IMU RESV/INT2-mux, PMW3901 COB NC pins. Place NC-flags for a clean DRC; no missing connections. |
@@ -100,8 +100,8 @@ Designators **unique (105 refs, 0 duplicates)** in the generator; final uniquene
 
 | # | Severity | Finding | Action | Status |
 |---|---|---|---|---|
-| 1 | 🔴 Error | ESP32 device symbol(61)/footprint(53) pad mismatch | Use LCSC **C2911374** official device | **fixed in final.js (query→C2911374)** |
-| 2 | 🟡 must | `GNDA` is a separate island (would ERC-float) | add `GNDA↔GND` 0 Ω net-tie | **fixed in final.js (R37 0 Ω)** |
+| 1 | 🔴 Error | ESP32 device symbol(61)/footprint(53) pad mismatch (pins 54–61 phantom EPAD/GND) | **PART-level fix, NOT generator-fixable** (C2911374 query did not clear it). Choose ONE: (A) replace U1 with a device whose symbol = 53 pads (re-import a clean ESP32-C3-MINI-1U-N4 / edit the device); (B) edit the U1 footprint so the EPAD maps to symbol pins 54–61 (→ GND); (C) accept — 54–61 are redundant GND/EPAD, board is electrically sound, but the Error stays in the report. **Confirm the EPAD pad nets to GND.** | **OPEN — manual** |
+| 2 | 🟡 must | `GNDA` is a separate island (would ERC-float) | add `GNDA↔GND` 0 Ω net-tie | **✅ DONE in final.js (R37 0 Ω) — confirmed in re-run (68 passives)** |
 | 3 | 🟡 must | Designators all `?` | `Annotate ▸ Current Schematic ▸ Start 1` | user step |
 | 4 | 🟡 must | Master latch + HW-off not section-verified; **D7 omitted** | net-by-net review the block; add **D7** (OFF_TMR steering diode, build_sheet §5) with verified polarity | open |
 | 5 | 🟢 tidy | `EXP_INT`, `WS_DOUT` single-pin; NC pins float | bring the two to H1 header pads; place NC-flags on intentional NC pins | optional (clean DRC) |

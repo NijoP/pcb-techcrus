@@ -18,7 +18,10 @@
 | Thickness | **0.8 mm** recommended (weight + stiffness trade) |
 
 ## 2. Layer Recommendation
-**Recommended: 4-layer.** 2-layer is *possible* but rejected for this density/RF/current combination.
+
+> 🔄 **2026-06-10 — SUPERSEDED for the prototype.** This 4-layer "mandatory" call pre-dated the move to the **external-antenna ESP32-C3-MINI-1U (onboard IPEX)**, which removes the on-board RF-plane requirement. The prototype is now planned on **2 layers** (client cost goal) — see **[17 Layer Verdict](17_PCB_Layer_Stackup_Verdict.md)** + **[19 2-Layer Plan](19_PCB_2Layer_Plan.md)**. 4-layer (below) is the **pre-agreed fallback** if the 2-layer sensor-noise validation gate fails.
+
+**(original) Recommended: 4-layer.** 2-layer was previously rejected on a PCB-antenna assumption; re-decided in [17].
 
 | Option | Verdict | Why |
 |--------|---------|-----|

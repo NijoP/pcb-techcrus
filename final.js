@@ -324,7 +324,7 @@
     /* ---------------- §9  MCU ESP32-C3-MINI-1U-N4X (cell 2,1) -------
        No ANT pin (-1U onboard IPEX); IO20/IO21 expose as RXD0/TXD0. */
     { name:"MCU ESP32-C3-MINI-1U", gx:2, gy:1, parts:[
-        { ref:"U1", q:"C2911374", tok:"c2911374|esp32-c3-mini-1u|mini-1u", col:0, row:0, map:{  // LCSC-official device (61-pin sym matches footprint; avoids the pad-mismatch DRC error)
+        { ref:"U1", q:"C2911374", tok:"c2911374|esp32-c3-mini-1u|mini-1u", col:0, row:0, map:{  // ⚠ LIBRARY DEFECT: this device's symbol has 61 pins but the real module/footprint has 53 (pins 54-61 are phantom EPAD/GND). DRC errors "pins 54-61 no pad". FIX AT PART LEVEL — not generator-fixable: replace U1 with a device whose symbol matches the 53-pad footprint, or edit the footprint/symbol so the EPAD maps cleanly to GND. Pins 54-61 are redundant GND/EPAD (no signal pin lost).
             "3V3":"+3V3", VDD:"+3V3", VDD3P3:"+3V3",
             GND:"GND", EP:"GND", EPAD:"GND", GND_PAD:"GND", VSS:"GND",
             EN:"EN", CHIP_EN:"EN", RST:"EN",
@@ -343,6 +343,10 @@
             IO10:"WS_DIN",  GPIO10:"WS_DIN",
             IO18:"USB_DM",  GPIO18:"USB_DM", "USB_D-":"USB_DM", DM:"USB_DM",
             IO19:"USB_DP",  GPIO19:"USB_DP", "USB_D+":"USB_DP", DP:"USB_DP",
+            // EPAD / module ground: map every ground-ish + the phantom EPAD pins (53-61) to GND
+            // so the module's main GND/thermal pad is net-tied regardless of symbol numbering.
+            "#53":"GND","#54":"GND","#55":"GND","#56":"GND","#57":"GND","#58":"GND","#59":"GND","#60":"GND","#61":"GND",
+            "53":"GND","54":"GND","55":"GND","56":"GND","57":"GND","58":"GND","59":"GND","60":"GND","61":"GND",
             ANT:null, RF:null, RFOUT:null, RF_OUT:null, NC:null } }
       ], passives:[
         { ref:"C13", kind:"C", val:"10u",  a:"+3V3", b:"GND" },
