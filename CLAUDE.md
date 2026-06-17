@@ -16,8 +16,11 @@
 ## What this project is
 A compact **BB-8-style illuminated robotic sphere PCB** ("Light Dome") — ESP32-C3-MINI-1U-N4X,
 IMU + PMW3901 optical-flow + VL53L4CD ToF, 4 motor channels (≤2 motors each), 1S LiPo ≤1800 mAh,
-USB-C charge+program, RGB light dome. **Prototype board = 32 × 32 mm** (25 × 25 mm is the Rev-B
-cost-down). Full background: `README.md` + `docs/`. Origin: client call/brief/sketch transcribed
+USB-C charge+program, RGB light dome. **Prototype board = 70 × 35 mm landscape** (client-approved
+2026-06-12, up from the earlier 45×45 square / 32×32 target — the client lifted the size cap). The
+2:1 ratio is the key win: it lets us partition **quiet logic LEFT / sensors CENTRE / noisy power+
+motors RIGHT**. Component courtyard area ≈1130 mm² → ~46% density on 2450 mm² = lean-but-safe for
+2-layer. Full background: `README.md` + `docs/`. Origin: client call/brief/sketch transcribed
 in `detials/` (`transcription.md`, `transcription_roadout.md`).
 
 ## The working loop (the "goodness" of how we work)
@@ -57,6 +60,9 @@ in `detials/` (`transcription.md`, `transcription_roadout.md`).
 | Motor drivers ×4 (AO3400A + SS54) | `motors.js` | ✅ PASS (build_sheet §13) — Rg 47Ω, solder pads |
 | Light Dome — WS2812B ×2 | `lightdome.js` | ✅ PASS (build_sheet §14) |
 | **— ALL SECTIONS COMPLETE —** | **next: consolidate → Annotate → netlist → DRC** | project-level wrap-up |
+| **PCB routing** | `docs/22_PCB_Routing_Rules_and_Plan.md` | ⛔ **NOT autonomously routable via the script API** — `pcb_PrimitivePour`/`Polyline`/`Region`/`Fill`.create all reject every signature tried (undocumented), and the auto-router needs a UI-recognized board outline (4 layer-11 lines aren't accepted → "draw a board outline first"). Routing MUST be done in EasyEDA's UI (interactive). Knowledge base + plan + IPC-2221 widths ready in docs/22. **Cross-marks were R1/R2 (CC res) on the USB-C pads → moved pad-clear; pad-level DRC (`/tmp/pcb_padDRC.js`) = 0 violations board-wide.** |
+| **PCB placement (70×35)** | `pcb_place.js` (v21) + surgical C1/C2 + R1/R2 fix + `docs/21_PCB_Region_Plan.md` | ✅ TWO-LAYER, **0 PAD-LEVEL + 0 SPACING VIOLATIONS** (independent audit, 5356/5356 pairs ≥0.4mm). Region-planned (A MCU/B sensors/C reg+dome/E power/F latch/G motors), **pin-aware** (decap-on-pin, gate-R at FET gate) + **rotation** to current flow + **USB-C opening to edge** (geometry-verified) + **connector footprints inflated +1mm** (pad bbox underestimates the shell). **BOTH layers: TOP 57 / BOTTOM 47** (decaps on bottom). 104/104, outline 70.0×35.0. Built-in relaxation + spread-fallback; verify with `/tmp/pcb_audit.js` (real geometry) — **always screenshot + audit, never trust the placer's own grid model**. **KEY BUGS:** (1) re-`getAll()` after placement before origin-offsets (stale snapshot → 2mm phantom overlaps); (2) param-tuning relaxation oscillates (3→6→3→9→10→2) — converge by surgically re-placing the FEW residual violators, not re-tuning. Antenna keep-out N/A for -1U (IPEX). **Routing still interactive.** |
+| **PCB 2-layer @ 100×50** | `docs/26_PCB_2Layer_100x50_Replan.md` + `build/board_routed.kicad_pcb` | ✅ **2026-06-17 DONE — 0 UNROUTED / 0 DRC@0.127mm (JLCPCB std), 2-layer.** Client kept 2-layer, outline **100×50** (~23% density), USB-C placed in the U7↔ESP32 left-edge gap (the unlock — D± fanout clearances ≥0.15mm). **57/57 nets, 1267 trk / 219 via**, via-stitched GND plane both layers + GNDA island. Method (by the rules): good placement → thin 0.2mm tracks (freerouting bulk) → power carried by copper pours → GND pour closes the last open → hand-finish exact tracks where needed. **Gerbers exported** → `build/manufacturing/`. Tools: `lab/scale_place_100x50.py`, `lab/pour_all_100x50.py`, `lab/finish_exact.py`. Supersedes 4-layer (`docs/25`) and old 70×35 2-layer (`docs/19`). |
 
 **Open project-level items to resolve before netlist/PCB:** (1) consolidate all sections into
 **one schematic with multiple pages** (currently separate Schematic1/2/3 → nets won't merge,
