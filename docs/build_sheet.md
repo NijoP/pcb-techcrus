@@ -292,7 +292,7 @@ Repeat for **n = 1…4** (Q1/D1/MP1 use `PWM1`/`M1`, etc.):
 **`[ ] MPnV/MPnM` — motor SOLDER PADS** (no connector) — `MPnV`=`VSYS`, `MPnM`=`Mn` *(motor wires soldered; both motors in parallel across VSYS→Mn; size pads for wire gauge at layout)*
 
 Per-channel passives (n=1..4): `[ ] Rg(n)` **47 Ω** `PWMn`–`Qn.G` *(🔄 33Ω→47Ω: limits ESP32 GPIO gate-drive peak to ~33 mA, in-spec)* · `[ ] Rgs(n)` 100 kΩ `Qn.G`–`GND` · `[ ] C(n)` 100 nF `Mn`–`VSYS`
-Shared: `[ ] C26` 22 µF `VSYS`–`GND` · `[ ] C27` 22 µF `VSYS`–`GND`
+Shared: `[ ] C26` 22 µF `VSYS`–`GND` · `[ ] C27` 22 µF `VSYS`–`GND` · `[ ] C37` **220 µF / 6.3 V low-ESR polymer** `VSYS`–`GND` *(🔄 2026-06-19: bulk energy reservoir for brushed-motor PWM transients — place at the FET-bank / motor-connector cluster (right edge), shortest loop to `MPnV`/`Mn`; the 2× 22 µF MLCC stay as HF decoupling. Reviewer asked 220–470 µF; 220 µF polymer chosen for low ESR + small footprint, derate ≥6.3 V > VSYS 4.2 V max.)*
 `[ ] Option:` parallel FET **Qn′** per channel (DNP) for thermal — C-10. Route `Mn`/`VSYS` on **2 oz / planes**.
 
 ---
@@ -312,7 +312,30 @@ Place a header/castellation pad per net (label only): `[ ] VBUS [ ] VSYS [ ] +3V
 
 ---
 
+## 15b. Required test points (bring-up / debug) — 🔄 2026-06-19
+
+Dedicated probe pads (≥1.0 mm exposed copper, top layer, silk-labelled, grouped near a board edge for clip access). Connect each to its net via the plane (GND/VSYS) or a short stub (signals). Most are already on the §15 break-out header — these promote the **bring-up-critical** ones to named probe points:
+
+| Test pad | Net | Why |
+|----------|-----|-----|
+| `[ ] TP_BAT` | `BAT+` | cell voltage / charge current cross-check vs MAX17048 |
+| `[ ] TP_VSYS` | `VSYS` | post-latch rail; watch sag under full-throttle motor load |
+| `[ ] TP_3V3` | `+3V3` | logic rail; LDO output |
+| `[ ] TP_GND` (x2) | `GND` | scope ground / return reference (two, near power + near MCU) |
+| `[ ] TP_EN` | `EN` | MCU reset (hold-low to enter download) |
+| `[ ] TP_IO9` | `IO9` | boot/download strap (low at reset = serial boot) |
+| `[ ] TP_DP` | `USB_DP` | native-USB program/serial (ESP32-C3 has no default UART break-out) |
+| `[ ] TP_DM` | `USB_DM` | native-USB program/serial |
+| `[ ] TP_SDA` | `I2C_SDA` | I2C bus probe (ToF / gauge / expander) |
+| `[ ] TP_SCL` | `I2C_SCL` | I2C bus probe |
+
+*Reviewer asked for BAT+/VSYS/GND/TX/RX/EN/SDA/SCL — TX/RX map to the native-USB D-pair (`USB_DP`/`USB_DM`) since the C3 programs over USB; add a UART on a spare GPIO only if a wired console is wanted. The §15 header already exposes these nets — these are the named, probe-friendly subset.*
+
+---
+
 ## 16. Verify before PCB
+
+**🔄 Board stackup (binding, 2026-06-19):** 2-layer FR-4, **2 oz (70 µm) outer copper** — required for the `VSYS` / `BAT+` / `GND` / `Mn` power path (≈10–12 A peak transient; constraints C-2/C-10). At 1 oz the power traces/planes are undersized; 2 oz ≈doubles ampacity (a 2.5 mm trace then carries ~8–10 A). Order spec: JLCPCB 2-layer, **outer copper = 2 oz**, min trace/space 0.15 mm, via 0.3 mm drill / 0.6 mm pad, **via-in-pad on power pads = epoxy-filled + capped**. Bottom layer kept as a continuous `GND` return plane.
 - `[ ]` `Design ▸ Convert/Compile to PCB` (or **Check / DRC**) runs clean — no floating pins, no single-pin nets.
 - `[ ]` Net membership matches **[net_connection.md §19](net_connection.md)** (e.g. `I2C_SDA` = U1.IO2 + U3.SDA + U6.SDA + U9.SDA + R17).
 - `[ ]` `GNDA` ties to `GND` at exactly **one** point (star).
