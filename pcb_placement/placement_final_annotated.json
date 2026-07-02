@@ -1,0 +1,1260 @@
+{
+ "C1": {
+  "group": "POWER_BULK",
+  "mx": 29.794,
+  "my": 35.611,
+  "layer": "TOP",
+  "rot": 0,
+  "nets": [
+   "GND",
+   "VSYS"
+  ]
+ },
+ "C2": {
+  "group": "POWER_BULK",
+  "mx": 36.093,
+  "my": 37.084,
+  "layer": "TOP",
+  "rot": 0,
+  "nets": [
+   "GND",
+   "VSYS"
+  ]
+ },
+ "C3": {
+  "group": "PASSIVE_UNASSIGNED",
+  "mx": 28.626,
+  "my": 26.746,
+  "layer": "TOP",
+  "rot": 0,
+  "nets": [
+   "M1",
+   "VSYS"
+  ]
+ },
+ "C4": {
+  "group": "PASSIVE_UNASSIGNED",
+  "mx": 34.442,
+  "my": 35.738,
+  "layer": "TOP",
+  "rot": 0,
+  "nets": [
+   "M2",
+   "VSYS"
+  ]
+ },
+ "C5": {
+  "group": "PASSIVE_UNASSIGNED",
+  "mx": 31.293,
+  "my": 47.422,
+  "layer": "TOP",
+  "rot": 0,
+  "nets": [
+   "M3",
+   "VSYS"
+  ]
+ },
+ "C6": {
+  "group": "PASSIVE_UNASSIGNED",
+  "mx": 35.408,
+  "my": 43.155,
+  "layer": "TOP",
+  "rot": 0,
+  "nets": [
+   "M4",
+   "VSYS"
+  ]
+ },
+ "C7": {
+  "group": "PASSIVE_UNASSIGNED",
+  "mx": 13.716,
+  "my": 23.571,
+  "layer": "BOTTOM",
+  "rot": 0,
+  "nets": [
+   "+3V3",
+   "GNDA"
+  ]
+ },
+ "C8": {
+  "group": "PASSIVE_UNASSIGNED",
+  "mx": 12.217,
+  "my": 31.674,
+  "layer": "BOTTOM",
+  "rot": 0,
+  "nets": [
+   "+3V3",
+   "GNDA"
+  ]
+ },
+ "C9": {
+  "group": "PASSIVE_UNASSIGNED",
+  "mx": 4.826,
+  "my": 45.822,
+  "layer": "TOP",
+  "rot": 0,
+  "nets": [
+   "GND",
+   "VSYS"
+  ]
+ },
+ "C10": {
+  "group": "PASSIVE_UNASSIGNED",
+  "mx": 1.956,
+  "my": 43.739,
+  "layer": "TOP",
+  "rot": 0,
+  "nets": [
+   "GND",
+   "VSYS"
+  ]
+ },
+ "C11": {
+  "group": "PASSIVE_UNASSIGNED",
+  "mx": 23.8,
+  "my": 19.863,
+  "layer": "TOP",
+  "rot": 0,
+  "nets": [
+   "BAT+",
+   "GND"
+  ]
+ },
+ "C12": {
+  "group": "PASSIVE_UNASSIGNED",
+  "mx": 38.176,
+  "my": 12.725,
+  "layer": "TOP",
+  "rot": 0,
+  "nets": [
+   "BAT+",
+   "GND"
+  ]
+ },
+ "C13": {
+  "group": "PASSIVE_UNASSIGNED",
+  "mx": 15.392,
+  "my": 53.543,
+  "layer": "TOP",
+  "rot": 0,
+  "nets": [
+   "+3V3",
+   "GND"
+  ]
+ },
+ "C14": {
+  "group": "PASSIVE_UNASSIGNED",
+  "mx": 6.452,
+  "my": 12.09,
+  "layer": "TOP",
+  "rot": 0,
+  "nets": [
+   "+3V3",
+   "GND"
+  ]
+ },
+ "C15": {
+  "group": "PASSIVE_UNASSIGNED",
+  "mx": 9.322,
+  "my": 11.989,
+  "layer": "TOP",
+  "rot": 0,
+  "nets": [
+   "+3V3",
+   "GND"
+  ]
+ },
+ "C16": {
+  "group": "PASSIVE_UNASSIGNED",
+  "mx": 5.512,
+  "my": 24.943,
+  "layer": "TOP",
+  "rot": 0,
+  "nets": [
+   "EN",
+   "GND"
+  ]
+ },
+ "C17": {
+  "group": "PASSIVE_UNASSIGNED",
+  "mx": 23.495,
+  "my": 27.508,
+  "layer": "BOTTOM",
+  "rot": 0,
+  "nets": [
+   "+3V3",
+   "GNDA"
+  ]
+ },
+ "C18": {
+  "group": "PASSIVE_UNASSIGNED",
+  "mx": 20.879,
+  "my": 30.886,
+  "layer": "BOTTOM",
+  "rot": 0,
+  "nets": [
+   "+3V3",
+   "GNDA"
+  ]
+ },
+ "C19": {
+  "group": "PASSIVE_UNASSIGNED",
+  "mx": 16.205,
+  "my": 16.205,
+  "layer": "TOP",
+  "rot": 0,
+  "nets": [
+   "+3V3",
+   "GNDA"
+  ]
+ },
+ "C20": {
+  "group": "PASSIVE_UNASSIGNED",
+  "mx": 19.939,
+  "my": 16.332,
+  "layer": "BOTTOM",
+  "rot": 0,
+  "nets": [
+   "+1V8",
+   "GNDA"
+  ]
+ },
+ "C21": {
+  "group": "PASSIVE_UNASSIGNED",
+  "mx": 9.906,
+  "my": 28.727,
+  "layer": "BOTTOM",
+  "rot": 0,
+  "nets": [
+   "+1V8",
+   "GNDA"
+  ]
+ },
+ "C22": {
+  "group": "PASSIVE_UNASSIGNED",
+  "mx": 20.65,
+  "my": 20.777,
+  "layer": "BOTTOM",
+  "rot": 0,
+  "nets": [
+   "+3V3",
+   "GNDA"
+  ]
+ },
+ "C23": {
+  "group": "PASSIVE_UNASSIGNED",
+  "mx": 16.535,
+  "my": 23.495,
+  "layer": "BOTTOM",
+  "rot": 0,
+  "nets": [
+   "GNDA",
+   "OF_VREG"
+  ]
+ },
+ "C24": {
+  "group": "PASSIVE_UNASSIGNED",
+  "mx": 9.754,
+  "my": 27.33,
+  "layer": "BOTTOM",
+  "rot": 0,
+  "nets": [
+   "GNDA",
+   "OF_VREG"
+  ]
+ },
+ "C26": {
+  "group": "PASSIVE_UNASSIGNED",
+  "mx": 25.629,
+  "my": 15.646,
+  "layer": "TOP",
+  "rot": 0,
+  "nets": [
+   "BAT+",
+   "P_GATE"
+  ]
+ },
+ "C27": {
+  "group": "PASSIVE_UNASSIGNED",
+  "mx": 18.999,
+  "my": 4.343,
+  "layer": "TOP",
+  "rot": 0,
+  "nets": [
+   "GND",
+   "VBUS"
+  ]
+ },
+ "C28": {
+  "group": "PASSIVE_UNASSIGNED",
+  "mx": 12.014,
+  "my": 35.382,
+  "layer": "TOP",
+  "rot": 0,
+  "nets": [
+   "GND",
+   "VBUS"
+  ]
+ },
+ "C29": {
+  "group": "PASSIVE_UNASSIGNED",
+  "mx": 11.887,
+  "my": 32.283,
+  "layer": "TOP",
+  "rot": 0,
+  "nets": [
+   "BAT+",
+   "GND"
+  ]
+ },
+ "C30": {
+  "group": "PASSIVE_UNASSIGNED",
+  "mx": 4.166,
+  "my": 36.347,
+  "layer": "TOP",
+  "rot": 0,
+  "nets": [
+   "GND",
+   "VBUS"
+  ]
+ },
+ "C31": {
+  "group": "PASSIVE_UNASSIGNED",
+  "mx": 31.852,
+  "my": 5.766,
+  "layer": "TOP",
+  "rot": 0,
+  "nets": [
+   "B-",
+   "DW_VDD"
+  ]
+ },
+ "C32": {
+  "group": "PASSIVE_UNASSIGNED",
+  "mx": 18.313,
+  "my": 11.582,
+  "layer": "TOP",
+  "rot": 0,
+  "nets": [
+   "GND",
+   "VSYS"
+  ]
+ },
+ "C33": {
+  "group": "PASSIVE_UNASSIGNED",
+  "mx": 15.748,
+  "my": 14.529,
+  "layer": "TOP",
+  "rot": 0,
+  "nets": [
+   "+3V3",
+   "GND"
+  ]
+ },
+ "C34": {
+  "group": "PASSIVE_UNASSIGNED",
+  "mx": 19.126,
+  "my": 13.183,
+  "layer": "TOP",
+  "rot": 0,
+  "nets": [
+   "+3V3",
+   "GND"
+  ]
+ },
+ "C35": {
+  "group": "PASSIVE_UNASSIGNED",
+  "mx": 18.898,
+  "my": 14.554,
+  "layer": "TOP",
+  "rot": 0,
+  "nets": [
+   "+3V3",
+   "GND"
+  ]
+ },
+ "CN1": {
+  "group": "MOTOR",
+  "mx": 26.594,
+  "my": 41.199,
+  "layer": "TOP",
+  "rot": 0,
+  "nets": [
+   "M1"
+  ]
+ },
+ "CN2": {
+  "group": "MOTOR",
+  "mx": 34.214,
+  "my": 31.572,
+  "layer": "TOP",
+  "rot": 0,
+  "nets": [
+   "M2"
+  ]
+ },
+ "CN3": {
+  "group": "MOTOR",
+  "mx": 27.381,
+  "my": 49.835,
+  "layer": "TOP",
+  "rot": 0,
+  "nets": [
+   "M3"
+  ]
+ },
+ "CN4": {
+  "group": "MOTOR",
+  "mx": 25.451,
+  "my": 36.093,
+  "layer": "TOP",
+  "rot": 0,
+  "nets": [
+   "M4"
+  ]
+ },
+ "CN5": {
+  "group": "MOTOR",
+  "mx": 25.629,
+  "my": 38.659,
+  "layer": "TOP",
+  "rot": 0,
+  "nets": [
+   "VSYS"
+  ]
+ },
+ "CN6": {
+  "group": "MOTOR",
+  "mx": 28.778,
+  "my": 33.477,
+  "layer": "TOP",
+  "rot": 0,
+  "nets": [
+   "VSYS"
+  ]
+ },
+ "CN7": {
+  "group": "MOTOR",
+  "mx": 21.285,
+  "my": 39.675,
+  "layer": "TOP",
+  "rot": 0,
+  "nets": [
+   "VSYS"
+  ]
+ },
+ "CN8": {
+  "group": "MOTOR",
+  "mx": 17.094,
+  "my": 38.405,
+  "layer": "TOP",
+  "rot": 0,
+  "nets": [
+   "VSYS"
+  ]
+ },
+ "D1": {
+  "group": "MOTOR",
+  "mx": 29.794,
+  "my": 45.136,
+  "layer": "TOP",
+  "rot": 0,
+  "nets": [
+   "M1",
+   "VSYS"
+  ]
+ },
+ "D2": {
+  "group": "MOTOR",
+  "mx": 34.798,
+  "my": 33.909,
+  "layer": "TOP",
+  "rot": 0,
+  "nets": [
+   "M2",
+   "VSYS"
+  ]
+ },
+ "D3": {
+  "group": "MOTOR",
+  "mx": 29.159,
+  "my": 53.594,
+  "layer": "TOP",
+  "rot": 0,
+  "nets": [
+   "M3",
+   "VSYS"
+  ]
+ },
+ "D4": {
+  "group": "MOTOR",
+  "mx": 34.849,
+  "my": 29.312,
+  "layer": "TOP",
+  "rot": 0,
+  "nets": [
+   "M4",
+   "VSYS"
+  ]
+ },
+ "D5": {
+  "group": "PASSIVE_UNASSIGNED",
+  "mx": 9.144,
+  "my": 38.862,
+  "layer": "TOP",
+  "rot": 0,
+  "nets": [
+   "VBUS",
+   "VSYS"
+  ]
+ },
+ "D6": {
+  "group": "USB",
+  "mx": 12.624,
+  "my": 10.262,
+  "layer": "TOP",
+  "rot": 0,
+  "nets": [
+   "GND",
+   "USB_DM",
+   "USB_DP",
+   "VBUS"
+  ]
+ },
+ "LDO1": {
+  "group": "LDO_3V3",
+  "mx": 15.494,
+  "my": 10.537,
+  "layer": "TOP",
+  "rot": 0,
+  "nets": [
+   "+3V3",
+   "GND",
+   "LDO_EN",
+   "VSYS"
+  ]
+ },
+ "Q1": {
+  "group": "MOTOR",
+  "mx": 30.505,
+  "my": 40.996,
+  "layer": "TOP",
+  "rot": 0,
+  "nets": [
+   "GND",
+   "M1",
+   "Q1_G"
+  ]
+ },
+ "Q2": {
+  "group": "MOTOR",
+  "mx": 35.992,
+  "my": 40.691,
+  "layer": "TOP",
+  "rot": 0,
+  "nets": [
+   "GND",
+   "M2",
+   "Q2_G"
+  ]
+ },
+ "Q3": {
+  "group": "MOTOR",
+  "mx": 31.293,
+  "my": 49.632,
+  "layer": "TOP",
+  "rot": 0,
+  "nets": [
+   "GND",
+   "M3",
+   "Q3_G"
+  ]
+ },
+ "Q4": {
+  "group": "MOTOR",
+  "mx": 35.433,
+  "my": 47.295,
+  "layer": "TOP",
+  "rot": 0,
+  "nets": [
+   "GND",
+   "M4",
+   "Q4_G"
+  ]
+ },
+ "Q5": {
+  "group": "PROTECTION",
+  "mx": 33.782,
+  "my": 15.189,
+  "layer": "TOP",
+  "rot": 0,
+  "nets": [
+   "B-",
+   "GND",
+   "Q7_DRAIN",
+   "Q7_OCG",
+   "Q7_ODG"
+  ]
+ },
+ "Q6": {
+  "group": "PWRCTRL",
+  "mx": 33.604,
+  "my": 21.082,
+  "layer": "TOP",
+  "rot": 0,
+  "nets": [
+   "BAT+",
+   "P_GATE",
+   "VSYS"
+  ]
+ },
+ "R1": {
+  "group": "MOTOR",
+  "mx": 35.128,
+  "my": 44.907,
+  "layer": "TOP",
+  "rot": 0,
+  "nets": [
+   "PWM4",
+   "Q4_G"
+  ]
+ },
+ "R2": {
+  "group": "MOTOR",
+  "mx": 37.973,
+  "my": 44.755,
+  "layer": "TOP",
+  "rot": 0,
+  "nets": [
+   "GND",
+   "Q4_G"
+  ]
+ },
+ "R3": {
+  "group": "MOTOR",
+  "mx": 31.394,
+  "my": 43.231,
+  "layer": "TOP",
+  "rot": 0,
+  "nets": [
+   "PWM1",
+   "Q1_G"
+  ]
+ },
+ "R4": {
+  "group": "MOTOR",
+  "mx": 28.575,
+  "my": 43.282,
+  "layer": "TOP",
+  "rot": 0,
+  "nets": [
+   "GND",
+   "Q1_G"
+  ]
+ },
+ "R5": {
+  "group": "MOTOR",
+  "mx": 36.906,
+  "my": 38.481,
+  "layer": "TOP",
+  "rot": 0,
+  "nets": [
+   "PWM2",
+   "Q2_G"
+  ]
+ },
+ "R6": {
+  "group": "MOTOR",
+  "mx": 38.151,
+  "my": 43.205,
+  "layer": "TOP",
+  "rot": 0,
+  "nets": [
+   "GND",
+   "Q2_G"
+  ]
+ },
+ "R7": {
+  "group": "MOTOR",
+  "mx": 32.182,
+  "my": 51.841,
+  "layer": "TOP",
+  "rot": 0,
+  "nets": [
+   "PWM3",
+   "Q3_G"
+  ]
+ },
+ "R8": {
+  "group": "MOTOR",
+  "mx": 29.337,
+  "my": 51.918,
+  "layer": "TOP",
+  "rot": 0,
+  "nets": [
+   "GND",
+   "Q3_G"
+  ]
+ },
+ "R9": {
+  "group": "PASSIVE_UNASSIGNED",
+  "mx": 21.336,
+  "my": 32.283,
+  "layer": "BOTTOM",
+  "rot": 0,
+  "nets": [
+   "+3V3",
+   "TOF_XSHUT"
+  ]
+ },
+ "R10": {
+  "group": "PASSIVE_UNASSIGNED",
+  "mx": 19.914,
+  "my": 25.502,
+  "layer": "BOTTOM",
+  "rot": 0,
+  "nets": [
+   "+3V3",
+   "TOF_INT"
+  ]
+ },
+ "R11": {
+  "group": "LIGHTDOME",
+  "mx": 5.055,
+  "my": 47.498,
+  "layer": "TOP",
+  "rot": 0,
+  "nets": [
+   "LED1_DIN",
+   "WS_DIN"
+  ]
+ },
+ "R12": {
+  "group": "PASSIVE_UNASSIGNED",
+  "mx": 15.113,
+  "my": 31.445,
+  "layer": "BOTTOM",
+  "rot": 0,
+  "nets": [
+   "+3V3",
+   "OF_CS"
+  ]
+ },
+ "R13": {
+  "group": "PASSIVE_UNASSIGNED",
+  "mx": 25.197,
+  "my": 24.13,
+  "layer": "TOP",
+  "rot": 0,
+  "nets": [
+   "+3V3",
+   "FG_ALRT"
+  ]
+ },
+ "R14": {
+  "group": "PASSIVE_UNASSIGNED",
+  "mx": 18.212,
+  "my": 53.518,
+  "layer": "TOP",
+  "rot": 0,
+  "nets": [
+   "+3V3",
+   "I2C_SDA"
+  ]
+ },
+ "R15": {
+  "group": "PASSIVE_UNASSIGNED",
+  "mx": 16.789,
+  "my": 40.488,
+  "layer": "TOP",
+  "rot": 0,
+  "nets": [
+   "+3V3",
+   "I2C_SCL"
+  ]
+ },
+ "R16": {
+  "group": "PASSIVE_UNASSIGNED",
+  "mx": 8.56,
+  "my": 24.917,
+  "layer": "TOP",
+  "rot": 0,
+  "nets": [
+   "+3V3",
+   "EN"
+  ]
+ },
+ "R17": {
+  "group": "PASSIVE_UNASSIGNED",
+  "mx": 16.408,
+  "my": 20.904,
+  "layer": "TOP",
+  "rot": 0,
+  "nets": [
+   "+3V3",
+   "IMU_CS"
+  ]
+ },
+ "R21": {
+  "group": "PASSIVE_UNASSIGNED",
+  "mx": 29.743,
+  "my": 3.556,
+  "layer": "TOP",
+  "rot": 0,
+  "nets": [
+   "BAT+",
+   "P_GATE"
+  ]
+ },
+ "R26": {
+  "group": "USB",
+  "mx": 9.677,
+  "my": 10.338,
+  "layer": "TOP",
+  "rot": 0,
+  "nets": [
+   "CC1",
+   "GND"
+  ]
+ },
+ "R27": {
+  "group": "USB",
+  "mx": 9.779,
+  "my": 8.763,
+  "layer": "TOP",
+  "rot": 0,
+  "nets": [
+   "CC2",
+   "GND"
+  ]
+ },
+ "R28": {
+  "group": "PASSIVE_UNASSIGNED",
+  "mx": 11.989,
+  "my": 34.011,
+  "layer": "TOP",
+  "rot": 0,
+  "nets": [
+   "CHG_PROG",
+   "GND"
+  ]
+ },
+ "R29": {
+  "group": "PASSIVE_UNASSIGNED",
+  "mx": 4.039,
+  "my": 33.477,
+  "layer": "TOP",
+  "rot": 0,
+  "nets": [
+   "CHG_TEMP",
+   "GND"
+  ]
+ },
+ "R30": {
+  "group": "PASSIVE_UNASSIGNED",
+  "mx": 4.089,
+  "my": 34.874,
+  "layer": "TOP",
+  "rot": 0,
+  "nets": [
+   "+3V3",
+   "CHG_STAT"
+  ]
+ },
+ "R31": {
+  "group": "PASSIVE_UNASSIGNED",
+  "mx": 32.893,
+  "my": 10.135,
+  "layer": "TOP",
+  "rot": 0,
+  "nets": [
+   "BAT+",
+   "DW_VDD"
+  ]
+ },
+ "R32": {
+  "group": "PASSIVE_UNASSIGNED",
+  "mx": 16.281,
+  "my": 13.183,
+  "layer": "TOP",
+  "rot": 0,
+  "nets": [
+   "LDO_EN",
+   "VSYS"
+  ]
+ },
+ "R33": {
+  "group": "GND_TIE",
+  "mx": 14.961,
+  "my": 20.879,
+  "layer": "BOTTOM",
+  "rot": 0,
+  "nets": [
+   "GND",
+   "GNDA"
+  ]
+ },
+ "SW1": {
+  "group": "BUTTON",
+  "mx": 22.403,
+  "my": 8.052,
+  "layer": "TOP",
+  "rot": 0,
+  "nets": [
+   "GND",
+   "PWR_BTN_N"
+  ]
+ },
+ "U2": {
+  "group": "LIGHTDOME",
+  "mx": 2.057,
+  "my": 47.498,
+  "layer": "TOP",
+  "rot": 0,
+  "nets": [
+   "GND",
+   "LED1_DIN",
+   "VSYS",
+   "WS_D2"
+  ]
+ },
+ "U3": {
+  "group": "LIGHTDOME",
+  "mx": 1.956,
+  "my": 45.491,
+  "layer": "TOP",
+  "rot": 0,
+  "nets": [
+   "GND",
+   "VSYS",
+   "WS_D2",
+   "WS_DOUT"
+  ]
+ },
+ "U4": {
+  "group": "MCU",
+  "mx": 7.493,
+  "my": 18.491,
+  "layer": "TOP",
+  "rot": 0,
+  "nets": [
+   "+3V3",
+   "EN",
+   "GND",
+   "I2C_SCL",
+   "I2C_SDA",
+   "IMU_CS",
+   "IMU_INT",
+   "OF_CS",
+   "PWM1",
+   "PWM2",
+   "PWM3",
+   "PWM4",
+   "SPI_MISO",
+   "SPI_MOSI",
+   "SPI_SCLK",
+   "USB_DM",
+   "USB_DP",
+   "WS_DIN"
+  ]
+ },
+ "U5": {
+  "group": "OPTFLOW",
+  "mx": 14.503,
+  "my": 27.508,
+  "layer": "BOTTOM",
+  "rot": 0,
+  "nets": [
+   "+1V8",
+   "+3V3",
+   "GNDA",
+   "OF_CS",
+   "OF_INT",
+   "OF_VREG",
+   "SPI_MISO",
+   "SPI_MOSI",
+   "SPI_SCLK"
+  ]
+ },
+ "U6": {
+  "group": "FUELGAUGE",
+  "mx": 24.511,
+  "my": 21.996,
+  "layer": "TOP",
+  "rot": 0,
+  "nets": [
+   "BAT+",
+   "FG_ALRT",
+   "GND",
+   "I2C_SCL",
+   "I2C_SDA"
+  ]
+ },
+ "U7": {
+  "group": "EXPANDER",
+  "mx": 17.501,
+  "my": 46.99,
+  "layer": "TOP",
+  "rot": 0,
+  "nets": [
+   "+3V3",
+   "CHG_STAT",
+   "EXP_INT",
+   "FG_ALRT",
+   "GND",
+   "I2C_SCL",
+   "I2C_SDA",
+   "LED_HB",
+   "OF_INT",
+   "PWR_INT",
+   "PWR_KILL",
+   "TOF_INT",
+   "TOF_XSHUT"
+  ]
+ },
+ "U8": {
+  "group": "IMU",
+  "mx": 16.408,
+  "my": 18.644,
+  "layer": "TOP",
+  "rot": 0,
+  "nets": [
+   "+3V3",
+   "GNDA",
+   "IMU_CS",
+   "IMU_INT",
+   "SPI_MISO",
+   "SPI_MOSI",
+   "SPI_SCLK"
+  ]
+ },
+ "U9": {
+  "group": "LDO_1V8",
+  "mx": 20.295,
+  "my": 18.542,
+  "layer": "BOTTOM",
+  "rot": 0,
+  "nets": [
+   "+1V8",
+   "+3V3",
+   "GNDA"
+  ]
+ },
+ "U10": {
+  "group": "CHARGE",
+  "mx": 8.001,
+  "my": 34.011,
+  "layer": "TOP",
+  "rot": 0,
+  "nets": [
+   "BAT+",
+   "CHG_PROG",
+   "CHG_STAT",
+   "CHG_TEMP",
+   "GND",
+   "LED_CHG",
+   "VBUS"
+  ]
+ },
+ "U11": {
+  "group": "PROTECTION",
+  "mx": 29.312,
+  "my": 10.693,
+  "layer": "TOP",
+  "rot": 0,
+  "nets": [
+   "B-",
+   "DW_VDD",
+   "GND",
+   "Q7_OCG",
+   "Q7_ODG"
+  ]
+ },
+ "U12": {
+  "group": "TOF",
+  "mx": 19.99,
+  "my": 27.508,
+  "layer": "BOTTOM",
+  "rot": 0,
+  "nets": [
+   "+3V3",
+   "GNDA",
+   "I2C_SCL",
+   "I2C_SDA",
+   "TOF_INT",
+   "TOF_XSHUT"
+  ]
+ },
+ "USBC1": {
+  "group": "USB",
+  "mx": 11.989,
+  "my": 4.24,
+  "layer": "TOP",
+  "rot": 0,
+  "nets": [
+   "CC1",
+   "CC2",
+   "GND",
+   "USB_DM",
+   "USB_DP",
+   "VBUS"
+  ]
+ },
+ "BT1": {
+  "group": "BATTERY",
+  "mx": 37.541,
+  "my": 8.204,
+  "layer": "TOP",
+  "rot": 0,
+  "nets": [
+   "BAT+"
+  ]
+ },
+ "C38": {
+  "group": "PASSIVE_UNASSIGNED",
+  "mx": 31.953,
+  "my": 7.163,
+  "layer": "TOP",
+  "rot": 0,
+  "nets": [
+   "GND",
+   "PDT_T"
+  ]
+ },
+ "BT2": {
+  "group": "BATTERY",
+  "mx": 37.465,
+  "my": 10.744,
+  "layer": "TOP",
+  "rot": 0,
+  "nets": [
+   "B-"
+  ]
+ },
+ "U13": {
+  "group": "PWRCTRL",
+  "mx": 26.873,
+  "my": 2.413,
+  "layer": "TOP",
+  "rot": 0,
+  "nets": [
+   "BAT+",
+   "GND",
+   "PDT_T",
+   "PWR_BTN_N",
+   "PWR_INT",
+   "PWR_KILL",
+   "P_GATE"
+  ]
+ },
+ "C36": {
+  "group": "POWER_BULK",
+  "mx": 31.013,
+  "my": 37.846,
+  "layer": "TOP",
+  "rot": 0,
+  "nets": [
+   "GND",
+   "VSYS"
+  ]
+ },
+ "D7": {
+  "group": "STATUS_LED",
+  "mx": 21.488,
+  "my": 2.997,
+  "layer": "TOP",
+  "rot": 0,
+  "nets": [
+   "GND",
+   "LEDPWR_A"
+  ]
+ },
+ "C37": {
+  "group": "PASSIVE_UNASSIGNED",
+  "mx": 32.461,
+  "my": 3.073,
+  "layer": "TOP",
+  "rot": 0,
+  "nets": [
+   "BAT+",
+   "GND"
+  ]
+ },
+ "D8": {
+  "group": "STATUS_LED",
+  "mx": 23.978,
+  "my": 1.6,
+  "layer": "TOP",
+  "rot": 0,
+  "nets": [
+   "LEDHB_A",
+   "LED_HB"
+  ]
+ },
+ "D9": {
+  "group": "STATUS_LED",
+  "mx": 27.965,
+  "my": 6.629,
+  "layer": "TOP",
+  "rot": 0,
+  "nets": [
+   "LEDCHG_A",
+   "LED_CHG"
+  ]
+ },
+ "R34": {
+  "group": "PASSIVE_UNASSIGNED",
+  "mx": 23.774,
+  "my": 4.42,
+  "layer": "TOP",
+  "rot": 0,
+  "nets": [
+   "+3V3",
+   "PWR_INT"
+  ]
+ },
+ "R35": {
+  "group": "PASSIVE_UNASSIGNED",
+  "mx": 29.718,
+  "my": 2.108,
+  "layer": "TOP",
+  "rot": 0,
+  "nets": [
+   "+3V3",
+   "PWR_KILL"
+  ]
+ },
+ "R36": {
+  "group": "STATUS_LED",
+  "mx": 20.98,
+  "my": 1.6,
+  "layer": "TOP",
+  "rot": 0,
+  "nets": [
+   "+3V3",
+   "LEDPWR_A"
+  ]
+ },
+ "R37": {
+  "group": "STATUS_LED",
+  "mx": 27.94,
+  "my": 5.309,
+  "layer": "TOP",
+  "rot": 0,
+  "nets": [
+   "+3V3",
+   "LEDHB_A"
+  ]
+ },
+ "R38": {
+  "group": "STATUS_LED",
+  "mx": 27.889,
+  "my": 7.976,
+  "layer": "TOP",
+  "rot": 0,
+  "nets": [
+   "LEDCHG_A",
+   "VBUS"
+  ]
+ }
+}

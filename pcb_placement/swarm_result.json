@@ -1,0 +1,1386 @@
+{
+ "directive": {
+  "zones": [
+   {
+    "name": "Z_USB",
+    "x_mm": 2,
+    "y_mm": 0.5,
+    "w_mm": 15,
+    "h_mm": 9,
+    "layer": "TOP",
+    "purpose": "USB-C charge+program at top-left edge: USBC1 (mouth out -my) + D6 ESD inline + R26/R27 CC; D+/D- drop short to U4 below over solid In1 GND"
+   },
+   {
+    "name": "Z_STATUS",
+    "x_mm": 15,
+    "y_mm": 0.5,
+    "w_mm": 10.5,
+    "h_mm": 8,
+    "layer": "TOP",
+    "purpose": "User-visible status LEDs on top edge: D7 PWR / D8 HB / D9 CHG + series R36/R37/R38"
+   },
+   {
+    "name": "Z_MCU",
+    "x_mm": 0.5,
+    "y_mm": 8.5,
+    "w_mm": 13.5,
+    "h_mm": 16,
+    "layer": "TOP",
+    "purpose": "ESP32-C3-MINI-1U U4 with RF/U.FL corner to the top-left board corner (diagonally away from motors); EN RC + 3V3 decaps; holds spare logic passives"
+   },
+   {
+    "name": "Z_SENSOR",
+    "x_mm": 13.5,
+    "y_mm": 17,
+    "w_mm": 12,
+    "h_mm": 24,
+    "layer": "BOTH",
+    "purpose": "Floor-facing GNDA analog island: U5 optflow + U12 ToF on BOTTOM at center, U8 IMU on TOP over them, U9 1V8 on BOTTOM beside U5, R33 star-tie, analog decaps; single-point GND tie only"
+   },
+   {
+    "name": "Z_POWER",
+    "x_mm": 25.5,
+    "y_mm": 6,
+    "w_mm": 14,
+    "h_mm": 24,
+    "layer": "TOP",
+    "purpose": "10A power core RIGHT-TOP: BT1/BT2 LiPo tabs (edge), U11+Q5 protection, Q6 P-FET column with VSYS bulk C1/C2/C36 at its base, U13+SW1 power-ctrl, U6 fuel gauge - tight BAT+/B- loop"
+   },
+   {
+    "name": "Z_MOTOR",
+    "x_mm": 22,
+    "y_mm": 39.5,
+    "w_mm": 17.5,
+    "h_mm": 14,
+    "layer": "TOP",
+    "purpose": "Motor half-bridges lower-right: Q1-Q4 FETs + D1-D4 flyback (<=3mm from drain) + R1-R8 gate/pulldown + C3-C6 snubbers + CN1-8 terminals toward right edge; high di/dt kept local"
+   },
+   {
+    "name": "Z_LDO",
+    "x_mm": 14,
+    "y_mm": 8.5,
+    "w_mm": 11,
+    "h_mm": 8,
+    "layer": "TOP",
+    "purpose": "3V3 regulator LDO1 + Vin/Vout caps, top-center between the VSYS spine (right) and the 3V3 logic loads (U4/sensors)"
+   },
+   {
+    "name": "Z_CHARGE",
+    "x_mm": 0.5,
+    "y_mm": 24.5,
+    "w_mm": 13.5,
+    "h_mm": 22,
+    "layer": "TOP",
+    "purpose": "TP4056 charger U10 (EP via array, thermal room) + VBUS/BAT+ caps + D5 OR-diode, mid/lower-left with board-edge copper for heat spreading"
+   },
+   {
+    "name": "Z_EXP",
+    "x_mm": 9,
+    "y_mm": 40,
+    "w_mm": 13,
+    "h_mm": 13.5,
+    "layer": "TOP",
+    "purpose": "I2C GPIO expander U7 (rotated 90 to fit) + bus pull-ups R14/R15, lower-center on the I2C daisy chain to U4/U12/U6"
+   },
+   {
+    "name": "Z_DOME",
+    "x_mm": 0.5,
+    "y_mm": 46.5,
+    "w_mm": 13,
+    "h_mm": 8,
+    "layer": "TOP",
+    "purpose": "WS2812 dome LEDs U2/U3 + series R11 + VSYS decaps C9/C10 for sphere illumination (VSYS-powered, kept off the analog island)"
+   },
+   {
+    "name": "KO_MH1",
+    "x_mm": 0.9,
+    "y_mm": 0.9,
+    "w_mm": 5.2,
+    "h_mm": 5.2,
+    "layer": "BOTH",
+    "purpose": "M2 mounting-hole keepout r2.6 @ (3.5,3.5) - no copper/parts/silk under hole (both layers)"
+   },
+   {
+    "name": "KO_MH2",
+    "x_mm": 33.9,
+    "y_mm": 0.9,
+    "w_mm": 5.2,
+    "h_mm": 5.2,
+    "layer": "BOTH",
+    "purpose": "M2 mounting-hole keepout r2.6 @ (36.5,3.5) - no copper/parts/silk under hole (both layers)"
+   },
+   {
+    "name": "KO_MH3",
+    "x_mm": 0.9,
+    "y_mm": 48.9,
+    "w_mm": 5.2,
+    "h_mm": 5.2,
+    "layer": "BOTH",
+    "purpose": "M2 mounting-hole keepout r2.6 @ (3.5,51.5) - no copper/parts/silk under hole (both layers)"
+   },
+   {
+    "name": "KO_MH4",
+    "x_mm": 33.9,
+    "y_mm": 48.9,
+    "w_mm": 5.2,
+    "h_mm": 5.2,
+    "layer": "BOTH",
+    "purpose": "M2 mounting-hole keepout r2.6 @ (36.5,51.5) - no copper/parts/silk under hole (both layers)"
+   },
+   {
+    "name": "COR_BUS",
+    "x_mm": 11,
+    "y_mm": 17,
+    "w_mm": 2,
+    "h_mm": 24,
+    "layer": "BOTH",
+    "purpose": "SPI/I2C routing corridor between the digital LEFT column and the CENTER analog island (keep large parts out; route on F/B)"
+   },
+   {
+    "name": "COR_VSYS",
+    "x_mm": 24,
+    "y_mm": 6,
+    "w_mm": 1,
+    "h_mm": 48,
+    "layer": "BOTH",
+    "purpose": "VSYS power spine + analog/noise firewall between the CENTER GNDA island and the RIGHT power/motor block; single R33 GNDA-GND tie crosses here"
+   }
+  ],
+  "group_targets": [
+   {
+    "group": "MCU",
+    "zone": "Z_MCU",
+    "layer": "TOP",
+    "orientation_deg": 0,
+    "priority": 9,
+    "reason": "ESP32 top-left, RF/U.FL corner to the corner, near center sensors for short SPI/I2C; diagonally opposite the motor block"
+   },
+   {
+    "group": "USB",
+    "zone": "Z_USB",
+    "layer": "TOP",
+    "orientation_deg": 0,
+    "priority": 8,
+    "reason": "USB-C on top-left edge, D+/D- short and matched to U4 over the In1 GND plane; ESD D6 inline"
+   },
+   {
+    "group": "TOF",
+    "zone": "Z_SENSOR",
+    "layer": "BOTTOM",
+    "orientation_deg": 0,
+    "priority": 10,
+    "reason": "client HARD: floor-facing, at exact board center"
+   },
+   {
+    "group": "OPTFLOW",
+    "zone": "Z_SENSOR",
+    "layer": "BOTTOM",
+    "orientation_deg": 0,
+    "priority": 10,
+    "reason": "client HARD: floor-facing BOTTOM, adjacent to ToF, near center"
+   },
+   {
+    "group": "IMU",
+    "zone": "Z_SENSOR",
+    "layer": "TOP",
+    "orientation_deg": 0,
+    "priority": 7,
+    "reason": "IMU on TOP over the GNDA island (opposite U5/U12), short SPI to U4"
+   },
+   {
+    "group": "EXPANDER",
+    "zone": "Z_EXP",
+    "layer": "TOP",
+    "orientation_deg": 90,
+    "priority": 6,
+    "reason": "I2C hub, rotated 90 to fit the lower-center pocket; on the I2C daisy to U4/U12/U6"
+   },
+   {
+    "group": "FUELGAUGE",
+    "zone": "Z_POWER",
+    "layer": "TOP",
+    "orientation_deg": 0,
+    "priority": 6,
+    "reason": "fuel gauge Kelvin-taps BAT+ at the battery/protection node (overridden to a compact I2C-daisy spot)"
+   },
+   {
+    "group": "CHARGE",
+    "zone": "Z_CHARGE",
+    "layer": "TOP",
+    "orientation_deg": 0,
+    "priority": 7,
+    "reason": "TP4056 mid/lower-left with thermal room and edge copper; VBUS from USB, BAT+ to battery"
+   },
+   {
+    "group": "PROTECTION",
+    "zone": "Z_POWER",
+    "layer": "TOP",
+    "orientation_deg": 0,
+    "priority": 8,
+    "reason": "DW01A+FS8205A next to the LiPo tabs for a tight, short B- path"
+   },
+   {
+    "group": "PWRCTRL",
+    "zone": "Z_POWER",
+    "layer": "TOP",
+    "orientation_deg": 0,
+    "priority": 8,
+    "reason": "Q6 P-FET + U13 at the VSYS source; its cluster carries SW1 and the VSYS bulk that feeds the motors"
+   },
+   {
+    "group": "BATTERY",
+    "zone": "Z_POWER",
+    "layer": "TOP",
+    "orientation_deg": 0,
+    "priority": 8,
+    "reason": "LiPo tabs at the right edge beside protection; 10A BAT+/B- loop stays on the right"
+   },
+   {
+    "group": "LDO_3V3",
+    "zone": "Z_LDO",
+    "layer": "TOP",
+    "orientation_deg": 0,
+    "priority": 6,
+    "reason": "3V3 reg top-center between the VSYS spine and the 3V3 logic loads"
+   },
+   {
+    "group": "LDO_1V8",
+    "zone": "Z_SENSOR",
+    "layer": "BOTTOM",
+    "orientation_deg": 0,
+    "priority": 7,
+    "reason": "1V8 LDO on BOTTOM beside U5 so +1V8 never leaves the island (zero via)"
+   },
+   {
+    "group": "LIGHTDOME",
+    "zone": "Z_DOME",
+    "layer": "TOP",
+    "orientation_deg": 0,
+    "priority": 5,
+    "reason": "WS2812 dome LEDs, VSYS-powered, kept off the analog island; visible"
+   },
+   {
+    "group": "STATUS_LED",
+    "zone": "Z_STATUS",
+    "layer": "TOP",
+    "orientation_deg": 0,
+    "priority": 5,
+    "reason": "status LEDs on the top edge, user-visible"
+   },
+   {
+    "group": "POWER_BULK",
+    "zone": "Z_MOTOR",
+    "layer": "TOP",
+    "orientation_deg": 0,
+    "priority": 7,
+    "reason": "VSYS bulk C1/C2/C36 at the motor FET drains (physically members of the Q6 cluster, placed at its base above the FETs)"
+   },
+   {
+    "group": "MOTOR",
+    "zone": "Z_MOTOR",
+    "layer": "TOP",
+    "orientation_deg": 0,
+    "priority": 8,
+    "reason": "4 motor half-bridges lower-right, connectors toward the right edge, di/dt local"
+   },
+   {
+    "group": "BUTTON",
+    "zone": "Z_POWER",
+    "layer": "TOP",
+    "orientation_deg": 0,
+    "priority": 5,
+    "reason": "SW1 placed with its U13 controller (member of the Q6 cluster) in the top-right power block, edge-accessible"
+   },
+   {
+    "group": "GND_TIE",
+    "zone": "Z_SENSOR",
+    "layer": "BOTTOM",
+    "orientation_deg": 0,
+    "priority": 6,
+    "reason": "R33 single-point GNDA<->GND star tie at the island boundary near the VSYS spine"
+   },
+   {
+    "group": "PASSIVE_UNASSIGNED",
+    "zone": "Z_MCU",
+    "layer": "TOP",
+    "orientation_deg": 0,
+    "priority": 3,
+    "reason": "decaps/pull-ups follow their electrical-cluster anchor; unassigned spares default near logic"
+   }
+  ],
+  "part_overrides": [
+   {
+    "des": "U12",
+    "x_mm": 20,
+    "y_mm": 27.5,
+    "layer": "BOTTOM",
+    "rotation": 0,
+    "reason": "CLIENT HARD: ToF at the exact board center (0.00mm), floor-facing BOTTOM; anchors the whole GNDA island"
+   },
+   {
+    "des": "U5",
+    "x_mm": 14.5,
+    "y_mm": 27.5,
+    "layer": "BOTTOM",
+    "rotation": 0,
+    "reason": "CLIENT HARD: optical-flow on BOTTOM, immediately adjacent to U12 (0.6mm body gap) on the horizontal centerline, near center"
+   },
+   {
+    "des": "USBC1",
+    "x_mm": 12,
+    "y_mm": 4,
+    "layer": "TOP",
+    "rotation": 0,
+    "anchor": "",
+    "reason": "top-left edge, mouth opening out (-my), clear of MH1; short D+/D- to U4; ESD D6 hugs it"
+   },
+   {
+    "des": "U4",
+    "x_mm": 7.5,
+    "y_mm": 18.5,
+    "layer": "TOP",
+    "rotation": 0,
+    "reason": "top-left interior; RF/U.FL corner to the top-left board corner, >=12mm from motor switching; below the USB cluster; near center sensors for short SPI/I2C"
+   },
+   {
+    "des": "D7",
+    "x_mm": 19,
+    "y_mm": 3,
+    "layer": "TOP",
+    "rotation": 0,
+    "reason": "status LED row on the top edge, visible (carries D8/D9 + R36-38)"
+   },
+   {
+    "des": "U10",
+    "x_mm": 8,
+    "y_mm": 34,
+    "layer": "TOP",
+    "rotation": 0,
+    "reason": "TP4056 charger lower-left, thermal room + EP via array + edge copper, >=6mm off the sensor island, clear of MH3"
+   },
+   {
+    "des": "U7",
+    "x_mm": 17.5,
+    "y_mm": 47,
+    "layer": "TOP",
+    "rotation": 90,
+    "reason": "I2C expander lower-center (rotated 90 to fit its 12.3mm body), on the I2C daisy chain, clear of MH3/MH4"
+   },
+   {
+    "des": "BT1",
+    "x_mm": 38,
+    "y_mm": 8,
+    "layer": "TOP",
+    "rotation": 0,
+    "reason": "LiPo BAT+ solder tab at the right edge beside protection (carries BT2); keeps the 10A B- loop short"
+   },
+   {
+    "des": "Q6",
+    "x_mm": 28,
+    "y_mm": 6,
+    "layer": "TOP",
+    "rotation": 0,
+    "reason": "P-FET VSYS source; its 12-part cluster forms a deterministic center-right column with the VSYS bulk C1/C2/C36 at its base directly above the motor FETs (tight di/dt); carries U13/SW1"
+   },
+   {
+    "des": "Q1",
+    "x_mm": 26.5,
+    "y_mm": 31,
+    "layer": "TOP",
+    "rotation": 0,
+    "reason": "motor CH1 FET, upper-left of the motor grid; flyback D1 <=3mm + CN1/CN5 local; fed by the VSYS bulk just above"
+   },
+   {
+    "des": "Q2",
+    "x_mm": 34,
+    "y_mm": 31,
+    "layer": "TOP",
+    "rotation": 0,
+    "reason": "motor CH2 FET, upper-right of the motor grid; flyback D2 toward the right edge"
+   },
+   {
+    "des": "U6",
+    "x_mm": 24.5,
+    "y_mm": 22,
+    "layer": "TOP",
+    "rotation": 0,
+    "reason": "fuel gauge near BAT+ (Q6 source ~4mm) and on the compact I2C daisy U12->U6->U7; avoids the far-corner spill that stretched I2C"
+   },
+   {
+    "des": "SW1",
+    "anchor": "Q6",
+    "reason": "power button placed with its U13 controller (member of the Q6 electrical cluster); lands in the top-right power block, edge-accessible - short PWR_BTN_N"
+   },
+   {
+    "des": "BT2",
+    "anchor": "BT1",
+    "reason": "LiPo B- solder tab beside BT1 at the right edge (member of the BT1 cluster)"
+   },
+   {
+    "des": "C1",
+    "anchor": "Q6",
+    "reason": "VSYS bulk at the Q6 drain / motor-FET feed (member of the Q6 cluster), at the base of the Q6 column above the FETs"
+   },
+   {
+    "des": "C2",
+    "anchor": "Q6",
+    "reason": "VSYS bulk distributed on the VSYS rail (member of the Q6 cluster)"
+   },
+   {
+    "des": "C36",
+    "anchor": "Q6",
+    "reason": "220uF VSYS bulk reservoir at the FET drains (member of the Q6 cluster)"
+   },
+   {
+    "des": "D8",
+    "anchor": "D7",
+    "reason": "HB status LED beside D7 on the top edge (member of the D7 cluster)"
+   },
+   {
+    "des": "D9",
+    "anchor": "D7",
+    "reason": "CHG status LED beside D7 on the top edge (member of the D7 cluster)"
+   }
+  ],
+  "mounting_holes": [
+   {
+    "x_mm": 3.5,
+    "y_mm": 3.5,
+    "dia_mm": 2.2,
+    "keepout_mm": 2.6
+   },
+   {
+    "x_mm": 36.5,
+    "y_mm": 3.5,
+    "dia_mm": 2.2,
+    "keepout_mm": 2.6
+   },
+   {
+    "x_mm": 3.5,
+    "y_mm": 51.5,
+    "dia_mm": 2.2,
+    "keepout_mm": 2.6
+   },
+   {
+    "x_mm": 36.5,
+    "y_mm": 51.5,
+    "dia_mm": 2.2,
+    "keepout_mm": 2.6
+   }
+  ],
+  "keep_apart": [
+   {
+    "a": "MOTOR_SW (Q1-4/D1-4/C1/C2/C36/C3-6/CN1-8/R1-8)",
+    "b": "U4_RF (ESP32 U.FL corner)",
+    "min_mm": 15
+   },
+   {
+    "a": "MOTOR_SW",
+    "b": "ANALOG island (U5/U8/U12/U9)",
+    "min_mm": 10
+   },
+   {
+    "a": "MOTOR_SW",
+    "b": "FUEL (U6)",
+    "min_mm": 8
+   },
+   {
+    "a": "MOTOR_SW",
+    "b": "USB (USBC1/D6/D+/D-)",
+    "min_mm": 8
+   },
+   {
+    "a": "MOTOR_SW",
+    "b": "SPI nets (SCLK/MOSI/MISO)",
+    "min_mm": 5
+   },
+   {
+    "a": "MOTOR_SW",
+    "b": "I2C nets (SDA/SCL)",
+    "min_mm": 5
+   },
+   {
+    "a": "PWR_HC (BT1/BT2/U11/Q5/Q6/BAT+/B-)",
+    "b": "U4_RF",
+    "min_mm": 10
+   },
+   {
+    "a": "PWR_HC",
+    "b": "ANALOG island",
+    "min_mm": 6
+   },
+   {
+    "a": "WS2812 (U2/U3/R11)",
+    "b": "U4_RF",
+    "min_mm": 8
+   },
+   {
+    "a": "WS2812",
+    "b": "ANALOG island",
+    "min_mm": 6
+   },
+   {
+    "a": "WS2812",
+    "b": "USB pair (D+/D-)",
+    "min_mm": 5
+   },
+   {
+    "a": "USB pair (D+/D-)",
+    "b": "SPI nets",
+    "min_mm": 3
+   },
+   {
+    "a": "USB pair (D+/D-)",
+    "b": "I2C nets",
+    "min_mm": 3
+   },
+   {
+    "a": "CHG (U10/D5/C27/C28/C30)",
+    "b": "ANALOG island",
+    "min_mm": 6
+   },
+   {
+    "a": "VSYS_BULK (C1/C2/C36)",
+    "b": "ANALOG island",
+    "min_mm": 6
+   },
+   {
+    "a": "PWM gate nets (PWM1-4/Qx_G)",
+    "b": "SPI nets",
+    "min_mm": 3
+   },
+   {
+    "a": "PWM gate nets (PWM1-4/Qx_G)",
+    "b": "I2C nets",
+    "min_mm": 3
+   }
+  ],
+  "power_trace_table": [
+   {
+    "net": "GND",
+    "width_mm": 0,
+    "layer": "In1 (solid plane)",
+    "current_a": 10
+   },
+   {
+    "net": "VSYS",
+    "width_mm": 3,
+    "layer": "In2 plane + F.Cu pour (>=12 vias at Q6 drain, 3/motor tap)",
+    "current_a": 10
+   },
+   {
+    "net": "BAT+",
+    "width_mm": 3.6,
+    "layer": "F.Cu + B.Cu pour (mirrored ~7.2mm equiv, 6-8 stitch vias)",
+    "current_a": 10
+   },
+   {
+    "net": "B-",
+    "width_mm": 3.6,
+    "layer": "F.Cu + B.Cu pour (BT2->Q5/U11 only, stitched)",
+    "current_a": 10
+   },
+   {
+    "net": "M1",
+    "width_mm": 1.2,
+    "layer": "F.Cu (Qdrain-CN-D loop <8mm)",
+    "current_a": 2.5
+   },
+   {
+    "net": "M2",
+    "width_mm": 1.2,
+    "layer": "F.Cu",
+    "current_a": 2.5
+   },
+   {
+    "net": "M3",
+    "width_mm": 1.2,
+    "layer": "F.Cu",
+    "current_a": 2.5
+   },
+   {
+    "net": "M4",
+    "width_mm": 1.2,
+    "layer": "F.Cu",
+    "current_a": 2.5
+   },
+   {
+    "net": "VBUS",
+    "width_mm": 0.6,
+    "layer": "F.Cu (USBC1->D6->U10/D5)",
+    "current_a": 0.6
+   },
+   {
+    "net": "+3V3",
+    "width_mm": 0.3,
+    "layer": "F.Cu/B.Cu pour (not a plane on this stackup)",
+    "current_a": 0.3
+   },
+   {
+    "net": "+1V8",
+    "width_mm": 0.3,
+    "layer": "B.Cu local (U9->U5 only)",
+    "current_a": 0.05
+   },
+   {
+    "net": "WS2812 VDD (VSYS tap)",
+    "width_mm": 0.4,
+    "layer": "F.Cu + 2 vias",
+    "current_a": 0.12
+   },
+   {
+    "net": "signals (SPI/I2C/PWM/CHG_*/gate)",
+    "width_mm": 0.25,
+    "layer": "F.Cu/B.Cu",
+    "current_a": 0.05
+   }
+  ],
+  "placement_order": [
+   "U12",
+   "U5",
+   "U9",
+   "U8",
+   "R33",
+   "USBC1",
+   "U4",
+   "D7",
+   "BT1",
+   "Q6",
+   "U11",
+   "U6",
+   "Q1",
+   "Q2",
+   "Q3",
+   "Q4",
+   "U10",
+   "LDO1",
+   "U7",
+   "U2",
+   "loose_decaps_and_pullups_by_cluster_anchor",
+   "PASSIVE_UNASSIGNED_spares"
+  ],
+  "rationale": "SYNTHESIS - Light Dome 40x55 4-layer placement directive, merged from floor-plan, mechanical, electrical, routing, power, SI, EMI, thermal, DFM and DFA agents. Validated against the ACTUAL deterministic placer (pcb_placement/placer.py) + the electrical clusters, and geometry double-checked with pcbnew (KiCad 10.0.4).\n\nACCEPTANCE GATES (all confirmed on the real placer, real footprint W/H + 0.5mm spacing): overlaps=0, out_of_board=0, mounting_hole_hits=0, missing=0, 108/108 placed. pcbnew: 108/108 fully inside 0..40 x 0..55, 0 parts intruding any r2.6 M2 keepout. Layers TOP 92 / BOTTOM 16.\n\nCLIENT-HARD (highest priority, met exactly): U12 ToF pinned at the EXACT board center (20.0,27.5), floor-facing BOTTOM (0.00mm from center). U5 optical-flow BOTTOM, adjacent to U12 on the horizontal centerline (0.6mm body gap), near center. U9 1V8 LDO kept BOTTOM beside U5 so +1V8 never leaves the island. Four M2 keepouts declared (KO_MH1-4) and honored. Top+bottom placement used.\n\nPARTITION (portrait, my=0 top; resolves the cross-agent tension between 'motors on a short edge' [routing/EMI/SI] and 'MCU top-left / power right' [floor-plan/mechanical/power/thermal/DFA]): quiet MCU+USB TOP-LEFT, GNDA sensor island CENTER (both layers), noisy 10A power core RIGHT-TOP, motor half-bridges RIGHT-BOTTOM, charger/expander/dome fill the lower-left/center. U4's RF/U.FL corner points into the top-left corner, diagonally ~opposite the motor stage; the solid In1 GND plane does the vertical shielding the small 40mm width cannot (EMI agent's honest-limit note). Bulk C1/C2/C36 sit at the base of the Q6 column directly above the Q1-Q4 drains for a tight di/dt loop (power/EMI L5/L7).\n\nKEY CONFLICT RESOLUTIONS: (1) USB edge - chose TOP-left edge (floor-plan/DFA) over mechanical's bottom edge because U4 is top-left, giving the shortest D+/D- (HPWL 19mm) and maximum distance from the motor corner; winner = SI/routing 'short matched pair over unbroken GND'. (2) Battery edge - chose RIGHT edge by protection (power/EMI) over mechanical's left edge, to keep the 10A BAT+/B- loop tight and off the RF/analog zones. (3) IMU layer - U8 on TOP over the island (SI/EMI/DFA) rather than BOTTOM, to keep SPI on F.Cu over In1 GND with only a via drop at U5. (4) SW1 button - electrical clustering binds SW1 to the Q6 (U13) cluster, so it is co-placed with its controller in the top-right power block (short PWR_BTN_N, still edge-accessible) rather than a standalone edge part.\n\nOBJECTIVE (signal airwire HPWL over placed centroids): total SIGNAL+MOTOR_GATE = 853mm (down from 899mm after pinning U6 onto the I2C daisy). USB_DP/DM 19.0mm, SPI_SCLK 17.9mm, WS_DIN 13.1mm - all short. Hardest net I2C_SCL/SDA = 51mm (4-device multidrop U4<->U12<->U6<->U7 spread top-to-bottom; routing agent flagged this as the board's longest net - implement as a daisy chain, not a star). Congestion hotspots per routing: ESP32 escape (give >=3mm halo), USB 0.5mm fanout (kept TOP-side), sensor-island bottom vias, motor gate fan.\n\nDETERMINISTIC-PLACER RESIDUALS (validity-clean, quality notes for interactive finish): the greedy row-packer stacks each electrical cluster as a narrow column below its anchor, so (a) the 7.07mm flyback SMA makes each motor cluster ~7x13mm and TWO cannot sit side-by-side in the 14mm right lane, and (b) the MH4 bottom-right keepout blocks the 4th motor's connectors. Result: 3 of 4 motor channels auto-place on the right (Q1/Q2 upper, Q3 lower-right); Q4 spills to center-top and LDO1/U2 spill to the top-center band. These 3 spills are non-overlapping/in-bounds/hole-clear; the ZONES correctly express the intent (Q4->Z_MOTOR right, LDO1->Z_LDO, U2->Z_DOME) and a bin-packing placer or a short interactive nudge realizes them - specifically: pull Q4/CH4 to the right edge under Q3, drop LDO1 into the Z_LDO pocket, and move U2/U3 to the Z_DOME band. Connectors CN1-8 also need an interactive push to the right board edge (the member-below packer cannot reach the edge).\n\nDFM/DFA carried forward: only U5/U12 (+ U9 and analog decaps) on BOTTOM (light parts only; reflow bottom-first); all heavy/tall parts (USBC1, CN, BT, SW1, SMA, C36, U4, U7, U10, Q5) forced TOP; 0603 restricted to 0/90 with per-cluster alignment; plane-connected pads get thermal-relief spokes (tombstone control); >=1.0mm optical halo under U5/U12; U10/U6/U8/U5/Q5 EP via arrays reserved; keep >=2 edges free for panel break-off rails (motors on the right, IO on the top). Zone tiling covers 84.6% of (board minus MH discs); the remainder is the two routing corridors and inter-zone spacing (every empty region has a declared purpose - L3).\n\nFiles: directive validated via /tmp/ld_runharness.py -> pcb_placement/placer.py (reads THIS directive + the electrical clusters), output pcb_placement/placement_plan.json; geometry cross-checked with pcbnew. Data source pcb_placement/placement_input.json."
+ },
+ "floorplan": {
+  "mounting_hole_keepouts_ok": true,
+  "routing_corridors": "Frame: x_mm/y_mm = zone TOP-LEFT corner, x 0..40 = L..R, y 0..55 = TOP..BOTTOM, board center (20,27.5). Two >=3mm reserved channels (emitted as COR_* zones, layer BOTH = keep large parts out, route on F/B):\n- COR_BUS (SPI/I2C) x13.0..16.0 x y16.5..44.5 (3.0mm): MCU(Z_MCU)<->sensors/expander. Carries SPI_SCLK/MOSI/MISO (U4->U8 IMU, U5 optflow) + I2C_SDA/SCL (U4->U7 expander, U12 ToF, U6 fuel-gauge). R14/R15 I2C pull-ups live at its center. It is also the F.Cu fence between the digital LEFT column and the quiet CENTER analog island.\n- COR_VSYS (power spine) x24.0..27.0 x y6.0..48.0 (3.0mm): the analog/noise firewall between the CENTER GNDA island and the RIGHT power/motor block. Carries VSYS distribution down to the motor FETs/flyback/bulk/dome and 3V3 back up to logic; the single-point GNDA<->GND tie (R33) crosses here. Keep motor di/dt out of it.\nNon-corridor power paths (kept intra-zone, NOT cross-board): the ~10A loop BAT+->U11/Q5 protection->Q6 P-FET->VSYS->Q1-4/D1-4/C1/C2/C36 stays entirely inside Z_POWER+Z_MOTOR. Lateral entry stubs: VBUS/BAT+ charge (~1A) Z_CHARGE->Z_POWER along y~9..12; USB D+/D- (90ohm diff, short) Z_USB->Z_MCU down x~8..12, y~8..16, deliberately routed away from the motor corner.",
+  "notes": "SOURCE OF TRUTH: the stated board path kicad/LightDome/LightDome.kicad_pcb does NOT exist (only archived boards under docs/_archive_pcb_legacy/). The live extracted model is /home/nijo/Music/Prototyping PCB techcrus/pcb_placement/placement_input.json: 40W x 55H mm = 2200 mm2, 4-layer (F.Cu / In1 GND plane / In2 VSYS plane / B.Cu), 1oz, 108 parts, courtyard 815.3 mm2 -> 37.1% global density (comfortable). pcbnew verified available via /usr/bin/python3 (KiCad 10.0.4).\n\nUTILIZATION: board 2200 mm2; courtyard 815.3 mm2 (37.1%). Per side: TOP 725.2 mm2 (33% of board), BOTTOM 90.1 mm2 (the U5/U12/U8/U9 GNDA sensor island only) -> the BOTTOM is largely free and reserved for MCU/regulator decap spillover (L6 opposite-side decaps under U4/LDO1/U7) and GND/GNDA copper pour. Per-zone density: USB 87%, STATUS 33%, BUTTON 80%, CHARGE 50%, MCU 51%, LOGIC 9%, CTRL 90%, SENSOR 33% (bottom), POWER 35%, MOTOR 48%, DOME ~10%.\n\nVACANCY: no rectangle >25 mm2 is empty -> no poor-planning flags. Low-density zones are INTENTIONAL, not vacant: Z_LOGIC (9%) is a digital-passive field hugging the MH3 bottom-left keepout (holds I2C pull-ups + strap/EN R + spare 3V3 decaps); Z_STATUS (33%) and Z_DOME (10%) are edge/visibility-driven placements of small parts. Every zone carries parts + a declared purpose and the 11 functional zones tile the whole board minus keepouts/corridors (L3).\n\nMOUNTING HOLES: 4x M2, r=2.6mm keepout at (3.5,3.5)/(36.5,3.5)/(3.5,51.5)/(36.5,51.5). All four disks fall in the corner edge-margin OUTSIDE every functional zone (verified). Emitted as KO_MH1..4 (5.2x5.2 bounding squares, layer BOTH). r=2.6 >= the required 2.5mm clearance -> mounting_hole_keepouts_ok = true.\n\nEDGE KEEPOUT: all functional-zone rects are inset >=0.5mm from the board edge (courtyard-to-edge); only the edge connectors intentionally reach the 0.3mm copper-to-edge line -> USBC1 (top edge, opening -Y), CN1-8 motor terminals (right edge, opening +X), BT1/BT2 battery (in Z_POWER at the right edge).\n\nRF: U4 ESP32-C3-MINI-1U is anchored top-left in Z_MCU with its U.FL/RF corner facing the top-left board edge, diagonally opposite the Z_MOTOR/Z_POWER switching block (right/bottom). External IPEX antenna -> no on-board PCB-antenna keepout needed.\n\nCLIENT CONSTRAINTS all met: (1) U5 optical-flow on BOTTOM (Z_SENSOR, layer BOTTOM, floor-facing). (2) U12 ToF adjacent to U5 and placeable at board center (20,27.5) inside Z_SENSOR (spans y19.5..44.5); Z_SENSOR is the isolated GNDA analog island (U5/U12/U8/U9/R33 + analog decaps), single-point tie R33. (3) 4 M2 holes reserved. (4) top+bottom placement used. Noisy motor/power kept RIGHT, quiet MCU LEFT, sensors CENTER. NOTE: Z_CTRL (U7 expander, 116.7mm2) is the tightest zone at 90% - U7 (9.49x12.3) fits with ~0.5mm margin in the 11x13 center pocket; if silk clears are wanted, borrow 1mm height from the top-edge band. Placement only - no parts placed, no routing.",
+  "zones": [
+   {
+    "name": "Z_USB_ENTRY",
+    "x_mm": 6.5,
+    "y_mm": 0.5,
+    "w_mm": 11,
+    "h_mm": 8,
+    "layer": "TOP",
+    "purpose": "USB-C charge+program on TOP edge (opening -Y): USBC1 + D6 ESD + R26/R27 CC 5.1k; D+/D- short down to U4"
+   },
+   {
+    "name": "Z_STATUS_LED",
+    "x_mm": 17.5,
+    "y_mm": 0.5,
+    "w_mm": 8,
+    "h_mm": 4.5,
+    "layer": "TOP",
+    "purpose": "User-visible status LEDs on top edge: D7 PWR / D8 HB / D9 CHG + R36/R37/R38"
+   },
+   {
+    "name": "Z_BUTTON",
+    "x_mm": 26,
+    "y_mm": 0.5,
+    "w_mm": 7.9,
+    "h_mm": 5,
+    "layer": "TOP",
+    "purpose": "SW1 power button, top-right edge accessible; PWR_BTN_N drops straight into U13 in Z_POWER below"
+   },
+   {
+    "name": "Z_CHARGE",
+    "x_mm": 0.5,
+    "y_mm": 8.5,
+    "w_mm": 14,
+    "h_mm": 8,
+    "layer": "TOP",
+    "purpose": "TP4056 charger U10 + VBUS/BAT+ caps C27/C28/C30/C29/C37 + R28/R29/R30 + D5, grouped under the USB entry (L7)"
+   },
+   {
+    "name": "Z_MCU",
+    "x_mm": 0.5,
+    "y_mm": 16.5,
+    "w_mm": 14,
+    "h_mm": 21,
+    "layer": "TOP",
+    "purpose": "ESP32-C3-MINI-1U U4 (RF/U.FL corner to top-left, away from motors) + EN/decap C13-16,R16; more decaps on BOTTOM under U4 (L6)"
+   },
+   {
+    "name": "Z_LOGIC",
+    "x_mm": 0.5,
+    "y_mm": 37.5,
+    "w_mm": 14,
+    "h_mm": 11,
+    "layer": "TOP",
+    "purpose": "MCU-side digital passive field: I2C pull-ups R14/R15, strap/EN R, spare 3V3 decaps C32-35, R13; hugs MH3 keepout (low density intentional)"
+   },
+   {
+    "name": "Z_CTRL",
+    "x_mm": 14.5,
+    "y_mm": 8.5,
+    "w_mm": 11,
+    "h_mm": 13,
+    "layer": "TOP",
+    "purpose": "Digital control hub over the sensor island: I2C GPIO expander U7 + 3V3 regulator LDO1 + R32/C22 (bridges MCU/charge/power-ctrl/sensors)"
+   },
+   {
+    "name": "Z_SENSOR",
+    "x_mm": 14.5,
+    "y_mm": 19.5,
+    "w_mm": 11,
+    "h_mm": 25,
+    "layer": "BOTTOM",
+    "purpose": "Floor-facing GNDA analog island: U5 optical-flow (BOTTOM) + U12 ToF at center (20,27.5) + U8 IMU + U9 1V8 LDO + R33 GND-tie + analog decaps C7/C8/C17-24"
+   },
+   {
+    "name": "Z_POWER",
+    "x_mm": 25.5,
+    "y_mm": 6,
+    "w_mm": 14,
+    "h_mm": 20,
+    "layer": "TOP",
+    "purpose": "10A power core (RIGHT-TOP): BT1/BT2 battery (edge) + protection U11/Q5 + P-FET Q6 + pwr-ctrl U13 + fuel-gauge U6 + VSYS bulk C1/C2/C36 + BAT+ caps; tight di/dt loop"
+   },
+   {
+    "name": "Z_MOTOR",
+    "x_mm": 25.5,
+    "y_mm": 26,
+    "w_mm": 14,
+    "h_mm": 22,
+    "layer": "TOP",
+    "purpose": "4 motor half-bridges (RIGHT-BOT): Q1-4 FETs + D1-4 flyback (<=3mm from drain, L5) + R1-8 gate/pulldown + C3-6 snubbers + CN1-8 terminals at right edge"
+   },
+   {
+    "name": "Z_DOME",
+    "x_mm": 14.5,
+    "y_mm": 44.5,
+    "w_mm": 11,
+    "h_mm": 10,
+    "layer": "TOP",
+    "purpose": "WS2812 light-dome LEDs U2/U3 + R11 + C9, bottom-center for symmetric sphere illumination; also covers bottom-center approach/pour region"
+   },
+   {
+    "name": "KO_MH1",
+    "x_mm": 0.9,
+    "y_mm": 0.9,
+    "w_mm": 5.2,
+    "h_mm": 5.2,
+    "layer": "BOTH",
+    "purpose": "M2 mounting-hole keepout, center (3.5,3.5), r=2.6mm \u2014 no copper/parts under hole"
+   },
+   {
+    "name": "KO_MH2",
+    "x_mm": 33.9,
+    "y_mm": 0.9,
+    "w_mm": 5.2,
+    "h_mm": 5.2,
+    "layer": "BOTH",
+    "purpose": "M2 mounting-hole keepout, center (36.5,3.5), r=2.6mm \u2014 no copper/parts under hole"
+   },
+   {
+    "name": "KO_MH3",
+    "x_mm": 0.9,
+    "y_mm": 48.9,
+    "w_mm": 5.2,
+    "h_mm": 5.2,
+    "layer": "BOTH",
+    "purpose": "M2 mounting-hole keepout, center (3.5,51.5), r=2.6mm \u2014 no copper/parts under hole"
+   },
+   {
+    "name": "KO_MH4",
+    "x_mm": 33.9,
+    "y_mm": 48.9,
+    "w_mm": 5.2,
+    "h_mm": 5.2,
+    "layer": "BOTH",
+    "purpose": "M2 mounting-hole keepout, center (36.5,51.5), r=2.6mm \u2014 no copper/parts under hole"
+   },
+   {
+    "name": "COR_BUS",
+    "x_mm": 13,
+    "y_mm": 16.5,
+    "w_mm": 3,
+    "h_mm": 28,
+    "layer": "BOTH",
+    "purpose": "SPI/I2C routing corridor (keep large parts out): MCU<->sensors/expander bus; R14/R15 pull-ups may sit at center"
+   },
+   {
+    "name": "COR_VSYS",
+    "x_mm": 24,
+    "y_mm": 6,
+    "w_mm": 3,
+    "h_mm": 42,
+    "layer": "BOTH",
+    "purpose": "VSYS power-spine + analog/noise firewall corridor between CENTER island and RIGHT power/motor; VSYS down / 3V3 up / R33 tie crossing"
+   }
+  ]
+ },
+ "electrical": {
+  "clusters": [
+   {
+    "anchor": "U4",
+    "members": [
+     "C14",
+     "C15",
+     "C16",
+     "R16"
+    ],
+    "rationale": "MCU block (ESP32-C3-MINI-1U). C14/C15 = +3V3/GND decaps on module pin-3 (U4.3), place <=2mm opposite sides of the module. C16(EN,GND)+R16(+3V3,EN) = EN reset RC on U4.8. Module is crystal-free; keep its RF/U.FL corner away from motor+switching noise. Side: TOP-LEFT (quiet logic). GND/GNDA boundary sits at the sensor side of U4."
+   },
+   {
+    "anchor": "USBC1",
+    "members": [
+     "D6",
+     "R26",
+     "R27",
+     "C27"
+    ],
+    "rationale": "POWER_ENTRY / USB. D6 (SOT23-6 ESD) sits within <=3mm of the connector on USB_DP/DM/VBUS/GND. R26(CC1)/R27(CC2)=5.1k config resistors at the connector. C27=VBUS bulk at the mouth. USB_DP/DM run short+matched to U4. Side: board EDGE (charge+program access)."
+   },
+   {
+    "anchor": "U10",
+    "members": [
+     "R28",
+     "R29",
+     "R30",
+     "C28",
+     "C29",
+     "C30",
+     "D5"
+    ],
+    "rationale": "CHARGER (TP4056). R28=CHG_PROG (Iset), R29=CHG_TEMP (NTC/GND), R30=CHG_STAT pullup (to +3V3, also to U7.6). C28/C30=VBUS input decaps (U10.4/.8), C29=BAT+ output cap (U10.5). D5(VBUS->VSYS) is the USB->system OR-ing diode. Sits between USB entry and BAT+/battery. Side: TOP, left-center near USB."
+   },
+   {
+    "anchor": "U6",
+    "members": [
+     "C11",
+     "R13"
+    ],
+    "rationale": "FUEL GAUGE (MAX17048). C11=BAT+ decap on U6.2/.3 <=2mm. R13=FG_ALRT pullup to +3V3 (alert to U7.7). Senses BAT+ so keep adjacent to battery/protection node; I2C to U4/U7. Side: TOP near battery."
+   },
+   {
+    "anchor": "U11",
+    "members": [
+     "Q5",
+     "R31",
+     "C31"
+    ],
+    "rationale": "BATTERY PROTECTION (DW01A U11 + FS8205A dual-FET Q5). Q5 must sit immediately beside U11 (Q7_OCG/Q7_ODG gate lines short). R31(BAT+->DW_VDD)+C31(DW_VDD->B-) = DW01A VDD RC <=2mm on U11.5. Carries B- high current (~10A) -> wide copper to battery. Side: TOP, near battery terminals."
+   },
+   {
+    "anchor": "BT1",
+    "members": [
+     "BT2",
+     "C12"
+    ],
+    "rationale": "BATTERY terminals: BT1=BAT+, BT2=B- (1S LiPo). C12=BAT+ entry bulk near terminals. B- routes through protection Q5; BAT+ feeds fuel gauge, charger, U13 and Q6. Side: board EDGE (cell tabs)."
+   },
+   {
+    "anchor": "Q6",
+    "members": [
+     "U13",
+     "R21",
+     "C26",
+     "R34",
+     "R35",
+     "C38",
+     "C37",
+     "SW1",
+     "C1",
+     "C2",
+     "C36"
+    ],
+    "rationale": "POWER CONTROLLER / VSYS source. Q6(AO3401 P-FET) gates BAT+->VSYS; U13(LTC2954 pushbutton controller) drives P_GATE. R21(BAT+->P_GATE)+C26(BAT+->P_GATE)=Q6 gate network <=2mm. C38(PDT_T timing) + C37(BAT+ supply decap) on U13. R34(PWR_INT)/R35(PWR_KILL)=pullups to U7 expander. SW1=power button on U13.PWR_BTN_N (accessible edge). C1/C2/C36(220uF)=VSYS bulk created at Q6 drain \u2014 distribute one at Q6, the others along the VSYS rail toward Q1-Q4. Side: TOP-RIGHT (high-current)."
+   },
+   {
+    "anchor": "LDO1",
+    "members": [
+     "C32",
+     "C33",
+     "C34",
+     "C35",
+     "R32"
+    ],
+    "rationale": "3V3 REGULATION (ME6211C33). C32=VSYS input cap (U-in) <=2mm; C33=+3V3 output cap; C34/C35=+3V3 rail bulk at the point of regulation (keep grouped with LDO per L7). R32(LDO_EN,VSYS)=enable pullup from VSYS. Feeds MCU/expander/sensors/U9. Side: TOP, center-right between VSYS and the 3V3 loads."
+   },
+   {
+    "anchor": "U9",
+    "members": [
+     "C22",
+     "C20"
+    ],
+    "rationale": "1V8 REGULATION (ME6211C18) feeding ONLY U5 optical-flow. C22=+3V3 input cap (U9.1/.3) <=2mm; C20=+1V8 output cap (U9.5). Analog GNDA. Place immediately beside U5 (top-over or bottom) to keep the +1V8 run tiny. Side: CENTER, at U5."
+   },
+   {
+    "anchor": "U8",
+    "members": [
+     "C19",
+     "R17"
+    ],
+    "rationale": "IMU (ICM-42688-P, SPI). C19=+3V3/GNDA decap on U8.5/.8 <=2mm. R17=IMU_CS pullup to +3V3. On the GNDA analog island with U5/U12/U9. SPI (SCLK/MOSI/MISO) short to U4; IMU_INT to U4. Side: CENTER (analog island), TOP."
+   },
+   {
+    "anchor": "U5",
+    "members": [
+     "C7",
+     "C8",
+     "C21",
+     "C23",
+     "C24",
+     "R12"
+    ],
+    "rationale": "OPTICAL-FLOW (PMW3901) \u2014 CLIENT: MUST be BOTTOM layer (floor-facing). C7/C8=+3V3/GNDA VDDIO decaps; C21=+1V8/GNDA VDD decap; C23/C24=OF_VREG internal-regulator caps on U5.4 (<=1.5mm). R12=OF_CS pullup. SPI shared with U8; +1V8 from U9 kept adjacent. Side: BOTTOM, near center."
+   },
+   {
+    "anchor": "U12",
+    "members": [
+     "C17",
+     "C18",
+     "R9",
+     "R10"
+    ],
+    "rationale": "ToF (VL53L3CX) \u2014 CLIENT: adjacent to U5 AND as close to board CENTER as practical (floor-facing -> BOTTOM recommended). C17/C18=+3V3/GNDA decaps <=2mm. R9=TOF_XSHUT pullup, R10=TOF_INT pullup (both to +3V3, control via U7). I2C to U4. Side: BOTTOM, board CENTER, touching U5."
+   },
+   {
+    "anchor": "U7",
+    "members": [
+     "C13",
+     "R14",
+     "R15"
+    ],
+    "rationale": "I2C EXPANDER (PCF8574T) + I2C bus pull-ups. C13=+3V3/GND decap on U7.16 <=2mm. R14(I2C_SDA)/R15(I2C_SCL)=bus pull-ups placed at the I2C midpoint near U7 (bus fans to U4/U6/U12). Aggregates housekeeping: CHG_STAT, FG_ALRT, OF_INT, TOF_INT/XSHUT, PWR_INT/KILL, LED_HB. Side: CENTER, TOP."
+   },
+   {
+    "anchor": "U2",
+    "members": [
+     "U3",
+     "R11",
+     "C9",
+     "C10"
+    ],
+    "rationale": "LIGHT DOME (WS2812B x2). R11=series data R between U4.WS_DIN and U2.4 (LED1_DIN); U2->U3 chained via WS_D2->WS_DOUT. C9=U2 VSYS decap, C10=U3 VSYS decap <=2mm on each VSYS pin. Powered from VSYS (not 3V3). Side: RIGHT/accessible dome area, TOP."
+   },
+   {
+    "anchor": "Q1",
+    "members": [
+     "R3",
+     "R4",
+     "D1",
+     "C3",
+     "CN1",
+     "CN5"
+    ],
+    "rationale": "MOTOR CH1. Lay from the largest part (D1 flyback SMA) first. R3=gate-R (PWM1->Q1_G) at Q1 gate (<=1.5mm); R4=Q1_G pulldown to GND. D1 flyback (M1<->VSYS) <=3mm from Q1 drain, no silk overlap. C3=M1/VSYS snubber. CN1=M1 output pad, CN5=VSYS feed pad -> connector pair at RIGHT edge. Triangle D1-Q1-CN1 tight for di/dt. Side: TOP-RIGHT."
+   },
+   {
+    "anchor": "Q2",
+    "members": [
+     "R5",
+     "R6",
+     "D2",
+     "C4",
+     "CN2",
+     "CN6"
+    ],
+    "rationale": "MOTOR CH2. R5=gate-R (PWM2->Q2_G) at gate; R6=Q2_G pulldown. D2 flyback <=3mm from Q2 drain; C4=M2/VSYS snubber. CN2=M2 out, CN6=VSYS feed. Align as a row with CH1/CH3/CH4 on the VSYS rail. Side: TOP-RIGHT."
+   },
+   {
+    "anchor": "Q3",
+    "members": [
+     "R7",
+     "R8",
+     "D3",
+     "C5",
+     "CN3",
+     "CN7"
+    ],
+    "rationale": "MOTOR CH3. R7=gate-R (PWM3->Q3_G); R8=Q3_G pulldown. D3 flyback <=3mm from Q3 drain; C5=M3/VSYS snubber. CN3=M3 out, CN7=VSYS feed. Side: TOP-RIGHT, tiled with the other channels."
+   },
+   {
+    "anchor": "Q4",
+    "members": [
+     "R1",
+     "R2",
+     "D4",
+     "C6",
+     "CN4",
+     "CN8"
+    ],
+    "rationale": "MOTOR CH4. R1=gate-R (PWM4->Q4_G); R2=Q4_G pulldown. D4 flyback <=3mm from Q4 drain; C6=M4/VSYS snubber. CN4=M4 out, CN8=VSYS feed. Side: TOP-RIGHT edge."
+   },
+   {
+    "anchor": "D7",
+    "members": [
+     "D8",
+     "D9",
+     "R36",
+     "R37",
+     "R38"
+    ],
+    "rationale": "STATUS LEDs (must be visible, TOP near edge). D7 PWR + R36(+3V3->LEDPWR_A); D8 HB + R37 driven by U7.12 LED_HB; D9 CHG + R38(from VBUS) driven by U10.6 LED_CHG. D9/R38 tie to CHARGER; D8/R37 tie to EXPANDER. Keep each LED+resistor pair together. Side: TOP EDGE."
+   },
+   {
+    "anchor": "R33",
+    "members": [],
+    "rationale": "GNDA<->GND single-point tie (0R). Place exactly at the boundary between the analog GNDA island (U5/U8/U12/U9) and the digital GND pour \u2014 one physical bottleneck, no second bridge. Anchors the star ground. Side: CENTER, at island edge (near U8/U9)."
+   }
+  ],
+  "group_adjacency": [
+   {
+    "a": "USB",
+    "b": "CHARGER",
+    "weight": 8
+   },
+   {
+    "a": "CHARGER",
+    "b": "BATTERY",
+    "weight": 8
+   },
+   {
+    "a": "CHARGER",
+    "b": "FUELGAUGE",
+    "weight": 5
+   },
+   {
+    "a": "BATTERY",
+    "b": "PROTECTION",
+    "weight": 10
+   },
+   {
+    "a": "BATTERY",
+    "b": "FUELGAUGE",
+    "weight": 6
+   },
+   {
+    "a": "PROTECTION",
+    "b": "PWRCTRL",
+    "weight": 7
+   },
+   {
+    "a": "BATTERY",
+    "b": "PWRCTRL",
+    "weight": 8
+   },
+   {
+    "a": "PWRCTRL",
+    "b": "LDO_3V3",
+    "weight": 7
+   },
+   {
+    "a": "PWRCTRL",
+    "b": "MOTOR_CH1",
+    "weight": 9
+   },
+   {
+    "a": "PWRCTRL",
+    "b": "MOTOR_CH2",
+    "weight": 9
+   },
+   {
+    "a": "PWRCTRL",
+    "b": "MOTOR_CH3",
+    "weight": 9
+   },
+   {
+    "a": "PWRCTRL",
+    "b": "MOTOR_CH4",
+    "weight": 9
+   },
+   {
+    "a": "PWRCTRL",
+    "b": "LIGHTDOME",
+    "weight": 6
+   },
+   {
+    "a": "PWRCTRL",
+    "b": "EXPANDER",
+    "weight": 5
+   },
+   {
+    "a": "LDO_3V3",
+    "b": "MCU",
+    "weight": 8
+   },
+   {
+    "a": "LDO_3V3",
+    "b": "EXPANDER",
+    "weight": 5
+   },
+   {
+    "a": "LDO_3V3",
+    "b": "LDO_1V8",
+    "weight": 5
+   },
+   {
+    "a": "LDO_3V3",
+    "b": "IMU",
+    "weight": 4
+   },
+   {
+    "a": "LDO_3V3",
+    "b": "OPTFLOW",
+    "weight": 4
+   },
+   {
+    "a": "LDO_3V3",
+    "b": "TOF",
+    "weight": 4
+   },
+   {
+    "a": "LDO_1V8",
+    "b": "OPTFLOW",
+    "weight": 6
+   },
+   {
+    "a": "MCU",
+    "b": "USB",
+    "weight": 8
+   },
+   {
+    "a": "MCU",
+    "b": "MOTOR_CH1",
+    "weight": 6
+   },
+   {
+    "a": "MCU",
+    "b": "MOTOR_CH2",
+    "weight": 6
+   },
+   {
+    "a": "MCU",
+    "b": "MOTOR_CH3",
+    "weight": 6
+   },
+   {
+    "a": "MCU",
+    "b": "MOTOR_CH4",
+    "weight": 6
+   },
+   {
+    "a": "MCU",
+    "b": "IMU",
+    "weight": 7
+   },
+   {
+    "a": "MCU",
+    "b": "OPTFLOW",
+    "weight": 7
+   },
+   {
+    "a": "MCU",
+    "b": "EXPANDER",
+    "weight": 6
+   },
+   {
+    "a": "MCU",
+    "b": "TOF",
+    "weight": 5
+   },
+   {
+    "a": "MCU",
+    "b": "FUELGAUGE",
+    "weight": 4
+   },
+   {
+    "a": "MCU",
+    "b": "LIGHTDOME",
+    "weight": 5
+   },
+   {
+    "a": "IMU",
+    "b": "OPTFLOW",
+    "weight": 6
+   },
+   {
+    "a": "OPTFLOW",
+    "b": "TOF",
+    "weight": 8
+   },
+   {
+    "a": "EXPANDER",
+    "b": "TOF",
+    "weight": 5
+   },
+   {
+    "a": "EXPANDER",
+    "b": "OPTFLOW",
+    "weight": 4
+   },
+   {
+    "a": "EXPANDER",
+    "b": "CHARGER",
+    "weight": 4
+   },
+   {
+    "a": "EXPANDER",
+    "b": "FUELGAUGE",
+    "weight": 4
+   },
+   {
+    "a": "EXPANDER",
+    "b": "STATUS_LED",
+    "weight": 4
+   },
+   {
+    "a": "CHARGER",
+    "b": "STATUS_LED",
+    "weight": 3
+   },
+   {
+    "a": "GND_TIE",
+    "b": "IMU",
+    "weight": 5
+   },
+   {
+    "a": "GND_TIE",
+    "b": "MCU",
+    "weight": 5
+   },
+   {
+    "a": "GND_TIE",
+    "b": "OPTFLOW",
+    "weight": 4
+   },
+   {
+    "a": "GND_TIE",
+    "b": "LDO_1V8",
+    "weight": 3
+   },
+   {
+    "a": "MOTOR_CH1",
+    "b": "MOTOR_CH2",
+    "weight": 5
+   },
+   {
+    "a": "MOTOR_CH2",
+    "b": "MOTOR_CH3",
+    "weight": 5
+   },
+   {
+    "a": "MOTOR_CH3",
+    "b": "MOTOR_CH4",
+    "weight": 5
+   },
+   {
+    "a": "MOTOR_CH4",
+    "b": "LIGHTDOME",
+    "weight": 4
+   }
+  ],
+  "notes": "ELECTRICAL PLACEMENT PLAN \u2014 Light Dome (40W x 55H mm, 4-layer F/In1=GND/In2=VSYS/B, center=20,27.5). Read from pcb_placement/placement_input.json (108 parts, 61 nets). No parts placed \u2014 this is the cluster/graph spec the deterministic placer consumes. Coverage verified: all 108 refdes assigned to exactly one cluster, 0 dups/0 missing.\n\n=== BLOCKS + side_pref (mx 0=LEFT..40=RIGHT, my 0=TOP..55=BOTTOM) ===\nMCU(U4)            TOP-LEFT      quiet logic; keep RF/U.FL corner away from motors\nUSB(USBC1)         LEFT-EDGE     charge+program, opening to board edge\nCHARGER(U10)       TOP left-center near USB entry\nFUELGAUGE(U6)      TOP near battery/BAT+ node\nPROTECTION(U11/Q5) TOP near battery terminals (B- high-current)\nBATTERY(BT1/BT2)   EDGE (cell tabs)\nPWRCTRL(Q6/U13)    TOP-RIGHT     VSYS source + power button (SW1 on accessible edge)\nLDO_3V3(LDO1)      TOP center-right, between VSYS and 3V3 loads\nLDO_1V8(U9)        CENTER at U5 (top-over or bottom); +1V8 feeds ONLY U5\nIMU(U8)            CENTER-TOP    on GNDA analog island\nOPTFLOW(U5)        BOTTOM-CENTER **CLIENT HARD: bottom layer, floor-facing**\nTOF(U12)           BOTTOM-CENTER **CLIENT HARD: adjacent U5 + nearest board center; bottom**\nEXPANDER(U7)       CENTER-TOP    I2C hub\nLIGHTDOME(U2/U3)   RIGHT/accessible dome, TOP (VSYS-powered)\nMOTOR_CH1..4       TOP-RIGHT     connectors at RIGHT edge, channels tiled in a row\nSTATUS_LED(D7/8/9) TOP-EDGE      must be visible\nGND_TIE(R33)       CENTER at GNDA/GND boundary (single point)\n\nPartition rationale (portrait 40x55): quiet MCU/USB LEFT, sensor GNDA island (U5/U8/U12/U9) CENTER, noisy power+motors RIGHT. Keeps the ~10A VSYS/BAT+/B- loop tight on the RIGHT and off the RF corner of U4.\n\n=== MUST_ADJACENT (anchor, satellite, max_mm) \u2014 decap-on-pin/gate-R/flyback/ESD ===\nDecaps <=2mm (L6, distinct power pin each): U4-C14 2.0, U4-C15 2.0, U4-C16(EN) 2.0, U4-R16(EN) 2.5; LDO1-C32(Vin) 2.0, LDO1-C33(Vout) 2.0; U9-C22(Vin) 2.0, U9-C20(Vout) 2.0; U6-C11 2.0; U7-C13 2.0; U8-C19 2.0; U5-C7 2.0, U5-C8 2.0, U5-C21(1V8) 2.0, U5-C23(OF_VREG) 1.5, U5-C24(OF_VREG) 1.5; U12-C17 2.0, U12-C18 2.0; U2-C9 2.0, U3-C10 2.0; U11-C31(DW_VDD) 2.0, U11-R31(DW_VDD) 2.0; Q6-C26 2.0, Q6-R21 2.0; U13-C38(PDT_T) 2.0, U13-C37 2.5; U10-C28 2.5, U10-C30 2.5, U10-C29(BAT) 2.5, U10-R28(prog) 2.0.\nGate-R at FET gate (L5): Q1-R3 1.5, Q2-R5 1.5, Q3-R7 1.5, Q4-R1 1.5; pulldowns Q1-R4 2.0, Q2-R6 2.0, Q3-R8 2.0, Q4-R2 2.0.\nFlyback<=3mm from FET drain + output-pad triangle (L5, no silk overlap on SMA): CH1 {Q1-D1 3.0, Q1-CN1 3.0, D1-CN1 3.0, Q1-C3 3.0}; CH2 {Q2-D2 3.0, Q2-CN2 3.0, D2-CN2 3.0, Q2-C4 3.0}; CH3 {Q3-D3 3.0, Q3-CN3 3.0, D3-CN3 3.0, Q3-C5 3.0}; CH4 {Q4-D4 3.0, Q4-CN4 3.0, D4-CN4 3.0, Q4-C6 3.0}. (CN5-8 = VSYS feed pad of each connector pair, keep with its CN1-4.)\nESD/CC at USB-C (<=3mm): USBC1-D6 3.0, USBC1-R26 3.0, USBC1-R27 3.0, USBC1-C27 3.0.\nProtection FET pair: U11-Q5 3.0. I2C pull-ups at bus midpoint: U7-R14 5.0, U7-R15 5.0. ToF control pull-ups: U12-R9 4.0, U12-R10 4.0. Signal pull-ups at their IC: U6-R13 3.0, U8-R17 3.0, U5-R12 3.0. LED-dome series R: U2-R11 3.0. Client sensor pair: U5-U12 3.0 (adjacent, both bottom, near center). R33 tie at exact GNDA/GND island bottleneck (no second bridge).\n\n=== POWER_FLOW (USB->charger->cell->protection->VSYS->rails) ===\nUSBC1.VBUS -> D6(ESD)+C27 -> U10 TP4056 [C28/C30 Vin] -> BAT+ (U10.5,C29) -> BT1/BT2 cell; B- return through U11+Q5 protection -> BAT+ -> Q6 P-FET (gated by U13, R21/C26) -> VSYS (bulk C1/C2/C36) -> { LDO1 -> +3V3 -> MCU U4 / U7 / U6 / U8 / U12 / U9 ; U9 -> +1V8 -> U5 ; motor FETs Q1-Q4 ; WS2812 U2/U3 }. D5 = VBUS->VSYS OR-ing diode so the board can run from USB. FUELGAUGE U6 taps BAT+. High-current nets (BAT+, B-, VSYS, M1-M4) need wide copper + the In2 VSYS plane; keep loop area minimal on the RIGHT.\n\n=== SIGNAL_FLOW ===\nUSB: USBC1<->D6<->U4 (USB_DP/DM, short+matched). SPI bus: U4<->U8(IMU)+U5(optflow) [SPI_SCLK/MOSI/MISO], CS IMU_CS(U8)/OF_CS(U5), INT IMU_INT/OF_INT. I2C bus: U4<->{U6,U7,U12} [I2C_SDA/SCL, pull-ups R14/R15 at midpoint]; ToF TOF_XSHUT/TOF_INT gated via U7. PWM: U4->{R3,R5,R7,R1}->Q1..Q4 gates->M1..M4. LED data: U4->R11->U2->U3 (WS_DIN->LED1_DIN->WS_D2->WS_DOUT). Housekeeping via expander U7: CHG_STAT(U10), FG_ALRT(U6), OF_INT(U5), TOF_INT/XSHUT(U12), PWR_INT/PWR_KILL(U13), LED_HB(D8). Power button: SW1->U13(PWR_BTN_N)->P_GATE->Q6.\n\n=== KEY PLACEMENT NOTES / open items ===\n1) U5 & U12 are the only hard geometric constraints (bottom, center, adjacent) \u2014 anchor the whole sensor island around them; U9(+1V8) hugs U5; U8 shares the GNDA island; R33 ties GNDA->GND at the island edge only.\n2) M2 keepouts r=2.6mm at (3.5,3.5)/(36.5,3.5)/(3.5,51.5)/(36.5,51.5) \u2014 nothing under them; corners of MCU/motor rows must clear these.\n3) VSYS bulk C1/C2/C36: one at Q6 drain, the rest distributed along the VSYS rail toward Q1-Q4 (do not lump at a centroid).\n4) Ambiguity resolved by engineering (generic plane decaps have no explicit parent in the net list): +3V3/GNDA analog caps split U5(C7,C8), U12(C17,C18), U8(C19), U9-Vin(C22); +3V3/GND digital caps U4(C14,C15), U7(C13), LDO1(C33,C34,C35). U8 gets a single 3V3 decap (C19) \u2014 add a 2nd only if a spare exists. D5/D9 sit near CHARGER though grouped logically (D9 in STATUS_LED for visibility).\n5) Keep motor switching + WS2812 VSYS transients away from U4's RF corner and from the analog GNDA island; route PWM as the only lines crossing the quiet/noisy boundary.\""
+ },
+ "mechanical": {
+  "constraints": [
+   {
+    "des": "U5",
+    "rule": "LAYER_BOTTOM, CENTER, FOV_CLEAR(r>=3mm)",
+    "layer": "LAYER_BOTTOM",
+    "reason": "PMW3901 optical-flow (6.0x6.0mm) is floor-facing -> HARD BOTTOM (client). Place inside the center zone mx14..30 / my22..33, touching U12. Keep a >=3mm clear ring on B.Cu around the optical aperture and no mounting hardware in the downward cone. Nearest M2 hole is 29mm away so center is clear."
+   },
+   {
+    "des": "U12",
+    "rule": "LAYER_BOTTOM, CENTER, ADJACENT(U5), FOV_CLEAR(r>=3mm)",
+    "layer": "LAYER_BOTTOM",
+    "reason": "VL53L3CX ToF (3.8x2.2mm) laser ranging faces floor -> BOTTOM, sit as close to board center (20,27.5) as practical and physically abut U5 (client hard rule). Downward FOV cone must be unobstructed; no corner-hole standoff in the cone. Shares GNDA analog island."
+   },
+   {
+    "des": "USBC1",
+    "rule": "EDGE_BOTTOM, OPENING_OUT(+my), FLUSH, LAYER_TOP",
+    "layer": "LAYER_TOP",
+    "reason": "Type-C receptacle (9.85x6.5mm) mouth must cross the my=55 bottom edge, opening facing outward (+my) for cable mating. Center at mx~=20 keeps it 8.9mm clear of MH3/MH4 keepouts (r2.6 reaching mx6.1 & mx33.9). D+/D- (A6/A7/B6/B7) route short to U4; ESD D6 hugs the connector."
+   },
+   {
+    "des": "SW1",
+    "rule": "EDGE_BOTTOM, ACTUATION_CLEAR, LAYER_TOP",
+    "layer": "LAYER_TOP",
+    "reason": "Power button (7.0x4.5mm, 1.5mm cap travel) top-side on the bottom edge, left of USBC1 at mx~7.5..14.5 (net PWR_BTN_N->U13). No part taller than the 1.5mm actuator within its courtyard; finger access from the bottom edge. Clear of MH3 keepout (mx>6.1). Bottom edge demand 9.85+7.0=16.85mm fits the 27.8mm usable span."
+   },
+   {
+    "des": "U2",
+    "rule": "EDGE_TOP, VISIBLE, LAYER_TOP",
+    "layer": "LAYER_TOP",
+    "reason": "WS2812B dome LED must be top-side and visible near the dome opening -> top edge, center-right band mx16..34 (clear of MH1/MH2 keepouts at mx6.1/33.9). First in chain: WS_DIN(U4.16)->R11->U2. No taller neighbor casting shadow."
+   },
+   {
+    "des": "U3",
+    "rule": "EDGE_TOP, VISIBLE, ROW(U2), LAYER_TOP",
+    "layer": "LAYER_TOP",
+    "reason": "Second WS2812B, aligned in the same top-edge row as U2 (WS_D2 daisy link). Both LEDs visible top-side for the illuminated sphere."
+   },
+   {
+    "des": "D7-D9",
+    "rule": "EDGE_TOP, VISIBLE, ROW, ALIGN, LAYER_TOP",
+    "layer": "LAYER_TOP",
+    "reason": "Status LEDs D7(PWR)/D8(HB)/D9(CHG), 0603, must be top-side visible near an edge -> a single aligned indicator row on the top edge beside U2/U3 (series R36/R37/R38 tucked behind). Top-edge LED demand 12.2mm << 27.8mm usable. D9(CHG) may alternatively sit by USBC1/U10 charger if the placer prefers a charge-status-at-port grouping."
+   },
+   {
+    "des": "CN1-CN8",
+    "rule": "EDGE_RIGHT, PAIR, OPENING_OUT(+mx), ALIGN_COL, LAYER_TOP",
+    "layer": "LAYER_TOP",
+    "reason": "Motor terminals: each channel is a clean pair = output CN1..4 (M1..M4) + VSYS return CN5..8. Stack 4 pairs down the right edge over my6.1..48.9 (~10.7mm pitch, clear of MH2/MH4), contacts/wire-exit facing +mx out the right edge. High-current M#/VSYS pads at edge; keep pairs column-aligned, no zero-gap cramming."
+   },
+   {
+    "des": "Q1-Q4",
+    "rule": "LAYER_TOP, GROUP_RIGHT, NEAR(CN1-4), RF_AWAY",
+    "layer": "LAYER_TOP",
+    "reason": "Motor N-FETs (AO3400) sit just inside their CN output terminal on the right side so the switched M# node is short. di/dt switching kept >=12mm from U4 RF corner (top-left). Drain (M#) within <=3mm of its flyback diode."
+   },
+   {
+    "des": "D1-D4",
+    "rule": "LAYER_TOP, FLYBACK_NEAR_FET(<=3mm), NEAR(CN1-4)",
+    "layer": "LAYER_TOP",
+    "reason": "SMA flyback (7.07x1.54mm) cathode=VSYS / anode=M# must be <=3mm from the matching Q1-Q4 drain to close the inductive kick loop tightly (L5); rotate/route under the FET, no silk overlap. Grouped in the right-edge motor zone."
+   },
+   {
+    "des": "C1-C2-C36",
+    "rule": "LAYER_TOP, GROUP_RIGHT, NEAR(VSYS/Q1-4)",
+    "layer": "LAYER_TOP",
+    "reason": "VSYS bulk (C1/C2 0603 + C36 220uF 5.5x2.37mm) grouped with the motor FET bank on the right, feeding the ~10A VSYS rail close to Q1-Q4/D1-D4 (L7); keeps the high-current loop compact and away from the RF corner."
+   },
+   {
+    "des": "U4",
+    "rule": "LAYER_TOP, PLACE_TOP_LEFT, RF_KEEPOUT, INTERIOR",
+    "layer": "LAYER_TOP",
+    "reason": "ESP32-C3-MINI-1U (12.8x11mm) placed top-left (mx2.5..15.3 / my6..17), U.FL/IPEX antenna end toward the top-left corner and >=12mm from the right-edge motor switching + VSYS di/dt loop. Not edge-mounted (interior module); keeps D+/D- short to USBC1 and SPI/I2C short to the center sensors."
+   },
+   {
+    "des": "BT1-BT2",
+    "rule": "EDGE_LEFT, TAB_ACCESS, ADJACENT, LAYER_TOP",
+    "layer": "LAYER_TOP",
+    "reason": "LiPo solder tabs BT1(BAT+)/BT2(B-) accessible on the left edge lower region my40..47 (clear of MH3 keepout my<48.9), stacked adjacent, near the protection(U11/Q5)/charger(U10) power-entry cluster. 7mm tab stack fits the 8.9mm gap above MH3."
+   },
+   {
+    "des": "U10-U11-Q5-Q6-U6",
+    "rule": "GROUP_BOTTOM_LEFT, RF_AWAY, POWER_ENTRY",
+    "reason": "Charger U10(TP4056), protection U11(DW01A)+Q5(FS8205A), P-FET Q6(AO3401), fuel-gauge U6(MAX17048) form the BAT+ -> protection -> P-FET -> VSYS entry chain: cluster them in the bottom/bottom-left near BT1/BT2 & USBC1, loop tight, kept diagonally opposite (>=20mm) from the U4 RF corner. Not edge-critical individually."
+   },
+   {
+    "des": "U8-U9-R33",
+    "rule": "CENTER_ANALOG_ISLAND, NEAR(U5/U12)",
+    "reason": "IMU U8, 1V8 LDO U9 (feeds only U5) and the single GND<->GNDA tie R33 stay in the center analog island beside U5/U12 (GNDA net). Single-point tie R33 is the only GND/GNDA bridge; keep switching/motor copper out of this island."
+   },
+   {
+    "des": "MH1-MH4",
+    "rule": "KEEPOUT_VERIFIED(r2.6), CORNER, NO_COMPONENT",
+    "reason": "M2 holes at (3.5,3.5)/(36.5,3.5)/(3.5,51.5)/(36.5,51.5): each 2.6mm keepout stays fully inside the 40x55 board with 0.9mm edge margin and nothing may overlap the pad/keepout ring. Edge parts are constrained to the 27.8mm (top/bottom) and 42.8mm (left/right) spans between these corner circles."
+   }
+  ],
+  "accept": true,
+  "notes": "VERDICT: PASS (constraint plan is feasible, self-consistent, and satisfies every hard client + mechanical rule simultaneously). accept=true means the constraint SET can be realized on the 40x55/4-layer board at 37% density; it is NOT an approval of the current coordinates.\n\nSTALE INPUT WARNING: every component's cur_x/cur_y in placement_input.json is off-board (e.g. USBC1 at x=9.14,y=-147.35; CN4 at x=276.8) - these are leftover values from the prior 70x35 (mil-frame) layout. The deterministic placer must lay parts out FROM SCRATCH per these constraints; do not trust cur_* as a seed.\n\nEDGE ASSIGNMENTS:\n  EDGE_BOTTOM (my~55): USBC1 (opening out +my, center mx~20), SW1 (left of USB, mx~7.5..14.5).\n  EDGE_TOP (my~0): U2, U3 (WS2812 dome LEDs) + D7/D8/D9 (status) as one aligned visible strip, mx6.1..33.9.\n  EDGE_RIGHT (mx~40): CN1-CN8 as 4 clean motor pairs, opening out +mx, my6.1..48.9, ~10.7mm pitch; Q1-Q4/D1-D4/C36 bulk inboard of them.\n  EDGE_LEFT (mx~0): BT1/BT2 LiPo tabs, my40..47.\n  INTERIOR: U4 top-left (RF/U.FL corner to top-left), U5+U12 dead-center on BOTTOM, power-entry cluster bottom-left.\n\nLAYER ASSIGNMENTS: BOTTOM (floor-facing, mandatory) = U5, U12. Everything else TOP by default; decaps may go BOTTOM opposite their power pin EXCEPT keep the center bottom sensor zone and the >=3mm optical rings under U5/U12 clear.\n\nALIGNMENT GROUPS (0.5mm grid, align-first, >=80% aligned): (1) motor_pairs {CN1..CN8} axis=Y column at mx~=40; (2) motor_channels {Q1-D1-CN1..Q4-D4-CN4} axis=Y rows; (3) led_strip {U2,U3,D7,D8,D9} axis=X row at top edge; (4) i2c_pullups {R14,R15} + gate pairs {R1/R2,R3/R4,R5/R6,R7/R8}; (5) usb_cluster {USBC1,D6,R26,R27} at bottom edge; (6) power_entry {U10,U11,Q5,Q6,U6,BT1,BT2} bottom-left.\n\nFOV / VISIBILITY: U5 & U12 optical apertures need >=3mm clear ring on B.Cu and an unobstructed downward cone (sphere shell aperture below each); no M2 standoff or tall part in the cone. WS2812 U2/U3 and status D7-D9 must have no taller neighbor shadowing them on TOP.\n\nRF / NOISE SEPARATION: U4 antenna corner (top-left) is >=12mm from motor FET switching and >=20mm from the power-entry high-di/dt loop (bottom); motor + VSYS 10A loop is confined to the right/bottom, diagonally opposite the RF corner.\n\nM2 HOLE CHECK (verified numerically): all four keepouts (r2.6) fit inside 40x55 with 0.9mm edge margin; no assigned edge part intrudes into a corner keepout; center sensor zone 29.1mm from nearest hole.\n\nOPEN NOTE: bottom edge simultaneously hosts USBC1 (charge/program) and SW1 (power); 16.85mm of the 27.8mm usable span is consumed, leaving ~11mm for spacing - comfortable but the placer should keep >=0.3mm graphic-bbox spacing (L2) and not cram against MH3/MH4."
+ },
+ "reports": {
+  "routingIntel": "I have the full model. Producing the routing-intelligence forecast for the intended 40\u00d755 4-layer zoning (the `cur_x/cur_y` in the file are a legacy staging frame, not the target; I forecast against the recommended zoning below).\n\n```json\n{\n  \"board\": {\"w_mm\":40,\"h_mm\":55,\"layers\":4,\"stackup\":\"F.Cu / In1=GND plane / In2=VSYS plane / B.Cu\",\"density_pct\":37.1},\n  \"net_forecast\": [\n    {\"net\":\"GND\",\"pins\":90,\"class\":\"GROUND\",\"airwire_mm\":null,\"difficulty\":2,\"plane_or_trace\":\"PLANE(In1)\",\"via_est\":110,\"critical\":false,\"note\":\"one via per GND pad + ESP32 EP array + ~24 lambda/20 stitching; return path for ALL signals\"},\n    {\"net\":\"VSYS\",\"pins\":24,\"class\":\"POWER_HIGH\",\"airwire_mm\":null,\"difficulty\":3,\"plane_or_trace\":\"PLANE(In2)\",\"via_est\":34,\"critical\":true,\"note\":\"10A rail; 2-3 vias per motor-FET/bulk pad, single per decap\"},\n    {\"net\":\"+3V3\",\"pins\":36,\"class\":\"POWER_MED\",\"airwire_mm\":55,\"difficulty\":5,\"plane_or_trace\":\"POUR(F/B signal layer)\",\"via_est\":16,\"critical\":false,\"note\":\"NOT a plane on this stackup -> poured on F.Cu; competes for signal copper across logic+sensor+pwrctrl\"},\n    {\"net\":\"+1V8\",\"pins\":4,\"class\":\"POWER_LOW\",\"airwire_mm\":4,\"difficulty\":1,\"plane_or_trace\":\"TRACE(local, B.Cu)\",\"via_est\":0,\"critical\":false,\"note\":\"isolated to U5 only; keep U9 on BOTTOM beside U5 -> zero via\"},\n    {\"net\":\"GNDA\",\"pins\":26,\"class\":\"GROUND\",\"airwire_mm\":20,\"difficulty\":4,\"plane_or_trace\":\"ISLAND(In1 split + B.Cu pour)\",\"via_est\":26,\"critical\":true,\"note\":\"analog island under U5/U8/U12/U9; single-point tie via R33; MUST stay contiguous\"},\n    {\"net\":\"BAT+\",\"pins\":13,\"class\":\"POWER_HIGH\",\"airwire_mm\":40,\"difficulty\":6,\"plane_or_trace\":\"WIDE-POUR(F.Cu)\",\"via_est\":10,\"critical\":true,\"note\":\"battery->U11/Q5->Q6; 10A; wide copper, not the VSYS plane\"},\n    {\"net\":\"B-\",\"pins\":5,\"class\":\"POWER_HIGH\",\"airwire_mm\":8,\"difficulty\":4,\"plane_or_trace\":\"WIDE-TRACE\",\"via_est\":3,\"critical\":true,\"note\":\"cell- through Q5/U11 to GND; keep loop tight\"},\n    {\"net\":\"M1\",\"pins\":4,\"class\":\"MOTOR_OUT\",\"airwire_mm\":6,\"difficulty\":3,\"plane_or_trace\":\"WIDE-TRACE(F.Cu)\",\"via_est\":1,\"critical\":true,\"note\":\"Q1 drain->CN1->D1->C3 local loop, high di/dt\"},\n    {\"net\":\"M2\",\"pins\":4,\"class\":\"MOTOR_OUT\",\"airwire_mm\":6,\"difficulty\":3,\"plane_or_trace\":\"WIDE-TRACE(F.Cu)\",\"via_est\":1,\"critical\":true},\n    {\"net\":\"M3\",\"pins\":4,\"class\":\"MOTOR_OUT\",\"airwire_mm\":6,\"difficulty\":3,\"plane_or_trace\":\"WIDE-TRACE(F.Cu)\",\"via_est\":1,\"critical\":true},\n    {\"net\":\"M4\",\"pins\":4,\"class\":\"MOTOR_OUT\",\"airwire_mm\":6,\"difficulty\":3,\"plane_or_trace\":\"WIDE-TRACE(F.Cu)\",\"via_est\":1,\"critical\":true},\n    {\"net\":\"USB_DP\",\"pins\":5,\"class\":\"SIGNAL\",\"airwire_mm\":11,\"difficulty\":7,\"plane_or_trace\":\"TRACE(F.Cu, ref In1)\",\"via_est\":0,\"critical\":true,\"note\":\"90R diff; keep on F over In1; USBC1+D6 TOP -> no via drops\"},\n    {\"net\":\"USB_DM\",\"pins\":5,\"class\":\"SIGNAL\",\"airwire_mm\":11,\"difficulty\":7,\"plane_or_trace\":\"TRACE(F.Cu, ref In1)\",\"via_est\":0,\"critical\":true,\"note\":\"pair with DP, symmetric, length-match; D6 stub-tap between USBC1 and U4\"},\n    {\"net\":\"SPI_SCLK\",\"pins\":3,\"class\":\"SIGNAL\",\"airwire_mm\":12,\"difficulty\":6,\"plane_or_trace\":\"TRACE(F.Cu bulk, B drop at U5)\",\"via_est\":2,\"critical\":true},\n    {\"net\":\"SPI_MISO\",\"pins\":3,\"class\":\"SIGNAL\",\"airwire_mm\":13,\"difficulty\":6,\"plane_or_trace\":\"TRACE(F.Cu bulk, B drop at U5)\",\"via_est\":2,\"critical\":true},\n    {\"net\":\"SPI_MOSI\",\"pins\":3,\"class\":\"SIGNAL\",\"airwire_mm\":13,\"difficulty\":6,\"plane_or_trace\":\"TRACE(F.Cu bulk, B drop at U5)\",\"via_est\":2,\"critical\":true},\n    {\"net\":\"I2C_SCL\",\"pins\":5,\"class\":\"SIGNAL\",\"airwire_mm\":30,\"difficulty\":8,\"plane_or_trace\":\"TRACE(F.Cu, B drop at U12)\",\"via_est\":3,\"critical\":true,\"note\":\"4-device multidrop U4-U6-U7-U12 + R15; longest signal span on board\"},\n    {\"net\":\"I2C_SDA\",\"pins\":5,\"class\":\"SIGNAL\",\"airwire_mm\":30,\"difficulty\":8,\"plane_or_trace\":\"TRACE(F.Cu, B drop at U12)\",\"via_est\":3,\"critical\":true},\n    {\"net\":\"PWM1\",\"pins\":2,\"class\":\"MOTOR_GATE\",\"airwire_mm\":12,\"difficulty\":4,\"plane_or_trace\":\"TRACE(F.Cu)\",\"via_est\":1,\"critical\":false},\n    {\"net\":\"PWM2\",\"pins\":2,\"class\":\"MOTOR_GATE\",\"airwire_mm\":12,\"difficulty\":4,\"plane_or_trace\":\"TRACE(F.Cu)\",\"via_est\":1,\"critical\":false},\n    {\"net\":\"PWM3\",\"pins\":2,\"class\":\"MOTOR_GATE\",\"airwire_mm\":13,\"difficulty\":4,\"plane_or_trace\":\"TRACE(F.Cu)\",\"via_est\":1,\"critical\":false},\n    {\"net\":\"PWM4\",\"pins\":2,\"class\":\"MOTOR_GATE\",\"airwire_mm\":13,\"difficulty\":4,\"plane_or_trace\":\"TRACE(F.Cu)\",\"via_est\":1,\"critical\":false},\n    {\"net\":\"Q1_G\",\"pins\":3,\"class\":\"MOTOR_GATE\",\"airwire_mm\":3,\"difficulty\":2,\"plane_or_trace\":\"TRACE(local)\",\"via_est\":0,\"critical\":false},\n    {\"net\":\"Q2_G\",\"pins\":3,\"class\":\"MOTOR_GATE\",\"airwire_mm\":3,\"difficulty\":2,\"plane_or_trace\":\"TRACE(local)\",\"via_est\":0,\"critical\":false},\n    {\"net\":\"Q3_G\",\"pins\":3,\"class\":\"MOTOR_GATE\",\"airwire_mm\":3,\"difficulty\":2,\"plane_or_trace\":\"TRACE(local)\",\"via_est\":0,\"critical\":false},\n    {\"net\":\"Q4_G\",\"pins\":3,\"class\":\"MOTOR_GATE\",\"airwire_mm\":3,\"difficulty\":2,\"plane_or_trace\":\"TRACE(local)\",\"via_est\":0,\"critical\":false},\n    {\"net\":\"WS_DIN\",\"pins\":2,\"class\":\"SIGNAL\",\"airwire_mm\":10,\"difficulty\":3,\"plane_or_trace\":\"TRACE\",\"via_est\":1,\"critical\":false},\n    {\"net\":\"LED1_DIN\",\"pins\":2,\"class\":\"SIGNAL\",\"airwire_mm\":3,\"difficulty\":1,\"plane_or_trace\":\"TRACE\",\"via_est\":0,\"critical\":false},\n    {\"net\":\"WS_D2\",\"pins\":2,\"class\":\"SIGNAL\",\"airwire_mm\":4,\"difficulty\":1,\"plane_or_trace\":\"TRACE\",\"via_est\":0,\"critical\":false},\n    {\"net\":\"VBUS\",\"pins\":10,\"class\":\"POWER_MED\",\"airwire_mm\":18,\"difficulty\":5,\"plane_or_trace\":\"POUR(F.Cu local)\",\"via_est\":6,\"critical\":false,\"note\":\"USBC1->D6->U10 charge input, keep in bottom USB/charge cluster\"},\n    {\"net\":\"CHG_STAT\",\"pins\":3,\"class\":\"SIGNAL\",\"airwire_mm\":14,\"difficulty\":4,\"plane_or_trace\":\"TRACE\",\"via_est\":1,\"critical\":false},\n    {\"net\":\"FG_ALRT\",\"pins\":3,\"class\":\"SIGNAL\",\"airwire_mm\":12,\"difficulty\":4,\"plane_or_trace\":\"TRACE\",\"via_est\":1,\"critical\":false},\n    {\"net\":\"TOF_INT\",\"pins\":3,\"class\":\"SIGNAL\",\"airwire_mm\":16,\"difficulty\":5,\"plane_or_trace\":\"TRACE(B drop at U12)\",\"via_est\":2,\"critical\":false},\n    {\"net\":\"TOF_XSHUT\",\"pins\":3,\"class\":\"SIGNAL\",\"airwire_mm\":16,\"difficulty\":5,\"plane_or_trace\":\"TRACE(B drop at U12)\",\"via_est\":2,\"critical\":false},\n    {\"net\":\"OF_INT\",\"pins\":2,\"class\":\"SIGNAL\",\"airwire_mm\":18,\"difficulty\":5,\"plane_or_trace\":\"TRACE(U5 bottom -> U7 bottom-cluster)\",\"via_est\":1,\"critical\":false},\n    {\"net\":\"P_GATE\",\"pins\":4,\"class\":\"SIGNAL\",\"airwire_mm\":10,\"difficulty\":4,\"plane_or_trace\":\"TRACE\",\"via_est\":1,\"critical\":false,\"note\":\"LTC2954 U13 gate of Q6; keep in power-entry cluster\"},\n    {\"net\":\"PASSIVES_gate_R (R1-R8)\",\"pins\":2,\"class\":\"MOTOR_GATE\",\"airwire_mm\":3,\"difficulty\":2,\"plane_or_trace\":\"TRACE(local)\",\"via_est\":0,\"critical\":false,\"note\":\"L5/L6: sit AT the FET gate\"},\n    {\"net\":\"DECAPS (+3V3/GNDA/VSYS 0603)\",\"pins\":2,\"class\":\"POWER\",\"airwire_mm\":2,\"difficulty\":1,\"plane_or_trace\":\"TRACE(to plane via)\",\"via_est\":1,\"critical\":false,\"note\":\"L6: each on a distinct power pin, <=2mm\"}\n  ],\n  \"heatmap\": [\n    {\"cell\":\"c2_r4 (10-15,20-25)\",\"score\":10,\"cause\":\"ESP32 U4 bus escape (SPI+I2C+PWM+USB)\"},\n    {\"cell\":\"c2_r5 (10-15,25-30)\",\"score\":9,\"cause\":\"ESP32 U4 lower escape + USB pair drop\"},\n    {\"cell\":\"c3_r4 (15-20,20-25)\",\"score\":9,\"cause\":\"ESP32->sensor-island SPI/I2C fan\"},\n    {\"cell\":\"c3_r5 (15-20,25-30)\",\"score\":8,\"cause\":\"ESP32 edge + ToF center vias\"},\n    {\"cell\":\"c4_r5 (20-25,25-30)\",\"score\":8,\"cause\":\"sensor island center (U12 ToF + U5) bottom-layer via crowding\"},\n    {\"cell\":\"c5_r5 (25-30,25-30)\",\"score\":8,\"cause\":\"U5 optflow COB-28 escape + GNDA island\"},\n    {\"cell\":\"c4_r6 (20-25,30-35)\",\"score\":7,\"cause\":\"U8 IMU SPI + GNDA\"},\n    {\"cell\":\"c2_r2 (10-15,10-15)\",\"score\":8,\"cause\":\"motor gate-drive fan (Q1/Q2 + R1-R6)\"},\n    {\"cell\":\"c4_r2 (20-25,10-15)\",\"score\":7,\"cause\":\"motor gate-drive fan (Q3/Q4) + VSYS bulk\"},\n    {\"cell\":\"c6_r2 (30-35,10-15)\",\"score\":7,\"cause\":\"VSYS entry Q6 P-FET + bulk C1/C2/C36\"},\n    {\"cell\":\"c4_r8 (20-25,40-45)\",\"score\":7,\"cause\":\"PCF8574 U7 expander control fan-out\"},\n    {\"cell\":\"c3_r9 (15-20,45-50)\",\"score\":8,\"cause\":\"USB-C D+/D- 0.5mm fanout + CC + VBUS\"},\n    {\"cell\":\"c4_r9 (20-25,45-50)\",\"score\":7,\"cause\":\"TP4056 U10 charge-in cluster\"},\n    {\"cell\":\"c2_r9 (10-15,45-50)\",\"score\":6,\"cause\":\"fuel gauge U6 + BAT+/I2C\"}\n  ],\n  \"hotspots\": [\n    \"ESP32 U4 escape (single hottest) - 61 pads radiating SPI+I2C+PWM+USB+WS; give it >=3mm clear halo and orient buses by edge\",\n    \"USB-C D+/D- fanout at 0.5mm pitch (proven pain-point on prior revs) - keep TOP-side, ESD D6 inline\",\n    \"Sensor island bottom-layer via congestion (U5 29-pad COB + U12 + U8) where SPI/I2C drop from F to B\",\n    \"Motor gate-drive fan + VSYS distribution across the top band (high di/dt, wide copper)\",\n    \"PCF8574 U7 8-signal control fan-out\"\n  ],\n  \"impedance_nets\": [\"USB_DP\",\"USB_DM\"],\n  \"high_current\": [\"VSYS\",\"BAT+\",\"B-\",\"M1\",\"M2\",\"M3\",\"M4\"],\n  \"total_via_est\": 245,\n  \"routability_score\": 8.6\n}\n```\n\n## Prose report \u2014 per-critical-net difficulty + placement rules\n\n**Overall.** 37% density on 4 layers with GND (In1) and VSYS (In2) as full planes is comfortably routable \u2014 routability ~8.6/10. The two planes absorb the bulk-power and return-current problem, so only ~30 signal nets are actually trace-routed. The risk is NOT capacity; it is (a) the ESP32 escape, (b) the USB 0.5 mm fanout, (c) sensor-island via crowding on the bottom, and (d) a subtle return-path trap: **anything routed on B.Cu references In2 = VSYS = the 10 A motor rail, not GND.** That single fact drives most of the recommendations.\n\n**Recommended zoning (portrait, my=0 top):** TOP band (my 2-16) = motors + power entry; MID band (my 16-40) = ESP32 + centred sensor island; BOTTOM band (my 40-53) = USB + charge + fuel-gauge + expander + power-control. Battery terminals bottom-left edge; status LEDs on a visible top edge. This keeps the noisy 10 A top end physically opposite the quiet USB/logic bottom end, with the ESP32 RF corner pointed down/away from motors.\n\n**USB_DP / USB_DM (difficulty 7, impedance-critical).** Only true controlled-impedance pair (90 \u03a9 diff). Place USBC1 **on TOP at the bottom edge**, D6 ESD inline 2-3 mm above it, and orient U4 so pins 26/27 face the connector. Route the whole pair on F.Cu over the solid In1 GND plane \u2014 **zero via drops**, symmetric, length-matched, D6 as a short stub-tap. Keeping USBC1/D6 top-side (not bottom) is what removes the D\u00b1 via transitions and the prior-rev mask-bridge pain. Target airwire ~11 mm.\n\n**I2C_SCL / I2C_SDA (difficulty 8 \u2014 hardest signals).** 4-device multidrop (U4\u2194U6 fuel\u2194U7 expander\u2194U12 ToF) plus pull-ups R14/R15, ~30 mm span top-to-bottom. Make it a clean daisy chain, not a star: U4 \u2192 U12 (centre) \u2192 U7 (bottom-centre) \u2192 U6 (bottom-left), with R14/R15 tapped near U4. U12 is on the bottom, so drop to B only in the last mm at U12's pads; carry the long run on F.Cu referenced to In1 GND.\n\n**SPI_SCLK/MISO/MOSI (difficulty 6).** U4 (top) \u2194 U8 IMU \u2194 U5 optflow (bottom). Cluster U8 and U5 tightly at board centre so the bus is ~12 mm. Route the bulk on F.Cu (quiet GND reference) and via-drop to B.Cu **right at U5/U12**, not early \u2014 this avoids long bottom-layer runs that would reference the noisy VSYS plane. Add 2-3 GND stitching vias beside the sensor signal vias so return current has a local GND path.\n\n**VSYS / BAT+ / B- / M1-M4 (high current).** VSYS is the In2 plane \u2014 feed each motor-FET drain/source and bulk cap with 2-3 vias, not one. BAT+ is *not* on a plane (In2 is VSYS), so it must be wide F.Cu copper from BT1 \u2192 U11/Q5 \u2192 Q6; keep that loop tight in the bottom-right/right and stitch to a bottom pour. M1-M4 are short, local, high di/dt loops: lay each channel FET-first (Q\u2192CN\u2192D flyback \u22643 mm from drain\u2192snubber C), all on TOP, per L5. Keep the entire motor+VSYS di/dt region in the top band, away from U4's RF corner.\n\n**Motor gates PWM1-4 + Q1_G-Q4_G (difficulty 2-4).** Trivial: gate resistors R1-R8 sit **at the FET gate** (L6), pulldowns beside. PWM traces run F.Cu from U4 up into the motor band (~12 mm). Order the FETs left-to-right to match U4's PWM pin order (12,13,30,31) to avoid crossings.\n\n**+3V3 (difficulty 5 \u2014 the non-obvious one).** With GND+VSYS as the only planes, **+3V3's 36 pads must be a pour on a signal layer** (F.Cu across logic/sensor, or a B.Cu strip). It competes with signals for copper \u2014 treat it as a real congestion contributor, not \"free.\" Keep all +3V3 decaps (C7/C8/C13-19/C22/C33-35) each on a distinct pin \u22642 mm (L6) and let the pour connect them with short via stitches to keep it contiguous.\n\n**GNDA analog island (difficulty 4, return-path critical).** Implement as a split in the In1 GND plane **and** a B.Cu pour directly under the U5/U8/U12/U9 cluster, single-point-tied to GND through R33 at the island boundary. Do not let any GND-plane trace or other net cross the island. +1V8 is fully isolated to U5 \u2014 put U9 on the BOTTOM beside U5 so +1V8 never leaves the island (zero via).\n\n**Placement changes that cut congestion (deterministic-placer inputs):**\n1. Centre the sensor island: U12 ToF at ~(20,27.5) exact centre (client), U5 optflow abutting at ~(26,28), U8 IMU at ~(23,34), U9 at ~(28,31) \u2014 all BOTTOM. Shrinks SPI/I2C airwire ~30% and keeps GNDA compact.\n2. Orient U4 with USB pins (26/27) toward the bottom edge, SPI/I2C pins toward the sensor island, PWM pins (12/13/30/31) toward the top motor band, RF/antenna corner toward bottom-left away from motors. Give it a \u22653 mm component-free halo so the 61-pin escape can breathe (relieves the c2_r4/c3_r4 hot cells).\n3. USBC1 + D6 on TOP at the bottom edge, CC resistors R26/R27 immediately beside \u2014 collapses the c3_r9 fanout hotspot.\n4. Order Q1-Q4/CN1-4/D1-4 left-to-right to match PWM pin order; bulk C1/C2/C36 and Q6 P-FET at the right end of the top band next to the VSYS/BAT+ entry (L7 \u2014 power-entry caps grouped \u22644 mm with Q6).\n5. Cluster U6/U7/U10 in the bottom band along the I2C daisy path (U12\u2192U7\u2192U6) so I2C stays a chain, not a star, and the expander's 8 control lines fan out toward their targets (U13/U10/U12) rather than back across U4.\n6. Keep BT1/BT2 + U11/Q5 protection at the bottom-left/left edge so the BAT+/B- 10 A path is short and never runs under U4 or the sensor island.\n\nFiles read: `/home/nijo/Music/Prototyping PCB techcrus/pcb_placement/placement_input.json` (108 parts, 61 nets \u2014 the sole data source used; `/tmp/ld_model.json` and `docs/33_PCB_Engineering_Model.md` are absent in this workspace).",
+  "power": "I have all the data I need from the placement input, nets, and the engineering verdict. Here is my power-distribution analysis.\n\n---\n\n# Light Dome \u2014 Power Distribution Engineering (Placement Stage)\n**Role: Power Distribution Engineer** \u00b7 Board 40\u00d755 mm, 4-layer (F.Cu / In1=GND plane / In2=VSYS plane / B.Cu), 1 oz (35 \u00b5m / 1.378 mil) \u00b7 Read-only, no routing.\n\n## 1. Method / assumptions (IPC-2221, defensible)\nWidth sizing uses IPC-2221: `I = k\u00b7\u0394T^0.44\u00b7A^0.725` \u2192 `A[mil\u00b2] = (I / (k\u00b7\u0394T^0.44))^(1.3793)`, `width = A / 1.378 mil`.\n- **k = 0.048 external**, **k = 0.024 internal**; **\u0394T = 10 \u00b0C rise**; 1 oz.\n- Current budget (from brief): 2.5 A/motor-channel stall, **10 A aggregate VSYS/BAT+/B- peak**, TP4056 charge 0.58 A, logic <0.3 A, WS2812 ~0.12 A.\n- **Via ampacity** (0.3 mm drill / 0.6 mm pad, 1 oz barrel, 10 \u00b0C): budget **~1 A per via** (conservative). Multiply for high-current taps.\n- Copper sheet R (1 oz) = **0.5 m\u03a9/square** \u2014 used for IR-drop checks.\n\nKey takeaway up front: **10 A nets are NOT traces \u2014 they are the two internal planes plus short outer copper pours + stitching-via fields.** Trace widths below are for the *branch* currents that break off the planes.\n\n## 2. POWER TRACE-WIDTH TABLE\n\n| Net | Class | Est. current | IPC-2221 min width (1 oz, 10 \u00b0C) | Recommended width / strategy | Preferred layer |\n|---|---|---|---|---|---|\n| **GND** | GROUND | 10 A aggregate return | ext 7.2 mm / **int 18.7 mm** \u2192 plane | **Solid In1 plane** + local F.Cu/B.Cu floods, via-stitched; keep continuous under sensors | **In1 (plane)** |\n| **VSYS** | POWER_HIGH | 10 A peak | ext 7.2 mm / **int 18.7 mm** \u2192 plane | **Solid In2 plane** + a wide (\u22653 mm) F.Cu VSYS pour across the motor-FET drains in the power corner, tied to In2 by a \u226512-via field at Q6 drain | **In2 (plane)** + F.Cu pour |\n| **BAT+** | POWER_HIGH | 10 A peak | ext **7.2 mm** | Short (<10 mm) **F.Cu copper pour \u22653.6 mm mirrored on B.Cu** (\u22487.2 mm equiv), 6\u20138 stitching vias between them; keep BT1\u2192Q6.S\u2192U6/U13 run tight. (Cannot ride In2 \u2014 that's VSYS.) | **F.Cu + B.Cu pour** |\n| **B-** | POWER_HIGH | 10 A peak | ext **7.2 mm** | Very localized (BT2 \u2192 Q5/U11 protection FETs only). **F.Cu pour \u22653.6 mm + B.Cu mirror**, stitched. Must NOT merge into GND before the FETs (protection integrity). | **F.Cu + B.Cu pour** |\n| **M1 / M2 / M3 / M4** (motor drains) | MOTOR_OUT | 2.5 A each | ext **1.06 mm** | **1.2 mm** F.Cu, short: Qx.drain \u2194 CNx(M) \u2194 Dx(flyback) \u2014 keep this loop <8 mm | **F.Cu** |\n| **VSYS\u2192motor tap** (per FET) | POWER_HIGH branch | 2.5 A | 1.06 mm | plane tap: **3 vias** F.Cu\u2192In2 at each D1\u2013D4 cathode / CN5\u20138 pad | via field |\n| **GND\u2192motor return** (per FET) | GROUND branch | 2.5 A | 1.06 mm | **3 vias** at each Qx source (.2) straight into In1 \u2014 no surface return | via field |\n| **VBUS** | POWER_MED | 0.58 A charge (\u2264~2 A if run-on-USB via D5) | ext 0.15 mm (2 A\u21920.78 mm) | **0.6 mm** F.Cu, USBC1\u2192D6\u2192U10/D5 | **F.Cu** |\n| **+3V3** | POWER_MED | \u22640.3 A | ext 0.057 mm | **0.3 mm** trace or small F.Cu +3V3 fill in logic region | F.Cu / B.Cu |\n| **+1V8** | POWER_LOW | ~0.05 A | negligible | **0.3 mm**, keep U9\u2192U5 only (<10 mm) | F.Cu / B.Cu |\n| **WS2812 VDD** (VSYS branch to U2/U3) | POWER_HIGH branch | ~0.12 A | negligible | **0.4 mm** tap off VSYS plane (2 vias) | F.Cu + via |\n| DW_VDD / OF_VREG / P_GATE / CHG_* / gate nets | SIGNAL | <0.05 A | min | **0.25 mm** default signal | F.Cu / B.Cu |\n\n**IR-drop check (10 \u00b0C target):** VSYS/GND planes over 40 mm \u2248 <0.1 V total (negligible). BAT+ pour 3.6 mm\u00d710 mm \u2248 1.4 m\u03a9 \u2192 14 mV @10 A (7 mV with B.Cu mirror). All within a 1S LiPo budget. **Thermal, not IR, is the binding constraint at 10 A \u2014 hence the plane + via-field approach.**\n\n## 3. PLACEMENT RECOMMENDATIONS (minimize loop area + IR drop)\n\n**A. High-current cluster \u2014 TOP layer, RIGHT third (mx \u2248 26\u201337), keep it a tight island.**\nOrder the chain physically so current flows in one direction with no back-tracking:\n`BT1/BT2 (right edge) \u2192 U11+Q5 protection \u2192 Q6 P-FET \u2192 VSYS pour \u2192 Q1\u2013Q4 motor FETs + D1\u2013D4 flyback + CN1\u2013CN8 \u2192 bulk C36/C1/C2`.\n- **Battery terminals BT1(BAT+)/BT2(B-) at the RIGHT edge**, side-by-side, adjacent to the protection block so B- barely leaves the pack.\n- **B- loop:** BT2 \u2192 Q5(FS8205A)/U11(DW01A) \u2192 then the FET common becomes GND. Keep BT2\u2013Q5 <6 mm; **do not let B- touch the GND plane until after the FETs.**\n- **BAT+ loop:** BT1 \u2192 Q6.source (pin 2); Q6.drain (pin 3) = VSYS. Place Q6 between the protection block and the VSYS pour so the whole BAT+\u2192VSYS hand-off is <10 mm.\n\n**B. Bulk caps C36 (220 \u00b5F) + C1/C2 hard against the motor-FET cluster.**\n- The hot commutation/di-dt loop is `bulk(+) \u2192 CN(VSYS) \u2192 motor \u2192 CN(M) \u2192 Qx.drain \u2192 Qx.source \u2192 GND \u2192 bulk(\u2212)`, with the flyback Dx across the motor node. **C36/C1/C2 must sit at the centroid of Q1\u2013Q4 / D1\u2013D4**, VSYS pad facing the FET drains, GND pad on a via to In1 \u2014 target loop area <15 mm\u00b2.\n- Distribute the smaller VSYS decouplers **C9/C10/C32** along the VSYS spine toward the LDO1 input and WS2812s.\n- Per-motor snubber caps **C3\u2192M1, C4\u2192M2, C5\u2192M3, C6\u2192M4** each abut their own FET/CN.\n\n**C. VSYS = wide short spine on In2; every high-current node taps the plane locally.**\n- Run a **\u22653 mm F.Cu VSYS pour** across Q6.drain \u2192 D1\u2013D4 \u2192 CN5\u20138 on TOP, dropped to the In2 plane with a **\u226512-via field at Q6.drain** and **3 vias per motor tap**. This keeps surface current off long thin traces.\n- Each **Qx.source (GND) gets 3 vias straight into In1** so the 2.5 A return never travels on the surface \u2014 this is the single biggest IR/EMI win.\n- Motor connectors CN1\u2013CN8 on the **RIGHT edge** (wires exit the board), directly outboard of their FETs.\n\n**D. Star ground for GNDA \u2014 single tie at R33, at the sensor island.**\n- **GNDA is a poured island under the CENTER sensor cluster** (U5 optflow BOTTOM, U12 ToF BOTTOM/center, U8 IMU, U9 1V8-LDO, and their decaps C7/C8/C17\u2013C24).\n- **Place R33 (0 \u03a9 tie) exactly where the GNDA island meets the main GND plane** \u2014 one point only. Route the analog return so it converges on R33, then to In1. Do not let GNDA get stitched to In1 anywhere else.\n- Keep the noisy VSYS/motor via-fields \u22655 mm away from the GNDA island boundary.\n\n**E. Isolate the ESP32 (U4) RF corner from switching noise.**\n- U4 on the **LEFT** (logic zone). Orient the module so its **U.FL/antenna corner faces the left/top edge, away from the RIGHT power/motor cluster**. No PCB-antenna keepout needed (IPEX), but keep the VSYS pour, motor FETs and their via-fields on the opposite side of the board.\n- LDO1 (3V3) near U4's +3V3 entry; +3V3 fed from VSYS spine on the boundary between zones so logic current doesn't cross the motor return.\n\n**F. Charge sub-loop \u2014 LEFT/bottom edge.**\n- **USBC1 on a board edge**, D6 ESD hard at the connector, R26/R27 CC at the connector, then **VBUS (0.6 mm) \u2192 U10 TP4056 \u2192 BAT+**. Keep VBUS\u2192TP4056\u2192BAT+ compact; TP4056 EP thermal pad needs a **via array into In1 GND** for heat.\n- D5 (SS14 OR-diode) between VBUS and the VSYS pour.\n\n**G. Stitching / EMI.**\n- **\u03bb/20 GND stitching vias** around the board perimeter and along the VSYS/GND plane edges.\n- Via fields: **Q6.drain\u2192In2 \u226512**, main **GND return \u226512**, **3 per motor FET drain and source**, **TP4056 EP array**, **U4 EP/GND pad array**.\n- 4\u00d7 M2 mounting holes at corners (3.5,3.5)/(36.5,3.5)/(3.5,51.5)/(36.5,51.5), **keepout r=2.6 mm \u2014 no copper pour islands or vias inside**; these also anchor plane stitching just outside the keepout.\n\n## 4. One-line verdict\nTreat **GND (In1) and VSYS (In2) as the power distribution** \u2014 planes carry the 10 A. Traces only handle *branches*: **motor drains 1.2 mm, VBUS 0.6 mm, +3V3/+1V8 0.3 mm, signals 0.25 mm**. **BAT+ and B- are the only 10 A nets not on a plane** \u2192 short dual-layer (F+B) copper pours \u22653.6 mm each, stitched, kept in the tight `BT\u2192protection\u2192Q6\u2192VSYS\u2192FET/bulk` island on the TOP-RIGHT, with the sensor **GNDA star-tied once at R33** in the center. Data files used: `/home/nijo/Music/Prototyping PCB techcrus/pcb_placement/placement_input.json` and `/home/nijo/Music/Prototyping PCB techcrus/verification/00_ENGINEERING_VERDICT.md`.",
+  "si": "I have the complete netlist, connection matrix, net classifications, and design facts. Here is my signal-integrity placement analysis.\n\n---\n\n# Light Dome \u2014 Signal-Integrity Placement Report (40\u00d755 mm, 4-layer)\n\n**Role: SI / high-speed engineer. Scope: placement only, no routing.** Stackup assumed F.Cu \u00b7 In1=GND plane \u00b7 In2=VSYS plane \u00b7 B.Cu. The two inner planes are the SI safety net: every high-speed net below rides over the **continuous In1 GND plane** \u2014 so the dominant placement job is to keep the *loop areas* small and the *noisy and quiet worlds physically separated*, because on a 4-layer board the return path is already handled by the plane as long as we don't force signals across a plane split.\n\n## 1. The governing floorplan (why the zones fall where they do)\n\nThe client pins the two floor-facing sensors: **U5 (PMW3901) BOTTOM**, **U12 (ToF) BOTTOM, adjacent to U5, at board CENTER (20, 27.5)**. That single constraint anchors everything. Build outward from it:\n\n- **Sensor optical core \u2014 BOTTOM, dead center.** U5 + U12 as a tight pair straddling (20, 27.5). This is the quietest, most sensitive real-estate on the board and it sits under the mechanical center of the sphere.\n- **MCU \u2014 TOP, directly over the sensor core.** Put U4 (ESP32-C3) on TOP mirrored above U5/U12, centered around **mx\u224816\u201320, my\u224818\u201326**. Placing the MCU face-to-face across the board from U5 turns the SPI run into a near-vertical via drop of <8 mm \u2014 the shortest possible optical-flow link. Shift U4 slightly LEFT of center (mx\u224816) to buy USB proximity on the left and switching-noise clearance from the motors on the right.\n- **Quiet analog island (GNDA) \u2014 wraps the center, TOP+BOTTOM.** U8 (IMU) on TOP hugging U4; U9 (1V8 LDO) next to U5; U12 already central. GNDA is a contiguous pour poured on both signal layers around this cluster, joined to GND at exactly one point (R33).\n- **Noisy power+motor world \u2014 RIGHT and lower-RIGHT, TOP layer.** Q1\u2013Q4, D1\u2013D4, per-channel caps C3\u2013C6, VSYS bulk C1/C2/C36, gate network R1\u2013R8, and the motor terminals CN1\u2013CN8 on the RIGHT edge. Protection (U11/Q5), P-FET Q6, and BAT+ bulk near the battery.\n- **Charge/USB \u2014 LEFT edge.** USBC1 on the left edge at U4's height, D6 ESD right at the connector, TP4056 (U10) + battery terminals BT1/BT2 in the lower-left.\n- **Status LEDs D7/D8/D9 + button SW1 \u2014 a TOP edge** (visible/accessible), kept clear of the RF corner.\n\nNet effect: a diagonal separation \u2014 **quiet (MCU+analog+USB) upper-left, noisy (10 A motor/power) lower-right** \u2014 with the mandated sensor core bridging the middle on the bottom, shielded from the top-side noise by the In1 GND plane.\n\n## 2. KEEP-SHORT PRIORITY RANKING (place in this order; earlier = tighter budget)\n\n| # | Net / link | Target | Why it's ranked here |\n|---|---|---|---|\n| **1** | **U5 OF_VREG cap C23/C24 \u2192 U5.4** | **\u22641.5 mm, same layer (BOTTOM), no via between** | PMW3901 internal regulator stability; the single most placement-sensitive passive on the board. If this is loose the optical flow gets noisy regardless of routing. |\n| **2** | **USB D+/D- : USBC1 \u2192 D6 \u2192 U4.26/27** | **total \u226415 mm; D6 \u22645 mm from USBC1; pair coupled, skew \u22640.5 mm** | The only true high-speed differential link. ESD must sit in-line at the connector; the pair must stay over unbroken In1 GND. |\n| **3** | **SPI SCLK/MOSI/MISO : U4 \u2194 U8, U4 \u2194 U5** | **U8 \u226412 mm from U4; U4\u2192U5 via drop \u22648 mm; keep the 3 as a bundle** | Fastest bus (ICM-42688 up to 24 MHz). U8 is the fast leaf; U5 is slow (~2 MHz) but must be reached cleanly through one via pair. |\n| **4** | **VSYS motor loop: C1/C2/C36 \u2194 Q1\u2013Q4 drains / D1\u2013D4** | **bulk \u22643 mm from FET-drain + diode; per-channel C3\u2013C6 at each Q/D** | Not a \"signal\" but the board's #1 di/dt EMI source (10 A peak). A tight commutation loop is what keeps this noise *out* of ranks 1\u20133. |\n| **5** | **All IC decoupling (0.1 \u00b5F)** | **\u22642 mm from the power pin, own layer, via-to-plane at the cap** | Standard, but especially U4 3V3 pins, U8/U12/U5 VDD, U9/LDO1. |\n| **6** | **WS_DIN series R11 at U4.16** | **R11 \u22643 mm from U4; then DIN\u2192U2\u2192U3 short** | Series damping at the source; edge control on the LED data line. |\n| **7** | **I2C SDA/SCL bus + pull-ups R14/R15** | **bus span \u226430 mm; R14/R15 near electrical mid-span** | Slow (\u2264400 kHz) and robust, but the bus is physically spread (U6 lower-left \u2194 U12 center \u2194 U7 \u2194 U4 top). Pull-ups mid-span, watch total Cbus. |\n| **8** | **Gate drives PWM1\u20134 / Q1\u20134_G** | **gate-R (R1/R3/R5/R7) at the FET gate; pulldown (R2/R4/R6/R8) local** | Series R must be at the gate end, not the MCU end, to actually damp ringing. |\n| **9** | **CS (IMU_CS/OF_CS), INT, CHG_*, LED_*, PWR_* slow lines** | best-effort | Low speed / low sensitivity; route around the priority nets, don't let them dictate placement. |\n\n## 3. Per-bus concrete placement rules\n\n**USB 2.0 D+/D- (rank 2).** ESP32-C3 native USB is Full-Speed (12 Mbps), so 90 \u03a9-diff and length-matching are forgiving \u2014 but EMI and ESD are not. Rules: (a) USBC1 on the LEFT board edge at U4's vertical center so the pair runs a straight ~8\u201312 mm shot; (b) **D6 (USBLC6) planted within 5 mm of the USB-C shell**, oriented so the connector-side pair (pins 5/1\u21946, 4/3) faces USBC1 and the MCU-side (pins facing U4) points at U4 \u2014 the ESD must be a true pass-through bump-in-the-wire, never a stub off to the side; (c) keep the two traces as a tight couplet with no components straddling them; (d) both must sit entirely over the In1 GND plane \u2014 do not let the pair pass over the In2 VSYS-plane edge or any gap. CC resistors R26/R27 hang directly on USBC1.A5/B5, they don't affect the pair.\n\n**SPI (rank 3).** Treat SCLK/MOSI/MISO as one bundle. Place **U8 IMU on TOP immediately beside U4** (short side, \u226412 mm center-to-center) \u2014 this is the only genuinely fast SPI leaf. For **U5 on BOTTOM at center**, exploit the mirror: drop the three SPI nets straight through a via cluster under U4's south edge into the sensor core; keep that transition <8 mm and the vias grouped so SCLK's return via is adjacent. Keep CS lines (IMU_CS via R17, OF_CS via R12) out of the tight bundle \u2014 they can meander. Do not route SPI over the In2 VSYS plane split or near M1\u2013M4 switching nodes.\n\n**I2C (rank 7).** Members are physically far apart: U6 (fuel gauge) lands in the lower-left by the battery, U12 (ToF) is dead center, U7 (expander) is mid-board, U4 is top. Accept a longer bus but (a) keep the whole span \u2264~30 mm, (b) place **R14/R15 near the geometric middle of that span** (roughly between U4/U7 and U12), (c) budget total bus capacitance \u2014 with 4 devices plus trace, keep runs modest so Cbus stays well under 200 pF at 400 kHz. I2C tolerates crossing the analog island edge, but keep SDA/SCL off the motor-switching zone.\n\n**WS2812 chain (rank 6).** U4.16 (IO10) \u2192 **R11 series damping resistor placed within 3 mm of U4** \u2192 U2 \u2192 U3. U2/U3 are the light-dome emitters and will be pulled to wherever the dome mounts; that's fine \u2014 the only SI rule is R11 at the source and a clean, short DIN hop to U2. Route WS_DIN/WS_D2/WS_DOUT away from the analog island and the USB pair. Each WS2812 gets its own VSYS decap (they're on VSYS, so this couples motor-rail noise into the LED data timing \u2014 keep the LED VSYS taps near the bulk caps, not off a long thin VSYS spur).\n\n## 4. Analog island (+1V8 / OF_VREG / GNDA) \u2014 critical\n\n- **U9 (1V8 LDO) adjacent to U5**, \u22645 mm, with C20/C21 (1V8 in/out) at U9 and a decap at U5.2. +1V8 feeds *only* U5, so keep the entire +1V8 net a tiny local pour by U5 \u2014 do not run it anywhere else.\n- **C23/C24 at U5.4 (OF_VREG)** \u2014 rank 1, \u22641.5 mm, on the bottom next to U5.\n- **GNDA island = grounds of U5, U8, U12, U9** plus their decaps (C7/C8/C17\u2013C24). Pour GNDA as one contiguous region spanning the center on both signal layers; **tie to GND at exactly one point via R33**, placed at the island boundary closest to U4's ground / the main GND entry so return currents have a defined single-point path. Never let a second accidental GNDA\u2194GND bridge form under the sensor cluster \u2014 that would break the analog reference the client cares about.\n- Because U5/U12 sit at center over the In1 GND plane, the analog island benefits from the plane underneath; the single-point tie is about the *top/bottom pour* stitching, not the inner plane.\n\n## 5. Noise separation & the ESP32 RF corner\n\n- **U4 orientation:** the -1U variant's IPEX/RF edge is the antenna end of the module. Rotate U4 so that RF edge faces the LEFT/upper board edge (out toward a clear corner) and points **away from the motors on the right**. No PCB-antenna keepout is needed (external U.FL), but keep the IPEX exit clear of tall parts and keep M1\u2013M4 switching nodes out of that quadrant.\n- **Motor commutation zone (Q1\u2013Q4, D1\u2013D4, C3\u2013C6, C1/C2/C36):** cluster tight in the lower-right, connectors CN1\u2013CN8 stacked on the RIGHT edge. Aim for \u22658\u201310 mm from the U4 RF corner and from the GNDA island edge. A *tight* loop that's a bit closer beats a *loose* loop that's farther \u2014 minimize the loop first, then push it away.\n- **Power chain BAT+ \u2192 U11/Q5 \u2192 Q6 \u2192 VSYS:** keep this as a compact series in the lower/right area near BT1/BT2 and the bulk caps; B- and BAT+ are POWER_HIGH (10 A) so their loop area is an EMI concern equal to the motor loop.\n- **Keep the USB pair and SPI bundle in the upper-LEFT/center, geographically opposite the motor/power lower-RIGHT** \u2014 the diagonal split is the single biggest SI win available on this small board.\n\n## 6. Layer & plane guidance for the placer\n\n- BOTTOM (mandatory): U5, U12, plus their local decaps (C23/C24, U12 grounds, +1V8 caps if it shortens them).\n- TOP: U4, U8, U9, USBC1, D6, motor/power block, LEDs, SW1.\n- Do not place any high-speed net's driver/receiver such that its shortest route would cross the **In2 VSYS-plane boundary** (VSYS plane won't be full-board \u2014 it's carved for the power zone). Every rank 1\u20133 net should have unbroken In1 GND beneath its entire span; verify no split under USB D+/D- and SPI after the power-plane region is defined.\n- Honor the four M2 keepouts (r=2.6 mm at the corners) \u2014 no pads/tall parts under them; they sit outside all functional clusters here, so they mainly constrain the motor-connector stack on the right edge and the LED/button row on the top edge.\n\n**Bottom line for the placer:** anchor U5/U12 at center-bottom \u2192 mirror U4 above on top \u2192 glue U8 to U4 and U9/OF_VREG caps to U5 \u2192 drop USBC1+D6 on the left edge at U4's height \u2192 exile the motor/power/battery block to the lower-right with connectors on the right edge \u2192 single-point GNDA tie at R33. Enforce the rank-1\u21923 distance budgets as hard constraints and let everything else relax around them.\n\n---\n\nSource data: `/home/nijo/Music/Prototyping PCB techcrus/pcb_placement/placement_input.json` (nets, classes, footprints, mounting holes, design_facts) and `/home/nijo/Music/Prototyping PCB techcrus/verification/05_device_connection_matrix.md` (pin\u2192net truth used for the D6 in-line ESD, SPI/I2C membership, and +1V8/GNDA island).",
+  "emi": "I have the complete dataset. Here is my EMI/EMC placement analysis.\n\n---\n\n# EMI/EMC PLACEMENT ANALYSIS \u2014 Techcrus \"Light Dome\" (40 \u00d7 55 mm, 4-layer)\n\n## 1. Executive summary\n\nThis is a mixed-signal board where a ~10 A pulsed-current motor stage, fast-edge WS2812 LEDs, and USB share 2200 mm\u00b2 with an RF MCU (ESP32-C3-MINI-**1U**) and three noise-sensitive floor-facing analog sensors that the client forces into the **board center**. The whole EMI problem reduces to **spatial + layer partitioning**: keep the aggressor energy (motor di/dt loops, flyback recovery, gate edges, WS2812 edges, USB HS) physically and return-path separated from three victim domains \u2014 the ESP32 RF corner/IPEX feed, the SPI/I\u00b2C sensor buses, and the GNDA analog island (U5/U8/U12/U9).\n\nThe 4-layer stackup (F.Cu \u00b7 **In1 = solid GND** \u00b7 In2 = VSYS \u00b7 B.Cu) is the single biggest EMI asset: the uninterrupted In1 GND plane directly under every signal gives every noisy and quiet net a tight, low-impedance image-current return, and provides vertical shielding between the TOP motor stage and the BOTTOM-center sensors. **The placer must not let any split in In1 GND run under the sensor island, the SPI bus, or the U4 RF corner.**\n\n## 2. Aggressor inventory (ranked by radiated/coupled threat)\n\n1. **Motor low-side switching + flyback loop (WORST).** Q1\u2013Q4 (AO3400 N-FET) chop `VSYS`\u2192motor\u2192`GND` at PWM rates; the true aggressor is the **commutation di/dt loop**: `VSYS bulk (C1/C2/C36) \u2192 motor coil (via CN1\u2013CN4) \u2192 drain node M1\u2013M4 \u2192 Q1\u2013Q4 \u2192 GND \u2192 back to bulk`, with D1\u2013D4 (SS54) snapping reverse-recovery current at turn-off. Loop area = radiated H-field \u221d area \u00d7 di/dt. Nets: `VSYS`(pulsed), `M1\u2013M4` (MOTOR_OUT), `GND` return.\n2. **Motor gate edges.** `PWM1\u20134` \u2192 gate-R (R1/R3/R5/R7, 47 \u03a9) \u2192 `Q1\u20134_G`. Fast dV/dt rails that capacitively couple into anything parallel; the gate-R must sit at the FET gate to damp ringing at the source.\n3. **WS2812B U2/U3.** ~ns-order data edges on `WS_DIN`/`WS_D2`/`WS_DOUT` plus pulsed VSYS/GND supply current \u2014 broadband harmonics into the VHF/UHF band that sits right on top of the 2.4 GHz Wi-Fi front-end's susceptibility.\n4. **USB high-speed pair.** `USB_DP`/`USB_DM` (480 Mb/s-capable edges even at FS), `VBUS` inrush. Both an aggressor (edges) and a victim (must stay clean for enumeration/flashing).\n5. **High-current DC path & load switch.** `BAT+`/`B-` and the P-FET Q6 / protection U11+Q5 carry the same ~10 A pulses as VSYS; `B-` is pulsed pack-return, not quiet GND.\n6. **Charger U10 (TP4056) / D5 OR-diode.** Lower threat (linear, \u22640.6 A), but VBUS ripple + D5 recovery \u2014 keep off the analog island.\n\n## 3. Victim inventory\n\n- **V1 \u2014 ESP32 RF corner / IPEX feed (U4).** The 2.4 GHz front-end and the IPEX/U.FL antenna launch. Most susceptible to 3 and 1.\n- **V2 \u2014 GNDA analog island: U5 (PMW3901 optical-flow), U8 (ICM-42688 IMU), U12 (VL53L3CX ToF), U9 (1V8 LDO)** + their decaps (C7/C8/C17\u2013C24) tied to GND at the **single** 0 \u03a9 R33. Forced to board center, floor-facing (U5/U12 BOTTOM). Analog/optical measurement integrity depends on a quiet, un-crossed GNDA.\n- **V3 \u2014 SPI bus** `SPI_SCLK/MOSI/MISO` (U4\u2194U8\u2194U5), shared, moderately fast.\n- **V4 \u2014 I\u00b2C bus** `I2C_SDA/SCL` + pull-ups R14/R15, devices U6/U7/U12 \u2014 slow but high-Z (open-drain), easily corrupted by capacitive crosstalk.\n- **V5 \u2014 Fuel gauge U6 (MAX17048).** Measures cell voltage on `BAT+` (a high-current pulsed node) \u2014 needs a Kelvin-quiet tap.\n\n## 4. Recommended EMI partition (portrait 40 W \u00d7 55 H, center = 20, 27.5)\n\nThree-zone diagonal partition, exploiting the forced center island:\n\n- **CENTER band (my \u2248 20\u201335):** GNDA analog island \u2014 U12 ToF at true center (client), U5 optical-flow adjacent (both BOTTOM), U8 IMU + U9 1V8-LDO on TOP directly above, decaps \u22642 mm. R33 tie at the island's edge nearest main GND.\n- **ONE SHORT EDGE (e.g. TOP, my\u21920):** the entire motor power stage as a contained strip \u2014 CN1\u2013CN8 at the board edge (accessible), Q1\u2013Q4 + D1\u2013D4 + bulk C1/C2/C36 packed immediately inside, loops tiny.\n- **OPPOSITE END (BOTTOM, my\u219255):** U4 ESP32 with its **RF/IPEX corner pointed into the far bottom corner** (diagonally away from motors), USB-C on the bottom edge feeding D\u00b1 straight into U4.26/27, ESD D6 at the connector.\n- **High-current DC + charge chain** hugs the motor side (right column: BT1/BT2 \u2192 U11/Q5 \u2192 Q6 \u2192 U10) so the fat `BAT+`/`B-`/`VSYS` copper never crosses the RF or analog zones.\n\nThis puts the two worst aggressors (motor stage, WS2812) at maximum electrical distance from V1, and uses In1 GND as the shield between the TOP motor copper and the BOTTOM sensors.\n\n## 5. Isolation / containment rules (placement-enforceable)\n\n- **R-CONTAIN-1 (flyback loop):** each D1\u2013D4 within **\u22645 mm** of its own Q (Q1\u2013Q4) and its motor terminal CN; per-channel VSYS cap C3\u2013C6 across drain\u2194VSYS at the FET. Minimize the M1\u2013M4 drain-node copper area.\n- **R-CONTAIN-2 (bulk):** C1/C2/C36 (220 \u00b5F + MLCC) within **\u22645 mm** of the Q1\u2013Q4 VSYS rail so the high-di/dt loop closes locally, not back through the board.\n- **R-CONTAIN-3 (gates):** R1/R3/R5/R7 (47 \u03a9 gate-R) touching the FET gate pin; keep `Q1\u20134_G` copper minimal.\n- **R-GNDA-1:** GNDA pour contiguous under U5/U8/U12/U9; **no VSYS/BAT+/B-/motor-return copper crosses it.** Single R33 tie only.\n- **R-PLANE-1:** In1 GND solid (no slot/split) under U4 RF corner, the SPI bus, and the sensor island. Any plane break forces return current to detour \u2192 loop antenna.\n- **R-DECAP-1:** every IC decap \u22642 mm from its power pin (U4 3V3, sensors, LDO1/U9).\n- **R-USB-1:** D\u00b1 routed as a tight pair, short, referenced to solid In1 GND; D6 ESD at the connector mouth; no motor/WS2812 copper parallel to the pair.\n- **R-WS-1:** WS2812 GND/VSYS return kept local to the VSYS bulk (not through the analog island); R11 (330 \u03a9 series) at U4's WS_DIN output.\n- **R-FUEL-1:** U6 taps `BAT+` Kelvin-style at the battery terminal, away from Q6/motor-drain pulsed nodes.\n- **R-RF-1 (antenna):** see \u00a77.\n\n## 6. Explicit KEEP-APART list (blockA, blockB, min edge-to-edge mm)\n\nDistances are enforceable **courtyard edge-to-edge** minima for a 40\u00d755 board (target in parentheses where more is achievable diagonally).\n\n| # | Block A | Block B | Min mm | Basis |\n|---|---------|---------|--------|-------|\n| 1 | MOTOR_SW (Q1-4,D1-4,C1/C2/C36,C3-6,CN1-8,R1-8) | U4 RF corner / IPEX feed | **15** (18-20) | Worst aggressor \u2194 2.4 GHz front-end; place diagonally opposite |\n| 2 | MOTOR_SW | ANALOG island (U5,U8,U12,U9) | **10** | di/dt H-field into optical/IMU/ToF; rely on In1 GND for vertical isolation |\n| 3 | MOTOR_SW | U6 fuel gauge | **8** | protect BAT+ cell-voltage measurement |\n| 4 | MOTOR_SW | USB pair (USBC1,D6,D\u00b1) | **8** | keep enumeration/flash clean |\n| 5 | MOTOR_SW | SPI nets (SCLK/MOSI/MISO) | **5** | crosstalk into shared sensor bus; cross 90\u00b0 |\n| 6 | MOTOR_SW | I\u00b2C nets (SDA/SCL) | **5** | open-drain high-Z victim |\n| 7 | PWR_HC (BT1/BT2,U11,Q5,Q6,BAT+/B-) | U4 RF corner / IPEX | **10** | pulsed 10 A pack-return radiates |\n| 8 | PWR_HC | ANALOG island | **6** | keep B-/BAT+ pulsed return off GNDA |\n| 9 | WS2812 (U2,U3,R11) | U4 RF corner / IPEX | **8** | ns-edge harmonics into Wi-Fi band |\n| 10 | WS2812 | ANALOG island | **6** | broadband edges into sensors |\n| 11 | WS2812 | USB pair | **5** | data-edge crosstalk |\n| 12 | USB pair (D\u00b1) | SPI + I\u00b2C nets | **3** | keep HS pair from crossing sensor buses |\n| 13 | CHG (U10,D5,C27/C28/C30) | ANALOG island | **6** | VBUS ripple / D5 recovery |\n| 14 | VSYS bulk + rail | ANALOG island | **6** | do not run pulsed VSYS under sensors |\n| 15 | PWM gate nets (PWM1-4/Qx_G) | SPI + I\u00b2C nets | **3** | gate dV/dt coupling; cross 90\u00b0, gate-R at FET |\n\nMachine-readable for the placer:\n\n```json\n{\n  \"blocks\": {\n    \"MOTOR_SW\":  [\"Q1\",\"Q2\",\"Q3\",\"Q4\",\"D1\",\"D2\",\"D3\",\"D4\",\"C1\",\"C2\",\"C36\",\"C3\",\"C4\",\"C5\",\"C6\",\"CN1\",\"CN2\",\"CN3\",\"CN4\",\"CN5\",\"CN6\",\"CN7\",\"CN8\",\"R1\",\"R2\",\"R3\",\"R4\",\"R5\",\"R6\",\"R7\",\"R8\"],\n    \"WS2812\":    [\"U2\",\"U3\",\"R11\"],\n    \"USB\":       [\"USBC1\",\"D6\",\"C27\",\"C28\",\"C30\",\"R26\",\"R27\"],\n    \"CHG\":       [\"U10\",\"D5\"],\n    \"PWR_HC\":    [\"BT1\",\"BT2\",\"U11\",\"Q5\",\"Q6\",\"R21\",\"C26\",\"C29\",\"C11\",\"C12\",\"C37\",\"C31\",\"R31\"],\n    \"U4_RF\":     [\"U4\"],\n    \"ANALOG\":    [\"U5\",\"U8\",\"U12\",\"U9\",\"C7\",\"C8\",\"C17\",\"C18\",\"C19\",\"C20\",\"C21\",\"C22\",\"C23\",\"C24\",\"R33\"],\n    \"FUEL\":      [\"U6\"],\n    \"SPI_NETS\":  [\"SPI_SCLK\",\"SPI_MOSI\",\"SPI_MISO\"],\n    \"I2C_NETS\":  [\"I2C_SDA\",\"I2C_SCL\"],\n    \"PWM_NETS\":  [\"PWM1\",\"PWM2\",\"PWM3\",\"PWM4\",\"Q1_G\",\"Q2_G\",\"Q3_G\",\"Q4_G\"],\n    \"USB_PAIR\":  [\"USB_DP\",\"USB_DM\"],\n    \"VSYS_BULK\": [\"C1\",\"C2\",\"C36\"]\n  },\n  \"keep_apart\": [\n    {\"a\":\"MOTOR_SW\",\"b\":\"U4_RF\",\"mm\":15,\"target\":18},\n    {\"a\":\"MOTOR_SW\",\"b\":\"ANALOG\",\"mm\":10},\n    {\"a\":\"MOTOR_SW\",\"b\":\"FUEL\",\"mm\":8},\n    {\"a\":\"MOTOR_SW\",\"b\":\"USB\",\"mm\":8},\n    {\"a\":\"MOTOR_SW\",\"b\":\"SPI_NETS\",\"mm\":5},\n    {\"a\":\"MOTOR_SW\",\"b\":\"I2C_NETS\",\"mm\":5},\n    {\"a\":\"PWR_HC\",\"b\":\"U4_RF\",\"mm\":10},\n    {\"a\":\"PWR_HC\",\"b\":\"ANALOG\",\"mm\":6},\n    {\"a\":\"WS2812\",\"b\":\"U4_RF\",\"mm\":8},\n    {\"a\":\"WS2812\",\"b\":\"ANALOG\",\"mm\":6},\n    {\"a\":\"WS2812\",\"b\":\"USB_PAIR\",\"mm\":5},\n    {\"a\":\"USB_PAIR\",\"b\":\"SPI_NETS\",\"mm\":3},\n    {\"a\":\"USB_PAIR\",\"b\":\"I2C_NETS\",\"mm\":3},\n    {\"a\":\"CHG\",\"b\":\"ANALOG\",\"mm\":6},\n    {\"a\":\"VSYS_BULK\",\"b\":\"ANALOG\",\"mm\":6},\n    {\"a\":\"PWM_NETS\",\"b\":\"SPI_NETS\",\"mm\":3},\n    {\"a\":\"PWM_NETS\",\"b\":\"I2C_NETS\",\"mm\":3}\n  ],\n  \"keep_together_max_mm\": [\n    {\"group\":\"flyback_ch1\",\"parts\":[\"D1\",\"Q1\",\"CN1\",\"C3\"],\"mm\":5},\n    {\"group\":\"flyback_ch2\",\"parts\":[\"D2\",\"Q2\",\"CN2\",\"C4\"],\"mm\":5},\n    {\"group\":\"flyback_ch3\",\"parts\":[\"D3\",\"Q3\",\"CN3\",\"C5\"],\"mm\":5},\n    {\"group\":\"flyback_ch4\",\"parts\":[\"D4\",\"Q4\",\"CN4\",\"C6\"],\"mm\":5},\n    {\"group\":\"vsys_bulk_at_fets\",\"parts\":[\"C1\",\"C2\",\"C36\"],\"anchor\":\"MOTOR_SW\",\"mm\":5},\n    {\"group\":\"gate_R_at_gate\",\"pairs\":[[\"R3\",\"Q1\"],[\"R5\",\"Q2\"],[\"R7\",\"Q3\"],[\"R1\",\"Q4\"]],\"mm\":2},\n    {\"group\":\"gnda_tie\",\"parts\":[\"R33\"],\"rule\":\"single point GND<->GNDA at island boundary\"}\n  ]\n}\n```\n\n## 7. RF / antenna confirmation (U4 = ESP32-C3-MINI-**1U**)\n\n**Confirmed:** the -1U is the **IPEX/U.FL external-antenna** variant \u2014 there is **NO on-board PCB meander antenna**, therefore **no PCB-antenna keepout zone is required** on this board (no copper-clear/no-ground cutout under a module antenna). This is a real placement win vs the -1 (PCB-antenna) part.\n\n**However, still isolate the module's RF corner and IPEX feed:**\n- Point the module's antenna/IPEX edge into a board corner, **diagonally opposite the motor stage** (keep-apart #1, \u226515 mm; target 18\u201320 mm).\n- Keep the In1 GND plane **solid and unbroken** under U4's RF corner (R-PLANE-1) \u2014 the module RF ground reference must be continuous.\n- Keep WS2812 (#9, \u22658 mm) and the pulsed BAT+/B- power chain (#7, \u226510 mm) off the RF corner; route no switching copper under or beside the IPEX pad.\n- Leave a small clear approach for the U.FL cable exit at the board edge (mechanical, not a copper keepout).\n\n## 8. Honest limits\n\nThe board is small (max diagonal \u2248 68 mm), so the 15\u201318 mm motor\u2194RF separation is near the practical ceiling \u2014 the 4-layer In1 GND plane and tight loop containment (\u00a75) are doing as much EMI work as the spatial separation. If bench EMC later shows Wi-Fi desense during motor drive, the next levers are: RC/ferrite snubbers on M1\u2013M4, a series ferrite on the WS2812 VSYS feed, and tightening the D1\u2013D4 loop further \u2014 none of which change this placement contract.\n\nSource files read: `/home/nijo/Music/Prototyping PCB techcrus/pcb_placement/placement_input.json`, `/home/nijo/Music/Prototyping PCB techcrus/verification/00_ENGINEERING_VERDICT.md`.",
+  "thermal": "# LIGHT DOME \u2014 THERMAL ANALYSIS & PLACEMENT REPORT (Thermal Engineer)\n\nBoard: 40 \u00d7 55 mm, 4-layer (F.Cu / In1 = solid GND plane / In2 = VSYS plane / B.Cu), 1 oz. Enclosure = sealed BB-8 sphere \u2192 **near-zero airflow, elevated internal ambient (assume 35\u201345 \u00b0C)**. That matters: the only meaningful heat paths are conduction into the two inner planes and into the LiPo mass. Every quantitative \u0394T below is a *rise above internal ambient*, and every hot device's usefulness depends on dropping thermal vias into In1/In2. There is no convective escape hatch here \u2014 plan for conduction-only.\n\nData source: `pcb_placement/placement_input.json` (nets + footprints) and `verification/00_ENGINEERING_VERDICT.md` (power-tree confirmation, R28 = 2 k\u03a9 charge set, ~10 A peak VSYS).\n\n---\n\n## 1. HEAT-SOURCE INVENTORY (ranked, quantified)\n\nCurrent cell ~3.0\u20134.2 V (1S), VSYS = battery voltage (\u22483.7 V nominal, \u22484.5 V on USB via D5). Gate drive for the low-side motor FETs and the P-FET is only the rail voltage (~3.3\u20133.7 V), so all FETs run at **elevated Rds(on)** vs their 4.5 V datasheet spec \u2014 I use realistic 1S numbers.\n\n### #1 \u2014 Q6 AO3401 P-FET master load switch (PWRCTRL) \u2014 *hottest small device*\n- Carries the **entire VSYS current** (S=BAT+, D=VSYS): logic + LEDs + all four motor channels, ~10 A peak aggregate.\n- Rds(on) at |Vgs|\u22483.7 V \u2248 **70 m\u03a9** (vs 60 m\u03a9 @4.5 V).\n- Conduction: at ~3 A sustained running current P = 3\u00b2\u00b70.07 = **0.63 W**; at 10 A transient P = 10\u00b2\u00b70.07 \u2248 **7 W** (short).\n- SOT-23, \u03b8JA \u2248 300 \u00b0C/W bare \u2192 **unusable bare**; with copper spread + plane vias ~100\u2013125 \u00b0C/W \u2192 **\u0394T \u2248 65\u201380 \u00b0C** at 0.63 W steady.\n- **DESIGN FLAG (report up):** a single SOT-23 AO3401 on the 10 A path is thermally marginal. Recommend a DFN/PowerPAK P-FET or two paralleled devices at the next schematic rev. At *this* placement stage: give Q6 the largest copper of any FET + a dedicated via field.\n\n### #2 \u2014 U10 TP4056 linear charger (CHARGE) \u2014 *hottest sustained device*\n- Linear charger, I_chg \u2248 **0.58 A** (R28 = 2 k\u03a9). Dissipation P = (VBUS \u2212 VBAT)\u00b7I_chg.\n- Worst case (deep-discharged cell in CC): (5.0 \u2212 3.0)\u00b70.58 \u2248 **1.16 W**, sustained for minutes. Falls to ~0.5 W as the cell approaches 4.2 V.\n- ESOP-8 with exposed pad, \u03b8JA \u2248 40\u201350 \u00b0C/W **only if EP is soldered to copper + via array**; \u0394T \u2248 **50\u201355 \u00b0C**. Bare-pad \u03b8JA >100 \u00b0C/W \u2192 the on-die thermal regulator folds charge current back at ~120 \u00b0C \u2192 **slow charging if copper is inadequate**.\n- Note: because of the USB\u2192VSYS back-charge path (verdict Caveat 1), charging and motoring **can be concurrent** \u2014 do not assume this source is time-multiplexed with the motor path.\n\n### #3 \u2014 Q5 FS8205A protection dual-FET (PROTECTION) \u2014 B- return path\n- Two ~25 m\u03a9 FETs in series (charge + discharge) = **~50 m\u03a9** in the full pack-current return.\n- P at 3 A avg = 9\u00b70.05 = **0.45 W**; at 10 A peak = **5 W** transient.\n- TSSOP-8, \u03b8JA \u2248 100\u2013120 \u00b0C/W with copper \u2192 **\u0394T \u2248 45\u201355 \u00b0C** steady.\n- Sits inherently in the B- path **next to the battery terminals** \u2014 acceptable in-line, but keep the *charger* and *P-FET* heat away from this corner so the cell doesn't see stacked sources.\n\n### #4 \u2014 Q1\u2013Q4 AO3400A motor low-side N-FETs (MOTOR \u00d74) \u2014 *distributed load*\n- Gate driven at ~3.3 V \u2192 Rds(on) \u2248 **50 m\u03a9** (vs 30 m\u03a9 @4.5 V). Per channel ~2.5 A nominal, up to ~4 A stall.\n- Conduction (high duty): 2.5\u00b2\u00b70.05 = **0.31 W**; at 4 A stall = 16\u00b70.05 = **0.8 W** per FET.\n- Switching loss is small \u2014 the 47 \u03a9 gate resistors slow the edges but at ~20 kHz P_sw \u2248 0.05\u20130.1 W/FET. **Conduction dominates.**\n- SOT-23-3, \u03b8JA with drain/source copper ~150 \u00b0C/W \u2192 0.31 W \u2192 \u0394T \u2248 47 \u00b0C; 0.8 W stall \u2192 \u0394T \u2248 120 \u00b0C. **A single stalled channel runs hot** \u2014 spacing + copper is what keeps them safe.\n\n### #5 \u2014 LDO1 ME6211C33 3V3 regulator (LDO_3V3)\n- Drop = VSYS \u2212 3.3 = 0.4 V nominal, up to 0.9 V (charged cell). Load = ESP32-C3 + sensors \u2248 150 mA typ, ~350 mA WiFi-TX bursts.\n- P \u2248 0.4\u00b70.15 = **0.06 W** typ; worst-case 0.9\u00b70.35 = **0.3 W** during WiFi bursts. SOT-23-5 \u2192 \u0394T ~15\u201375 \u00b0C bursty. **Modest**, sits in the quiet zone.\n\n### Negligible / minor sources (note, don't zone around)\n- **U9 1V8 LDO:** feeds only PMW3901 core (~9 mA), drop 1.5 V \u2192 **0.014 W**. Thermally irrelevant.\n- **D1\u2013D4 flyback (SS54):** recirculation, ~0.05\u20130.15 W each \u2014 folds in with the motor-FET cluster copper.\n- **D5 (SS14 OR diode):** only on USB, ~0.4 V drop; motors usually off while docked \u2192 minor.\n- **U2/U3 WS2812B:** ~0.15\u20130.18 W each at full white, but on the dome/edge and spread \u2014 minor.\n- **U4 ESP32-C3-MINI:** self-heats ~0.3\u20130.5 W in WiFi TX bursts (fed from 3V3). Not a primary dissipator but adds local load in the LEFT logic zone \u2014 keep it clear of the power/motor heat, which the intended LEFT partition already does.\n\n**Total steady dissipation \u2248 2.5\u20133.5 W** (charge case dominated by U10 + Q6 + Q5; run case dominated by Q6 + Q1\u2013Q4). In a sealed sphere with no airflow, this all has to spread laterally through the planes.\n\n---\n\n## 2. PLACEMENT / SPACING RECOMMENDATIONS (mx 0..40, my 0..55; center = 20,27.5)\n\n**Governing principle: the three big singles (Q6, U10, Q5) and the four motor FETs must be SPREAD, never clustered, and the center sensor island (U5/U8/U12) must be a cool zone.** The intended partition (quiet-logic LEFT / sensors CENTER / noisy-power+motors RIGHT, high-current loop TOP-RIGHT) is thermally sound \u2014 keep it, and enforce these gaps:\n\n1. **Motor FET row Q1\u2013Q4 \u2192 TOP-RIGHT band (my \u2248 6\u201316, mx \u2248 20\u201337).** Spread them across the width with **\u22653.5\u20134 mm center-to-center**, each with its own drain (Mx) copper and source-to-GND via field. Being at the top edge is a thermal asset (more copper perimeter, and it separates them from the center sensors). Interleave the flyback D1\u2013D4 with their FETs. Do **not** stack all four in a tight 2\u00d72 \u2014 thermal fields superpose and a stalled channel cooks its neighbour.\n\n2. **Q6 P-FET \u2192 mid-RIGHT (mx \u2248 30\u201337, my \u2248 20\u201330), physically between the BAT+/VSYS entry and the motor row, but \u22655 mm from the motor FETs and \u22656 mm from the center sensors.** It is the single hottest small part \u2014 it needs open copper around it, not neighbours.\n\n3. **U10 TP4056 \u2192 bottom, near USB-C/BAT+ (my \u2248 40\u201350), and \u22656 mm from the battery terminals and \u22658 mm from the sensor island.** Its ~1.16 W sustained charge heat must not pile onto the LiPo tabs or the ToF/IMU. Keeping it near the bottom USB edge also gives it board-edge copper to spread into.\n\n4. **Q5 protection \u2192 bottom, in the B- return next to BT1/BT2 (my \u2248 45\u201353).** In-line placement is correct; just ensure **U10 and Q6 are NOT also in this corner** so the cell sees only one moderate source, not three.\n\n5. **Sensor island U5 / U12 / U8 \u2192 CENTER, BOTTOM layer (U5/U12 floor-facing per client; U12 nearest center).** Treat as a **thermal keep-out for dissipators: no Q6, U10, Q5 or motor FET within ~6\u20138 mm.** ToF ranging and IMU bias drift with die temperature \u2014 a cool, stable center is a *performance* requirement, not just reliability. Helpful synergy: the GNDA analog island is tied to GND at a single 0 \u03a9 neck (R33), which also throttles heat conduction into the island \u2014 physical distance does the rest.\n\n6. **LDO1 \u2192 LEFT quiet zone near U4/loads.** Its modest, bursty heat is far from everything else there \u2014 good; leave it.\n\n7. **Status LEDs D7/D8/D9, WS2812 U2/U3 \u2192 edges/top as already intended.** Thermally negligible; no zoning impact.\n\n**Net effect:** heat sources land at four *separated* board regions \u2014 top-right (motor FETs), mid-right (Q6), bottom-center (U10), bottom-left/edge (Q5) \u2014 with the cool sensor island in the geometric center. No two major dissipators share a thermal field, and the two biggest sustained sources (U10 charge, Q6 run) are diagonally opposite.\n\n---\n\n## 3. THERMAL-COPPER CHECKLIST (for the routing stage \u2014 flag now, execute later)\n\nThe 4-layer stack is the primary heatsink: **In1 (solid GND) and In2 (VSYS) are excellent lateral spreaders.** Every hot device must couple into them via thermal vias (0.3 mm, In1/In2), otherwise the \u0394T numbers above balloon.\n\n| Device | Thermal-copper action at routing | Priority |\n|---|---|---|\n| **U10 TP4056** | EP soldered to a full copper pad; **\u22656 thermal vias into In1 (GND)**. Non-negotiable \u2014 else charge throttles. | **CRITICAL** |\n| **Q6 AO3401** | Max copper on VSYS(drain) + BAT+(source) pads; via field into In2 (VSYS) & In1. Also carry the design-level package-upgrade recommendation. | **CRITICAL** |\n| **Q5 FS8205A** | Copper on B- and GND pads; vias into In1. | HIGH |\n| **Q1\u2013Q4 AO3400A** | Per-FET drain (Mx) copper pour + source\u2192GND via field; keep the wide VSYS/GND motor copper as a spreader. | HIGH |\n| **LDO1 ME6211C33** | Small copper + 1\u20132 vias on GND/VSYS tab. | MED |\n| **D1\u2013D4 flyback** | Copper on VSYS cathode, shared with the FET cluster spreader. | LOW |\n\n**Also:** keep the VSYS / BAT+ / B- high-current copper generously wide \u2014 it doubles as the thermal spreader for Q6/Q5/motor FETs, and the In2 VSYS plane already provides a large lateral path. In a sealed sphere the LiPo is also a heat sink \u2014 but it is a *safety-sensitive* one, so route heat into the planes, not toward the cell tabs.\n\n**Bottom line:** the intended zoning already spreads the dissipators well; the two things that will actually make or break thermals are (1) **U10's exposed-pad via array** (sustained charge heat) and (2) **maximizing Q6's copper + escalating its SOT-23 package** (the 10 A path). Guard a ~6\u20138 mm cool ring around the center U5/U8/U12 island and the design is thermally comfortable at ~37 % density.",
+  "dfm": "DFM / MANUFACTURABILITY ASSESSMENT \u2014 Light Dome 40\u00d755mm 4-layer (JLCPCB, 1oz, 0603-min)\nRole: DFM engineer. Read-only. Verdict on the intended placement plan + concrete numeric rules for the deterministic placer.\n\n=====================================================================\n1. HEADLINE VERDICT: FEASIBLE, but \"37% density = comfortable\" is MISLEADING \u2014 plan for a TIGHT top side + panel rails\n=====================================================================\nThe 815.3 mm\u00b2 / 2200 mm\u00b2 = 37% figure is a raw pad-bbox number. It ignores (a) IPC-7351 courtyard rings and (b) the fact that only 2 parts are forced to the bottom while ~22 heavy parts are forced to the top. Re-computed honestly:\n\n- With a 0.5 mm courtyard ring per part, total footprint = 1432.9 mm\u00b2 (not 815).\n- If everything went on ONE side: 68% utilization \u2014 not buildable.\n- Forced split (U5+U12 bottom only): TOP side = 65% effective utilization.\n- Best realistic balance (push ~19 light 0603 decaps to bottom): TOP still ~60%, BOTTOM ~8.5%.\n\nSo the true DFM regime is a ~60% top-side board. That is manufacturable but NOT loose \u2014 the placer must treat 0.5 mm gaps as the target (not a stretch goal), and it will have almost no room left for in-board assembly rails. Verdict: proceed, but (i) actively balance light decaps to the bottom, and (ii) plan to panelize with break-off rails rather than hoping to fit a 5 mm rail on-board.\n\n=====================================================================\n2. BOTTOM-SIDE POLICY (the single most important rule on this board)\n=====================================================================\nBottom-side assembly is mandatory anyway (client: U5 optical-flow + U12 ToF face the floor). Since you are already paying for double-sided reflow, the governing constraint becomes reflow ORDER, not \"can we avoid bottom.\"\n\nReflow order = bottom reflowed FIRST (board flipped), then TOP reflowed LAST with heavy parts facing up. During the 2nd (top) reflow the bottom parts hang inverted, held only by remelted-solder surface tension. Therefore:\n\n- BOTTOM SIDE = LIGHT PARTS ONLY. Allowed: U5 (COB, light), U12 (ToF, light), and 0603 R/C. Everything on the bottom must be < ~50-70 mg so it does not drop or shift in the 2nd reflow without glue. All 0603 and both sensors qualify.\n- NEVER put on the bottom: any connector (USBC1, CN1-8, BT1/BT2), SW1 button, SMA diodes (D1-D5), the bulk cap C36 (CAP-SMD), Q5 TSSOP, U4 module, U7 SOP-16, U10 ESOP. These are the 22 \"heavy/tall\" parts and must be TOP so they are surface-tension-safe and don't require bottom-side adhesive (adhesive = extra process cost + rework pain).\n- Keep the bottom population MINIMAL and BALANCED: U5 + U12 + their analog-island decaps (C7,C8,C17,C18,C19,C20,C21,C22,C23,C24), and optionally ~9 more GND/rail 0603 decaps to bring TOP from 65%\u2192~60%. Target: bottom \u2264 ~21 parts, all 0603/sensor.\n\nOptical constraint on the two bottom sensors: U5 (COB bare-die aperture) and U12 (ToF emit/receive windows) point at the floor. Keep a mechanical + optical clear zone under them \u2014 no silk, no soldermask text, no adjacent tall part casting into the field of view, and no components in the enclosure standoff shadow. Treat a \u22651.0 mm halo around each as a hard keepout on the bottom.\n\n=====================================================================\n3. SPACING RULES (numeric \u2014 feed these to the placer)\n=====================================================================\nBase rule: enforce on courtyard bounding boxes AFTER inflating each part by +0.25 mm/side (IPC density level B). Then require an air gap on top of that.\n\n- Passive\u2194passive (0603): \u2265 0.4 mm gap absolute, TARGET 0.5 mm. This board is tight \u2014 do not treat 0.5 as optional.\n- Passive\u2194IC / IC\u2194IC: \u2265 0.5 mm gap.\n- Any part \u2194 tall part (>2 mm body: USBC1, SW1, connectors, C36): \u2265 1.0 mm gap on the tall part's shadow sides (AOI line-of-sight + nozzle clearance + paste-inspection).\n- Fine-pitch IC (\u22640.65 mm pitch: U4, U5, U6, U8, Q5, U13, U12) \u2194 neighbors: \u2265 0.6 mm, and reserve the fine-pitch fanout escape side clear of blocking passives.\n- Two SMA bodies (D1-D5) side-by-side: \u2265 0.5 mm land-to-land. NOTE these are LONG (7.07 mm land span, ~4.4 mm body); 4\u00d7 SMA in the motor zone is the tightest cluster on the board \u2014 verify explicitly.\n- Courtyard-to-board-edge (non-connector): \u2265 0.5 mm. Connectors that mate externally (USBC1 mouth, motor CN, battery BT) may sit flush / slightly overhang \u2014 that is intended.\n\nValidation: after placement, run a real-geometry pad/courtyard pair check (as the project already does with pcb_audit) \u2014 do NOT trust the placer's internal grid model. Assert 0 pairs < 0.4 mm.\n\n=====================================================================\n4. ORIENTATION & TOMBSTONING (70\u00d7 0603 on this board \u2014 the dominant yield risk)\n=====================================================================\n- Global orientation discipline: restrict all 0603 to two rotations only (0\u00b0 and 90\u00b0). Within each functional cluster (decap farm, gate-R farm, LED-R farm) align all long axes identically. This directly improves pick-place throughput and AOI first-pass rate.\n- Tombstoning: 0603 tombstones when the two terminations heat asymmetrically. Because In1=GND and In2=VSYS are inner PLANES, most decaps have one pad dumping into a plane via and the other on a light rail \u2014 a classic tombstone/asymmetric-heat setup. Rules for the placer AND the router-later:\n  * Both pads of every 0603 identical size (footprint-inherent \u2014 verify no asymmetric land).\n  * The plane-connected pad MUST use thermal-relief spokes (4-spoke), NOT a solid flood, so its thermal mass matches the signal pad. This is a routing rule but placement must leave room for the relief (don't butt the plane-pad hard against a stitch-via field).\n  * Do not place a 0603 straddling a plane-copper boundary such that one pad is over heavy copper and the other over none \u2014 orient so both pads see comparable copper.\n  * Prefer feeding both pads from the same layer where possible for symmetric preheat.\n- Same rule extends to the WS2812B (U2/U3) and the SMA diodes: symmetric land + relief, or the larger termination drags the reflow.\n\n=====================================================================\n5. EDGE / MOUNTING-HOLE / ASSEMBLY-RAIL RULES\n=====================================================================\n- Mounting holes at (3.5,3.5)/(36.5,3.5)/(3.5,51.5)/(36.5,51.5), keepout r=2.6 mm \u2192 each eats a corner disc spanning ~x0.9-6.1, y0.9-6.1. HARD KEEPOUT: no pad, courtyard, or silk inside r=2.6 mm. Practically the four ~6\u00d76 mm corner squares are off-limits \u2014 the placer must not put parts there (combined with the 0.5 mm edge rule this removes ~4\u00d720 = ~80 mm\u00b2 of usable area; already accounted in the 60% figure).\n- Assembly rail: JLCPCB economy SMT needs either \u22655 mm part-free clearance on two opposite edges, OR added break-off rails. On a 40\u00d755 board at ~60% top density you will NOT fit 5 mm inboard rails. DECISION FOR THE PLACER: cluster all edge-mating connectors onto AT MOST TWO edges, and keep the other two edges (recommend the two 40 mm short edges) free of overhanging parts so they can carry V-groove break-off rails in the panel. There is real edge contention here \u2014 USB-C, 8 motor terminals, 2 battery terminals, the button, and 3 status LEDs all \"want\" an edge. Enumerate edge demand explicitly and force it onto 2 edges max.\n- Connector overhang: allowed only where mechanically intended (USB-C mouth must reach/overhang the edge). Otherwise pads \u22650.5 mm inside the outline.\n\n=====================================================================\n6. FIDUCIALS\n=====================================================================\n- Global fiducials: 3\u00d7 on TOP in an asymmetric L (breaks 180\u00b0 ambiguity), 1 mm copper dot / 2 mm mask opening, \u22651 mm local clearance, clear of the mounting-hole keepouts. Because assembly is double-sided, add \u22652 global fiducials on the BOTTOM as well.\n- Local fiducials (pairs, diagonal) STRONGLY recommended for the \u22640.65 mm-pitch parts to hit placement accuracy: U4 (0.80 mm, 61 pads), U5 (0.65 mm COB), U6 (0.50 mm TDFN), U8 (0.50 mm LGA). U12/Q5/U13 (0.65 mm) benefit but are lower priority.\n- Budget ~5 global + ~8 local fiducials into the area plan. These consume board real estate on an already-60% side \u2014 reserve their spots BEFORE packing passives.\n\n=====================================================================\n7. STENCIL / PASTE NOTES (hand to the fab, affects placement clearances)\n=====================================================================\n- Exposed-pad parts (U5 COB-EP, U6 TDFN-EP, U10 ESOP-EP, Q5): use windowpane aperture reduction to ~70-80% area ratio on the thermal pad to prevent float/tilt and voiding. Leave room for the extra thermal vias in the EP (placement: don't crowd the EP-via escape).\n- Heavy-copper high-current pads (Q1-Q4, Q5, Q6, VSYS/BAT+/B- connector pads) have large thermal mass \u2192 they need preheat and possibly enlarged apertures; keep these parts CLUSTERED (the power zone) so the reflow profile can be tuned regionally instead of fighting a single part stranded in a field of tiny 0603.\n\n=====================================================================\n8. PER-CLUSTER DFM FLAGS\n=====================================================================\n- MOTOR/POWER cluster (TOP, RIGHT per design_facts): Q1-4 (SOT23) + D1-4 (7 mm SMA!) + R1-8 gate farm + C3-6 + C36 bulk + CN1-8 + Q5/Q6/U11. This is the densest, tallest, highest-thermal region. Highest tombstone + spacing risk. Verify SMA land-to-land \u22650.5 mm and keep this whole zone TOP. Good news: co-locating the high-di/dt loop here matches both EMI and DFM (regional reflow tuning).\n- SENSOR island (BOTTOM, CENTER): U5+U12 adjacent + analog decaps. Optical keepout halo \u22651.0 mm; no silk/mask in aperture; bottom-only, all light.\n- BIG BLOCKS: U4 (141 mm\u00b2) + U7 (117 mm\u00b2) = 258 mm\u00b2 = 12% of one side. Place these FIRST as anchors; they dominate and their fine-pitch fanout (U4) needs a clear escape side and local fiducials.\n- MCU RF corner: keep the motor/switching cluster (SMA di/dt, FET gates) physically away from U4's antenna/U.FL corner \u2014 this is an EMI rule but it also helps AOI by not surrounding the tall module with the tallest diodes.\n\n=====================================================================\n9. CONCRETE NUMERIC RULESET (machine-readable for the placer)\n=====================================================================\ncourtyard_inflate_per_side_mm = 0.25\ngap_passive_passive_mm        = 0.50   (min 0.40)\ngap_passive_ic_mm             = 0.50\ngap_ic_ic_mm                  = 0.50\ngap_finepitch_ic_mm           = 0.60   (parts: U4,U5,U6,U8,U12,Q5,U13)\ngap_to_tall_part_mm           = 1.00   (tall = body >2mm: USBC1,SW1,CN*,BT*,C36)\ngap_sma_land_to_land_mm       = 0.50   (D1..D5)\nedge_clearance_nonconn_mm     = 0.50\nmounting_hole_keepout_r_mm    = 2.60   (hard; also no silk)\noptical_halo_bottom_mm        = 1.00   (U5,U12 \u2014 keepout both mechanical+optical)\nrotation_set_0603             = {0,90} only; align within cluster\nbottom_side_whitelist         = {U5,U12} + 0603 R/C only  (all <~70mg)\ntop_side_forced               = {USBC1,SW1,CN1..CN8,BT1,BT2,D1..D5,C36,Q5,U4,U7,U10}\nreflow_order                  = bottom_first_then_top\ntarget_top_side_utilization   = <=60% (with 0.5mm rings); balance ~19 light decaps to bottom\nedge_connector_edges_max      = 2   (reserve other 2 edges for panel break-off rails)\nfiducials_global              = 5 (3 top L-pattern + 2 bottom), 1mm cu / 2mm mask, >=1mm clear\nfiducials_local_pairs         = U4,U5,U6,U8 (min); U12,Q5,U13 (nice-to-have)\nvalidation                    = real-geometry pad+courtyard pair audit; assert 0 pairs <0.40mm\n\n=====================================================================\n10. TOP RISKS, RANKED\n=====================================================================\n1. Reflow-order violation \u2014 any heavy part landing on the bottom (needs adhesive or drops). MITIGATION: hard top_side_forced list above.\n2. Real top-side density ~60%, not 37% \u2014 placer must use 0.5 mm as the target and reserve fiducial/rail area first.\n3. Tombstoning on 70\u00d7 0603 into GND/VSYS planes \u2014 enforce thermal-relief spokes + symmetric copper + 2-rotation discipline.\n4. 4\u00d7 7 mm SMA + SOT23 + gate-R + bulk in one right-side zone \u2014 verify land-to-land \u22650.5 mm explicitly; densest cluster.\n5. Edge contention (USB-C + 8 motor + 2 battery + button + 3 LED all want edges) vs. panel-rail need \u2014 force onto \u22642 edges.\n6. Corner keepouts (4\u00d7 r2.6) remove usable area on an already-tight side \u2014 plan around them, don't backfill.\n\nData source files (all absolute): /home/nijo/Music/Prototyping PCB techcrus/pcb_placement/placement_input.json ; /home/nijo/Music/Prototyping PCB techcrus/verification/00_ENGINEERING_VERDICT.md\nNote: the components' cur_x/cur_y in the JSON are off-board import scatter (negative y, x to ~280 mm) \u2014 i.e., NO placement exists yet; the above rules are for the deterministic placer to consume, not corrections to an existing layout.",
+  "dfa": "I have the complete dataset. I'll now synthesize the DFA/assembly/serviceability/RF-corner analysis. No files to modify \u2014 this is read-only analysis, returned below.\n\n---\n\n# Light Dome PCB \u2014 DFA / Assembly / Serviceability / RF-Corner Placement Review\nBoard 40 (W) \u00d7 55 (H) mm, 4-layer (F.Cu / In1 GND / In2 VSYS / B.Cu), 1 oz. 108 parts, ~815 mm\u00b2 courtyard, 37% density. Coord frame: mx 0..40 = L..R, my 0..55 = TOP..BOTTOM, center (20, 27.5). Source: `pcb_placement/placement_input.json` + `verification/00_ENGINEERING_VERDICT.md` + `verification/05_device_connection_matrix.md`.\n\n## 1. Verdict (DFA readiness of the placement problem)\nThe board is **comfortable to assemble at 37% density**, but the client's hard constraints force a **double-sided reflow process** (U5 + U12 must be on B.Cu, floor-facing), and the BOM contains **six leadless / thermal-pad parts that are hot-air-rework-only** (U5 COB, U6 TDFN, U8 LGA, U10 ESOP-EP, U12 opto, plus Q5 TSSOP). Placement is therefore not \"drop anywhere\" \u2014 the dominant DFA risks are (a) protecting the delicate bottom-side COB during top-side reflow, (b) leaving hot-air-nozzle + tweezer clearance around the six leadless parts, (c) keeping the ~10 A power loop tight enough that 1 oz + planes can carry it, and (d) keeping the ESP32 U.FL/RF corner clear and edge-accessible. All are solvable with the zoning below. **Recommend PASS with the constraints in \u00a73\u2013\u00a711 handed to the deterministic placer as hard rules.**\n\n## 2. Assembly process & layer split (double-sided reflow)\nBecause U5 (PMW3901 bare-COB with lens) and U12 (VL53L3CX optical) must be on **B.Cu**, the panel needs two reflow passes. Plan:\n\n- **Keep B.Cu almost empty.** Put on the bottom side **only** U5, U12, and their immediate GNDA decoupling (C20/C21 = +1V8, C23/C24 = OF_VREG, plus one +3V3 cap each from C17/C18). Everything else on **F.Cu**. A near-empty bottom minimizes second-pass cost, adhesive, and handling risk.\n- **Reflow order:** bottom first (light SMD only), flip, then top. U5 is a COB with an exposed optical die/lens \u2014 it must **never see wave or selective solder** and must be shielded from flux spatter. Confirm the COB's mass holds through the top-side pass (it will \u2014 <1 g \u2014 but AOI the bottom after pass 2).\n- **U5/U12 lens height vs. mechanics:** both look \"down\" at the floor through the sphere shell \u2014 coordinate the bottom-side Z-height and any lens standoff with the mechanical team so the shell has apertures and the board sits at the right ride height. This is a placement-adjacent mechanical dependency; flag it now.\n- **U4 ESP32-C3-MINI-1U is reflow-only** (bottom-pad + castellation module with a center GND/thermal pad). Treat it as a no-hand-rework part; place and route it so it never needs touch-up.\n\n## 3. Fine-pitch / leadless rework-clearance rules (per part)\nHand-rework and hot-air access is the biggest placement driver. Give each of these a **keep-clear halo** (no part taller than ~1.5 mm inside the halo; the halo lets an 8\u201312 mm hot-air nozzle + fine tweezers land):\n\n| Part | Pkg / pitch | Process | Min keep-clear halo | Notes |\n|---|---|---|---|---|\n| U5 PMW3901 | COB-28 0.65 + EP, **BOTTOM** | reflow, hot-air rescue | \u22652.0 mm all sides | Delicate lens; keep decaps \u22650.6 mm but not overhanging optical window. |\n| U12 VL53L3CX | OPTO-12, **BOTTOM** | reflow, hot-air | \u22651.5 mm | Keep optical aperture clear of solder mask defined pours/silk. |\n| U6 MAX17048 | TDFN-8 0.5 + EP | hot-air only | \u22652.0 mm | Hardest hand part on the board; do NOT tuck under USB-C shell or SMA diodes. |\n| U8 ICM-42688 | LGA-14 0.5 | hot-air only | \u22652.0 mm | Leadless; needs clean nozzle access on the analog island. |\n| U10 TP4056 | ESOP-8 1.27 + EP | reflow, iron-touchable leads | \u22651.5 mm | EP thermal vias \u2014 see \u00a77. |\n| Q5 FS8205A | TSSOP-8 0.65 | iron + flux | \u22651.0 mm | Carries B- current; keep leads reachable. |\n| U4 ESP32 module | 0.8 castellation + bottom pads | reflow-only | \u22651.5 mm + edge access | RF corner rule \u00a75. |\n| U13 LTC2954 | TSOT-23-8 0.65 | iron + flux | \u22651.0 mm | Bridges button/expander/P-FET. |\n| U9, LDO1, U11, D6 | SOT-23-5/6 0.95 | iron | \u22650.8 mm | Easy. |\n| U7 PCF8574 | SOP-16 1.27 | iron | \u22650.8 mm | Easiest large IC. |\n\n**Rule for the placer:** the six leadless/EP parts (U5, U6, U8, U10, U12, plus Q5) must not be adjacent to the tall parts \u2014 **USB-C shell (~3.2 mm), SW1 button (H1.5), C36 bulk (~1.9 mm), D1\u2013D4 SMA (7 mm long)**. Never place a leadless part in a pocket bounded on >1 side by these.\n\n## 4. Edge-accessible & serviceable parts (assign to specific edges)\nPortrait board \u2192 dedicate each edge to one function so wires/ports egress cleanly and the sphere shell can be cut for access:\n\n- **TOP edge (my\u22480), \"user/IO\" edge:** USB-C **USBC1** (mouth facing off-board, program+charge), ESD **D6** immediately behind it, CC resistors **R26/R27** local, status LEDs **D7/D8/D9** grouped and visible, power button **SW1** at the top-right so it shares the user edge but sits near its controller U13.\n- **RIGHT edge (mx\u224840):** the eight motor terminals **CN1\u2013CN8** (5017), wire-entry facing off-board, spread over the 55 mm height (ample room; ~3 mm pitch).\n- **BOTTOM edge (my\u224855), right half:** battery solder tabs **BT1 (BAT+) / BT2 (B-)** adjacent to the protection cluster so the ~10 A B-\u2192FET\u2192GND loop stays short. Add **+ / \u2212** polarity silk (reverse-battery is unprotected \u2014 a keyed XT30 is safer than bare tabs if the enclosure allows).\n- **LEFT edge (mx\u22480):** ESP32 **U.FL/RF corner** egress (\u00a75) + the FR-17 break-out header / test strip (\u00a76).\n\n**Serviceability rule:** none of USBC1, SW1, the battery tabs, the motor terminals, or the LEDs may be buried behind a taller neighbor or overhung by another footprint \u2014 each must present its opening/lens to the assigned edge.\n\n## 5. RF corner (U4 ESP32-C3-MINI-1U, U.FL)\n- The **-1U variant uses an external antenna via IPEX/U.FL \u2014 there is NO on-board PCB-antenna keepout to reserve**, which is a placement win. The real requirements are: (1) orient the module so its **U.FL connector faces the LEFT board edge** so the antenna pigtail can be seated and routed out of the sphere without crossing the board (a serviceability point \u2014 you must be able to clip the coax on after assembly), and (2) keep switching/motor noise away from the module's RF corner and the U.FL feed.\n- Put U4 in the **top-left quadrant**; the noisy domain (Q1\u2013Q4 FETs, D1\u2013D4 flyback, C36 bulk, VSYS pours) lives in the **bottom-right quadrant** \u2192 ~20\u201325 mm separation, and the **In1 GND plane** shields between F/B. That satisfies the \"keep motor/switching noise away from the RF corner\" fact with margin.\n- Do **not** place C36 bulk, the SMA flyback diodes, or the WS2812 data line under or beside the U.FL end. Keep the tall USB-C shell (which is near U4 for short D\u00b1) on the **opposite** end of the module from the U.FL corner.\n\n## 6. Test points & programming/recovery access (currently absent \u2014 M6/H3)\nThe schematic has **no test points and no break-out header** \u2014 a real bring-up/QA blocker for a sealed sphere. Recommend both, placed now so the placer reserves the copper:\n\n**(a) Loose 1.0 mm round SMD test pads (power/probe), TOP layer:**\n\n| TP | Net | Why | Suggested region (mx,my) |\n|---|---|---|---|\n| TP-GND1 | GND | scope ground, near logic | (6, 4) by USB |\n| TP-GND2 | GND | 2nd gnd for spring-probe, power side | (34, 50) at bulk caps |\n| TP-VSYS | VSYS | motor rail health | (30, 42) at C1/C2/C36 |\n| TP-3V3 | +3V3 | logic rail | (13, 14) by U4 pin 3 |\n| TP-BAT+ | BAT+ | cell voltage / charge | (28, 52) by U6/protection |\n\n**(b) FR-17 break-out / recovery header (H3), LEFT edge (mx\u22480, my\u224830\u201346):** a 1.27 mm castellated edge strip or 1.0 mm SMT pad field carrying **EN, IO9, +3V3, GND, USB_DP, USB_DM, I2C_SDA, I2C_SCL**. This resolves three things at once: (1) EN + IO9 give forced-download/recovery if native USB enumeration hangs (IO9 idles high as IMU_CS; pulling it low at boot enters download mode; EN resets); (2) it exposes the dangling **EXP_INT / WS_DOUT**; (3) it is the fixtureable QA interface for a sealed product. Placing it on the left edge keeps it clear of the RF U.FL egress vertically and off the high-current right side.\n\n## 7. Thermal & high-current DFA\n- **Tie the whole ~10 A loop into the bottom-right corner:** battery tabs \u2192 U11/Q5 protection \u2192 Q6 P-FET \u2192 VSYS bulk **C1/C2/C36** \u2192 motor FETs Q1\u2013Q4 / flyback D1\u2013D4 \u2192 motor terminals. Short loop lets the **In2 VSYS plane + top copper pour** carry the current; 1 oz alone is marginal for 10 A, so the placement must keep these pads plane-adjacent (this is the placement lever on a routing/DFM problem \u2014 flag to the router that In2 = VSYS island under this cluster).\n- **Bulk caps at the point of load:** C1/C2/C36 must sit **at the motor-FET drains / VSYS entry**, not scattered \u2014 they are the di/dt reservoir that keeps the 3V3 LDO from browning out (verdict caveat M2). Do not let the placer spread them to fill area.\n- **EP thermal-via parts (U10 TP4056, U6 MAX17048, U8 LGA pad, U5 COB pad, Q5):** each EP wants thermal vias to the GND plane. Assembly risk = solder wicking into open vias \u2192 voids/starved joints. Specify **via-in-pad plugged-and-capped, or vias tented/offset outside the pad**. Reserve the room now so the placer doesn't abut another part where the via field lands.\n\n## 8. Solderability \u2014 tombstoning & thermal balance\nDozens of 0603 decaps have one pad on a large plane (GND/VSYS/+3V3) and one on a small signal net \u2192 **thermal imbalance = tombstoning** during reflow. Placement/copper guidance to carry into fab: use **thermal-relief spokes** on every plane-connected 0603 pad (not solid flood), and keep the two pads of each 0603 thermally symmetric. Also keep decaps oriented with a **consistent rotation per zone** so pick-and-place, AOI pin-1/polarity checks, and rework are uniform.\n\n## 9. Recommended zoning map (hand this to the deterministic placer)\nQuadrant scheme, portrait, center-out:\n\n- **TOP-LEFT \u2014 Logic + Charge + User IO** (mx 0\u201320, my 0\u201327): U4 (RF/U.FL end \u2192 top-left outer corner, USB pins inboard), USBC1 + D6 + R26/R27 on the top edge, U10 TP4056 below USB, U6 fuel gauge near BAT+, D7/D8/D9 LEDs on top edge. D9 (CHG) next to the USB/charger for UX.\n- **CENTER \u2014 Analog island (GNDA)** (mx 12\u201328, my 18\u201338): **U12 nearest board center (20, 27.5), BOTTOM**, **U5 adjacent, BOTTOM**; **U8 IMU + U9 1V8 LDO on TOP** directly over/around them; all GNDA decaps local; **R33 0 \u03a9 star-tie on the island boundary** to main GND. This keeps the shared SPI (U4\u2194U8\u2194U5) short and the analog island compact.\n- **LEFT-LOWER \u2014 Expander** (mx 0\u201314, my 30\u201348): U7 PCF8574 + I2C pull-ups R14/R15 (short I2C to U4; PWR_INT/PWR_KILL/CHG_STAT run to the power domain).\n- **BOTTOM-RIGHT / RIGHT \u2014 Power + Protection + Motors** (mx 22\u201340, my 28\u201355): U11/Q5 protection + Q6 P-FET + U13 LTC2954 (near SW1 signal + Q6), Q1\u2013Q4 + D1\u2013D4 + gate networks R1\u2013R8, bulk C1/C2/C36, D5 OR-diode, WS2812 U2/U3 (top of this zone, facing out for dome light), motor terminals CN1\u2013CN8 on the right edge, battery tabs on the bottom edge.\n- **SW1 power button:** top-right edge (my 0\u20135, mx 26\u201336) \u2014 user-accessible on the IO edge, short PWR_BTN_N to U13.\n\nThis respects every hard constraint: U5/U12 BOTTOM + center, U12 closest to center, all four mounting-hole keepouts (corners) empty, USB/button/battery/motors/LEDs all edge-accessible, RF corner isolated top-left, and the 10 A loop compact bottom-right.\n\n## 10. Mounting-hole & edge keepout (hard geometry for the placer)\n- Four M2 holes at (3.5,3.5)/(36.5,3.5)/(3.5,51.5)/(36.5,51.5), **keep-clear r = 2.6 mm** \u2192 no copper/part/silk within those circles (each blob spans ~mx 0.9\u20136.1 / my 0.9\u20136.1 at its corner). The **four corners are unavailable** \u2014 do not let the placer put decaps or the RF end pad-field there.\n- Reserve a **~1.0 mm copper-to-edge band** on all four edges except where a connector footprint is intentionally edge-flush (USB-C mouth, 5017 wire terminals). U4 castellations should be **inset**, not on the raw edge, unless castellated edge-plating is intended.\n\n## 11. DFA risk register\n- **HIGH \u2014 bottom-side COB (U5) survivability:** delicate lens on B.Cu through two reflow passes; enforce reflow-only, \u22652 mm halo, AOI after pass 2, mechanical aperture coordination. (Constraint-driven, unavoidable \u2014 manage it.)\n- **HIGH \u2014 leadless-part crowding:** U6 TDFN + U8 LGA are hot-air-only; if the placer packs them next to USB-C/SMA/C36, rework becomes impossible. Enforce the \u00a73 halos.\n- **MED \u2014 10 A loop on 1 oz:** placement must keep battery\u2192protection\u2192P-FET\u2192bulk\u2192FET\u2192motor in one tight corner so plane+pour carry it; else voltage drop/heating. Also the **USB\u2192battery body-diode back-charge** (verdict M3) and **missing 220 \u00b5F reservoir already added as C36** (verify it's at the FET cluster, M2).\n- **MED \u2014 tombstoning:** many plane-connected 0603s; require thermal-relief spokes + symmetric copper.\n- **MED \u2014 no test/programming access:** add \u00a76 pads + FR-17 header now (reserve copper), or the sealed sphere is un-bring-up-able.\n- **LOW \u2014 reverse battery:** bare solder tabs; add polarity silk / prefer keyed XT30.\n- **LOW \u2014 U.FL pigtail access:** orient U4 so the connector faces the left edge for post-assembly antenna attach.\n\n**Bottom line for the placer:** treat B.Cu as U5/U12-only, enforce the six leadless-part halos, dedicate edges (USB/LEDs/button = top, motors = right, battery = bottom, RF+header = left), pin the analog island to center with U12 on the exact center, pack the 10 A domain into the bottom-right corner with bulk caps at the FET drains, and keep all four corners clear for the M2 keepouts. Add the \u00a76 test pads + FR-17 header before locking placement."
+ }
+}
