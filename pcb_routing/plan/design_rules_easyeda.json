@@ -1,0 +1,56 @@
+{
+  "config_name": "LightDome-4L-JLC",
+  "date": "2026-07-02",
+  "replaces": "JLCPCB Capability(Two Layers Board) — the WRONG active ruleset on the live board (board_state_pre_routing.json .ruleConfig.name)",
+  "target": "LIVE 40x55 EasyEDA Pro project (pcb_routing/baseline/*), 4-layer JLC04161H-7628: F 1oz / In1 0.5oz GND / In2 0.5oz VSYS / B 1oz, 1.6 mm",
+  "global_rules": {
+    "clearance_mm": 0.15,
+    "min_track_mm": 0.15,
+    "via_drill_mm": 0.3,
+    "via_dia_mm": 0.45,
+    "hole_to_hole_mm": 0.25,
+    "copper_to_outline_mm": 0.3,
+    "pour_clearance_mm": 0.25
+  },
+  "net_classes": [
+    {"name": "GND_PLANE", "nets": ["GND"], "track_width_mm": 0.5, "min_width_mm": 0.4, "max_width_mm": 20, "clearance_mm": 0.15, "via_drill_mm": 0.3, "via_dia_mm": 0.45, "note": "R2-F11 RESOLVED: split from GNDA. min 0.4 DRC-enforces the ground plan's 'no In1 neck <0.4 mm' acceptance criterion."},
+    {"name": "GNDA_PLANE", "nets": ["GNDA"], "track_width_mm": 0.5, "min_width_mm": 0.3, "max_width_mm": 20, "clearance_mm": 0.15, "via_drill_mm": 0.3, "via_dia_mm": 0.45, "note": "R2-F11 RESOLVED: GNDA floor legitimately 0.3 (inter-ring/escape necks); the '>=0.4 mm neck around each lens void' target stays a manual mid-check (route_sequence mid_checks + docs/47 §6.6)."},
+    {"name": "POWER_HC", "nets": ["VSYS", "BAT+", "B-", "Q7_DRAIN"], "track_width_mm": 2.8, "min_width_mm": 0.4, "max_width_mm": 20, "clearance_mm": 0.2, "via_drill_mm": 0.4, "via_dia_mm": 0.6},
+    {"name": "POWER_MOTOR", "nets": ["M1", "M2", "M3", "M4"], "track_width_mm": 1.8, "min_width_mm": 0.8, "max_width_mm": 2.5, "clearance_mm": 0.2, "via_drill_mm": 0.4, "via_dia_mm": 0.6},
+    {"name": "POWER", "nets": ["VBUS", "+3V3", "DW_VDD"], "track_width_mm": 0.5, "min_width_mm": 0.3, "max_width_mm": 20, "clearance_mm": 0.15, "via_drill_mm": 0.3, "via_dia_mm": 0.45, "note": "R2-F10 RESOLVED: max raised 6->20 so the board-spanning B.Cu +3V3 pour does not false-fail EasyEDA 'max track width'. VBUS/DW_VDD are 0.5/0.3 mm traces well below the cap."},
+    {"name": "ANALOG_PWR", "nets": ["+1V8", "OF_VREG"], "track_width_mm": 0.3, "min_width_mm": 0.25, "max_width_mm": 3, "clearance_mm": 0.15, "via_drill_mm": 0.3, "via_dia_mm": 0.45, "note": "R2-F10 RESOLVED: max raised 1.0->3 so the tiny +1V8/OF_VREG local pours do not false-fail max-track-width."},
+    {"name": "USB_DIFF", "nets": ["USB_DP", "USB_DM"], "track_width_mm": 0.25, "min_width_mm": 0.15, "max_width_mm": 0.3, "clearance_mm": 0.15, "via_drill_mm": 0.3, "via_dia_mm": 0.45},
+    {"name": "GATE", "nets": ["Q1_G", "Q2_G", "Q3_G", "Q4_G", "P_GATE", "Q7_OCG", "Q7_ODG"], "track_width_mm": 0.25, "min_width_mm": 0.2, "max_width_mm": 0.4, "clearance_mm": 0.15, "via_drill_mm": 0.3, "via_dia_mm": 0.45},
+    {"name": "SIGNAL", "nets": ["CC1", "CC2", "CHG_PROG", "CHG_STAT", "CHG_TEMP", "EN", "EXP_INT", "FG_ALRT", "I2C_SCL", "I2C_SDA", "IMU_CS", "IMU_INT", "LDO_EN", "LED1_DIN", "LEDCHG_A", "LEDHB_A", "LEDPWR_A", "LED_CHG", "LED_HB", "OF_CS", "OF_INT", "PDT_T", "PWM1", "PWM2", "PWM3", "PWM4", "PWR_BTN_N", "PWR_INT", "PWR_KILL", "SPI_MISO", "SPI_MOSI", "SPI_SCLK", "TOF_INT", "TOF_XSHUT", "WS_D2", "WS_DIN", "WS_DOUT"], "track_width_mm": 0.2, "min_width_mm": 0.15, "max_width_mm": 0.5, "clearance_mm": 0.15, "via_drill_mm": 0.3, "via_dia_mm": 0.45}
+  ],
+  "diff_pairs": [
+    {"name": "USB", "pos": "USB_DP", "neg": "USB_DM", "width_mm": 0.25, "gap_mm": 0.15, "len_tol_mm": 0.15, "zdiff_ohm_est": 92.6, "note": "F-over-In1 7628 microstrip h=0.2104mm Er~4.3. FS 12Mbps @~14mm run is electrically short -> strict Z not mandatory; either trombone the D+ leg (natural mismatch 1.935mm) to meet 0.15mm len-tol or waive-and-document the len-tol DRC."}
+  ],
+  "cautions": [
+    "APPLY BEFORE ANY TRACK: this config replaces the wrong live ruleset 'JLCPCB Capability(Two Layers Board)'. Clone first: saveRuleConfiguration -> 'LightDome-4L-JLC'.",
+    "BOARD IDENTITY: apply to the LIVE 40x55 EasyEDA Pro project (pcb_routing/baseline). The task-header kicad/LightDome 55x35 file, /tmp/ld_model.json, docs/33, top-level docs/35 do NOT exist on disk (phantom-file trap).",
+    "GNDA isolation: GNDA<->GND and GNDA<->(+3V3,+1V8) pour clearance = 0.50 mm, set as the Plane/Copper Safe Spacing (pour-to-pour) override, NOT the net-class general clearance — otherwise GNDA-to-signal in the 1.503 mm inter-ring channel is over-constrained. Star tie = R33 (0R @ 11,21.76) ONLY; delete-R33 must fully isolate GNDA. (GNDA is its own class GNDA_PLANE after the R2-F11 split.)",
+    "hole_to_hole 0.25 mm covers the same-net power via farms (Q6.2/Q6.3/BT1/BT2 8x0.4, Q5 4-6x). Different-net TH clusters (USBC1 shield/mount + M2) must stay >=0.5 mm — verify.",
+    "Solder-mask expansion 0.0255 mm/side (JLC std); keep small — USBC1 D± (0.5 mm pitch) and ToF/PMW3901 (0.5 mm pitch) risk mask slivers/bridges (the exact node that threw 5 mask bridges on the prior 55x35 board). Draw the F.Cu zone keepout + mask keepout across the USB connector mouth as GEOMETRY (rules alone cannot).",
+    "Paste-mask expansion 0.0 (hand-solder prototype; windowpane-stencil note is assembly-only).",
+    "Thermal-relief policy is PER-PAD (EasyEDA applies plane connect-mode globally, so set overrides after class apply): TH/CN1-CN8/BT1-BT2 = thermal spokes 4x (fat >=1.0 mm on the 10.5A/4-5A tabs, or solid-connect into a local pour that itself gives the iron a thermal break); FET drain/source (Q1-Q4, Q5, Q6) + charger/LDO thermal pads + IC power pins = SOLID direct connect; signal/decap SMD = direct connect.",
+    "R2-F10 RESOLVED (Fable, 2026-07-02): +3V3 max raised 6->20 (POWER class) and ANALOG_PWR max raised 1.0->3, so the board-spanning B.Cu +3V3 pour and the tiny +1V8/OF_VREG local pours cannot false-fail EasyEDA's 'max track width' check. Class max widths >=20 mm on all pour-bearing classes (GND_PLANE/GNDA_PLANE/POWER_HC/POWER) are deliberate for exactly this reason.",
+    "R2-F11 RESOLVED (Fable, 2026-07-02): GND_PLANE split into GND_PLANE (net GND, min 0.4) and GNDA_PLANE (net GNDA, min 0.3). The 0.4 GND floor now DRC-enforces the ground plan's 'no In1 neck <0.4 mm' acceptance; GNDA keeps its legitimate 0.3 floor for the inter-ring/escape necks. The stronger '>=0.4 mm GNDA neck around each lens void' design target remains a manual mid-check (route_sequence mid_checks + docs/47 §6.6). Class count is now 9.",
+    "R2-F4 RESOLVED (Fable, 2026-07-02): THIS JSON is canonical. docs/47 §8 pre-flight checklist corrected to match — via 0.3 drill / 0.45 dia, hole2hole 0.25, copper-to-outline 0.30, and '9 net classes' (GND/GNDA split + POWER_MOTOR). The stackup §3.5 signal-via pad also corrected 0.5->0.45.",
+    "EXP_INT and WS_DOUT are single-pad by design (method=none) — kept in SIGNAL for completeness; whitelist them so 'unrouted net' does not gate the 0-DRC target.",
+    "Silk: silk-to-pad >=0.15 mm, no silk-over-pad, silk line >=0.15 mm, text height >=0.8 mm. Refdes plan is FROZEN (pcb_placement/redo/refdes_silk_plan.json); run silk-over-pad + silk-in-optical-ring checks after apply (rings must stay silk-free).",
+    "Board-edge: copper -> Board Outline = 0.30 mm (current 0.29972 is fine, keep).",
+    "USB diff fanout floor: min_track 0.15 lets the 0.5 mm-pitch interleaved D± fanout hit the 0.15/0.15 floor (SI rule R2). JLC absolute capability 0.09 / design floor 0.127 remain the hard limits; 0.15 is the yield-margin choice.",
+    "Verdict on this config: PASS as a manufacturability gate (61/61 nets classed across 9 classes, IPC-2221-justified at 1oz/0.5oz, JLC-4L DFM-relax floor). All three review findings against this file (R2-F4/F10/F11) are now RESOLVED. CONDITIONAL only on (a) the board being a 4-layer stack with In1(id15)/In2(id16) active — verified layerStatus=1, and (b) the per-pad SOLID overrides + USB-mouth zone keepout being applied (rules alone cannot draw those). No component move required; placement stays FROZEN."
+  ],
+  "apply_sequence_note": "RUN pcb_routing/apply_rules_LightDome-4L-JLC.js (standalone script) — it PROBES the real EasyEDA-build rule API (setter names are version-specific/undocumented; the names below are the conceptual sequence, resolved at runtime by the probe), applies if a setter exists, else prints the exact dialog values. Verified API root = window._EXTAPI_ROOT_; verified write pattern = eda.pcb_PrimitiveComponent.modify. netClasses/diffPairs are EMPTY on the live board; netRules has 61 rows all on 'default' (the wrong 2-layer set).",
+  "apply_sequence": [
+    "1. clone the ruleset -> 'LightDome-4L-JLC' (do NOT edit the 2-layer set in place)",
+    "2. set global defaults: Safe Spacing 0.15, Track min 0.15 / def 0.20 / max 20, Via 0.30/0.45, hole2Hole 0.25, Board-Outline 0.30, Mask 0.0255",
+    "3. for each of the 9 classes: create the class; assign all its nets; set {track,min,max,clearance,viaDrill,viaDia}",
+    "4. create the USB differential pair (USB_DP/USB_DM, width 0.25, gap 0.15, lenTol 0.15)",
+    "5. MANUAL (rules API cannot draw): Plane Safe Spacing override GNDA<->GND / GNDA<->3V3 / GNDA<->1V8 = 0.50 (pour-to-pour)",
+    "6. MANUAL: per-pad SOLID-connect overrides on FET/charger/IC power pads + USB connector-mouth F.Cu zone + mask keepout (geometry, not a rule)",
+    "7. save the ruleset -> re-run EasyEDA DRC as the 0-error gate"
+  ]
+}

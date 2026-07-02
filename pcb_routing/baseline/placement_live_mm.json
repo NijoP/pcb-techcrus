@@ -1,0 +1,866 @@
+{
+ "BT1": {
+  "device": "5017",
+  "footprint": "CONN-SMD_5017",
+  "layer": "TOP",
+  "rot": 0,
+  "x": 37.008,
+  "y": 24.511
+ },
+ "BT2": {
+  "device": "5017",
+  "footprint": "CONN-SMD_5017",
+  "layer": "TOP",
+  "rot": 0,
+  "x": 37.008,
+  "y": 27.991
+ },
+ "C1": {
+  "device": "CL10A226MQ8NRNC",
+  "footprint": "C0603",
+  "layer": "TOP",
+  "rot": 0,
+  "x": 23.495,
+  "y": 40.742
+ },
+ "C10": {
+  "device": "CC0603KRX7R9BB104",
+  "footprint": "C0603",
+  "layer": "TOP",
+  "rot": 90,
+  "x": 16.51,
+  "y": 40.259
+ },
+ "C11": {
+  "device": "CL10A105KB8NNNC",
+  "footprint": "C0603",
+  "layer": "TOP",
+  "rot": 180,
+  "x": 32.487,
+  "y": 20.244
+ },
+ "C12": {
+  "device": "CC0603KRX7R9BB104",
+  "footprint": "C0603",
+  "layer": "TOP",
+  "rot": 0,
+  "x": 37.516,
+  "y": 30.505
+ },
+ "C13": {
+  "device": "CC0603KRX7R9BB104",
+  "footprint": "C0603",
+  "layer": "BOTTOM",
+  "rot": 90,
+  "x": 5.512,
+  "y": 11.76
+ },
+ "C14": {
+  "device": "CL10A106MA8NRNC",
+  "footprint": "C0603",
+  "layer": "BOTTOM",
+  "rot": 90,
+  "x": 7.493,
+  "y": 11.76
+ },
+ "C15": {
+  "device": "CC0603KRX7R9BB104",
+  "footprint": "C0603",
+  "layer": "BOTTOM",
+  "rot": 270,
+  "x": 7.493,
+  "y": 14.757
+ },
+ "C16": {
+  "device": "CC0603KRX7R9BB104",
+  "footprint": "C0603",
+  "layer": "BOTTOM",
+  "rot": 270,
+  "x": 5.512,
+  "y": 17.755
+ },
+ "C17": {
+  "device": "CC0603KRX7R9BB104",
+  "footprint": "C0603",
+  "layer": "TOP",
+  "rot": 0,
+  "x": 22.504,
+  "y": 27.508
+ },
+ "C18": {
+  "device": "CL10A105KB8NNNC",
+  "footprint": "C0603",
+  "layer": "BOTTOM",
+  "rot": 0,
+  "x": 23.012,
+  "y": 34.239
+ },
+ "C19": {
+  "device": "CL10A105KB8NNNC",
+  "footprint": "C0603",
+  "layer": "BOTTOM",
+  "rot": 0,
+  "x": 21.996,
+  "y": 37.744
+ },
+ "C2": {
+  "device": "CL10A226MQ8NRNC",
+  "footprint": "C0603",
+  "layer": "TOP",
+  "rot": 0,
+  "x": 20.752,
+  "y": 40.742
+ },
+ "C20": {
+  "device": "CL10A105KB8NNNC",
+  "footprint": "C0603",
+  "layer": "BOTTOM",
+  "rot": 0,
+  "x": 17.374,
+  "y": 34.239
+ },
+ "C21": {
+  "device": "CC0603KRX7R9BB104",
+  "footprint": "C0603",
+  "layer": "BOTTOM",
+  "rot": 0,
+  "x": 18.999,
+  "y": 37.744
+ },
+ "C22": {
+  "device": "CC0603KRX7R9BB104",
+  "footprint": "C0603",
+  "layer": "TOP",
+  "rot": 0,
+  "x": 10.008,
+  "y": 24.994
+ },
+ "C23": {
+  "device": "CL10A475KO8NNNC",
+  "footprint": "C0603",
+  "layer": "TOP",
+  "rot": 0,
+  "x": 10.008,
+  "y": 26.746
+ },
+ "C24": {
+  "device": "CC0603KRX7R9BB104",
+  "footprint": "C0603",
+  "layer": "TOP",
+  "rot": 0,
+  "x": 10.008,
+  "y": 28.499
+ },
+ "C26": {
+  "device": "CL10A105KB8NNNC",
+  "footprint": "C0603",
+  "layer": "TOP",
+  "rot": 0,
+  "x": 36.5,
+  "y": 41.25
+ },
+ "C27": {
+  "device": "CL10A106MA8NRNC",
+  "footprint": "C0603",
+  "layer": "BOTTOM",
+  "rot": 270,
+  "x": 18.999,
+  "y": 8.992
+ },
+ "C28": {
+  "device": "CC0603KRX7R9BB104",
+  "footprint": "C0603",
+  "layer": "BOTTOM",
+  "rot": 270,
+  "x": 20.498,
+  "y": 8.992
+ },
+ "C29": {
+  "device": "CL10A106MA8NRNC",
+  "footprint": "C0603",
+  "layer": "TOP",
+  "rot": 0,
+  "x": 37.465,
+  "y": 32.766
+ },
+ "C3": {
+  "device": "CC0603KRX7R9BB104",
+  "footprint": "C0603",
+  "layer": "TOP",
+  "rot": 0,
+  "x": 10.49,
+  "y": 43.739
+ },
+ "C30": {
+  "device": "CL10A105KB8NNNC",
+  "footprint": "C0603",
+  "layer": "BOTTOM",
+  "rot": 270,
+  "x": 21.996,
+  "y": 8.992
+ },
+ "C31": {
+  "device": "CC0603KRX7R9BB104",
+  "footprint": "C0603",
+  "layer": "TOP",
+  "rot": 90,
+  "x": 26.873,
+  "y": 34.011
+ },
+ "C32": {
+  "device": "CL10A105KB8NNNC",
+  "footprint": "C0603",
+  "layer": "TOP",
+  "rot": 90,
+  "x": 14.757,
+  "y": 40.259
+ },
+ "C33": {
+  "device": "CL10A106MA8NRNC",
+  "footprint": "C0603",
+  "layer": "BOTTOM",
+  "rot": 180,
+  "x": 24.257,
+  "y": 17.501
+ },
+ "C34": {
+  "device": "CL10A105KB8NNNC",
+  "footprint": "C0603",
+  "layer": "BOTTOM",
+  "rot": 180,
+  "x": 24.257,
+  "y": 15.748
+ },
+ "C35": {
+  "device": "CC0603KRX7R9BB104",
+  "footprint": "C0603",
+  "layer": "TOP",
+  "rot": 90,
+  "x": 18.263,
+  "y": 37.49
+ },
+ "C36": {
+  "device": "CA45-B-6.3V-220UF-M",
+  "footprint": "CAP-SMD_L3.5-W2.8-FD",
+  "layer": "TOP",
+  "rot": 0,
+  "x": 27.991,
+  "y": 40.742
+ },
+ "C37": {
+  "device": "CC0603KRX7R9BB104",
+  "footprint": "C0603",
+  "layer": "TOP",
+  "rot": 0,
+  "x": 36.5,
+  "y": 38.252
+ },
+ "C38": {
+  "device": "CL10A105KB8NNNC",
+  "footprint": "C0603",
+  "layer": "TOP",
+  "rot": 90,
+  "x": 26.797,
+  "y": 37.211
+ },
+ "C4": {
+  "device": "CC0603KRX7R9BB104",
+  "footprint": "C0603",
+  "layer": "TOP",
+  "rot": 0,
+  "x": 18.009,
+  "y": 43.739
+ },
+ "C5": {
+  "device": "CC0603KRX7R9BB104",
+  "footprint": "C0603",
+  "layer": "TOP",
+  "rot": 0,
+  "x": 25.502,
+  "y": 43.739
+ },
+ "C6": {
+  "device": "CC0603KRX7R9BB104",
+  "footprint": "C0603",
+  "layer": "TOP",
+  "rot": 0,
+  "x": 32.995,
+  "y": 43.739
+ },
+ "C7": {
+  "device": "CC0603KRX7R9BB104",
+  "footprint": "C0603",
+  "layer": "BOTTOM",
+  "rot": 0,
+  "x": 3.505,
+  "y": 32.512
+ },
+ "C8": {
+  "device": "CL10A106MA8NRNC",
+  "footprint": "C0603",
+  "layer": "BOTTOM",
+  "rot": 0,
+  "x": 9.5,
+  "y": 34.239
+ },
+ "C9": {
+  "device": "CC0603KRX7R9BB104",
+  "footprint": "C0603",
+  "layer": "TOP",
+  "rot": 90,
+  "x": 18.263,
+  "y": 40.259
+ },
+ "CN1": {
+  "device": "5017",
+  "footprint": "CONN-SMD_5017",
+  "layer": "TOP",
+  "rot": 90,
+  "x": 7.747,
+  "y": 52.756
+ },
+ "CN2": {
+  "device": "5017",
+  "footprint": "CONN-SMD_5017",
+  "layer": "TOP",
+  "rot": 90,
+  "x": 14.757,
+  "y": 52.756
+ },
+ "CN3": {
+  "device": "5017",
+  "footprint": "CONN-SMD_5017",
+  "layer": "TOP",
+  "rot": 90,
+  "x": 21.742,
+  "y": 52.756
+ },
+ "CN4": {
+  "device": "5017",
+  "footprint": "CONN-SMD_5017",
+  "layer": "TOP",
+  "rot": 90,
+  "x": 28.753,
+  "y": 52.756
+ },
+ "CN5": {
+  "device": "5017",
+  "footprint": "CONN-SMD_5017",
+  "layer": "TOP",
+  "rot": 90,
+  "x": 11.252,
+  "y": 52.756
+ },
+ "CN6": {
+  "device": "5017",
+  "footprint": "CONN-SMD_5017",
+  "layer": "TOP",
+  "rot": 90,
+  "x": 18.263,
+  "y": 52.756
+ },
+ "CN7": {
+  "device": "5017",
+  "footprint": "CONN-SMD_5017",
+  "layer": "TOP",
+  "rot": 90,
+  "x": 25.248,
+  "y": 52.756
+ },
+ "CN8": {
+  "device": "5017",
+  "footprint": "CONN-SMD_5017",
+  "layer": "TOP",
+  "rot": 90,
+  "x": 32.258,
+  "y": 52.756
+ },
+ "D1": {
+  "device": "SS54_C22452",
+  "footprint": "SMA_L4.4-W2.8-LS5.4-R-RD",
+  "layer": "TOP",
+  "rot": 180,
+  "x": 8.509,
+  "y": 46.507
+ },
+ "D2": {
+  "device": "SS54_C22452",
+  "footprint": "SMA_L4.4-W2.8-LS5.4-R-RD",
+  "layer": "TOP",
+  "rot": 180,
+  "x": 16.002,
+  "y": 46.507
+ },
+ "D3": {
+  "device": "SS54_C22452",
+  "footprint": "SMA_L4.4-W2.8-LS5.4-R-RD",
+  "layer": "TOP",
+  "rot": 180,
+  "x": 23.495,
+  "y": 46.507
+ },
+ "D4": {
+  "device": "SS54_C22452",
+  "footprint": "SMA_L4.4-W2.8-LS5.4-R-RD",
+  "layer": "TOP",
+  "rot": 180,
+  "x": 30.988,
+  "y": 46.507
+ },
+ "D5": {
+  "device": "SS14_C2480",
+  "footprint": "SMA_L4.2-W2.6-LS5.0-RD_1",
+  "layer": "TOP",
+  "rot": 270.0,
+  "x": 26.797,
+  "y": 24.765
+ },
+ "D6": {
+  "device": "USBLC6-2SC6",
+  "footprint": "SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BL",
+  "layer": "TOP",
+  "rot": 0,
+  "x": 19.99,
+  "y": 8.992
+ },
+ "D7": {
+  "device": "KT-0603W",
+  "footprint": "LED0603-R-RD_WHITE",
+  "layer": "TOP",
+  "rot": 0,
+  "x": 7.239,
+  "y": 2.489
+ },
+ "D8": {
+  "device": "KT-0603W",
+  "footprint": "LED0603-R-RD_WHITE",
+  "layer": "TOP",
+  "rot": 0,
+  "x": 10.262,
+  "y": 2.489
+ },
+ "D9": {
+  "device": "KT-0603W",
+  "footprint": "LED0603-R-RD_WHITE",
+  "layer": "TOP",
+  "rot": 0,
+  "x": 13.259,
+  "y": 2.489
+ },
+ "LDO1": {
+  "device": "ME6211C33M5G-N",
+  "footprint": "SOT-23-5_L3.0-W1.7-P0.95-LS2.8-BL",
+  "layer": "TOP",
+  "rot": 0,
+  "x": 20.498,
+  "y": 37.998
+ },
+ "Q1": {
+  "device": "AO3400A_C20917",
+  "footprint": "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR",
+  "layer": "TOP",
+  "rot": 0,
+  "x": 7.01,
+  "y": 43.739
+ },
+ "Q2": {
+  "device": "AO3400A_C20917",
+  "footprint": "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR",
+  "layer": "TOP",
+  "rot": 0,
+  "x": 14.503,
+  "y": 43.739
+ },
+ "Q3": {
+  "device": "AO3400A_C20917",
+  "footprint": "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR",
+  "layer": "TOP",
+  "rot": 0,
+  "x": 21.996,
+  "y": 43.739
+ },
+ "Q4": {
+  "device": "AO3400A_C20917",
+  "footprint": "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR",
+  "layer": "TOP",
+  "rot": 0,
+  "x": 29.489,
+  "y": 43.739
+ },
+ "Q5": {
+  "device": "FS8205A",
+  "footprint": "TSSOP-8_L4.4-W3.0-P0.65-LS6.4-BL-2",
+  "layer": "TOP",
+  "rot": 0,
+  "x": 33.782,
+  "y": 33.528
+ },
+ "Q6": {
+  "device": "AO3401A_C15127",
+  "footprint": "SOT-23_L2.9-W1.3-P1.90-LS2.4-BR",
+  "layer": "TOP",
+  "rot": 0,
+  "x": 32.995,
+  "y": 39.497
+ },
+ "R1": {
+  "device": "0603WAF470JT5E",
+  "footprint": "R0603",
+  "layer": "TOP",
+  "rot": 0,
+  "x": 29.489,
+  "y": 48.26
+ },
+ "R10": {
+  "device": "0603WAF1002T5E",
+  "footprint": "R0603",
+  "layer": "BOTTOM",
+  "rot": 90,
+  "x": 25.248,
+  "y": 28.753
+ },
+ "R11": {
+  "device": "0603WAF3300T5E",
+  "footprint": "R0603",
+  "layer": "TOP",
+  "rot": 270.0,
+  "x": 27.508,
+  "y": 5.004
+ },
+ "R12": {
+  "device": "0603WAF1002T5E",
+  "footprint": "R0603",
+  "layer": "BOTTOM",
+  "rot": 0,
+  "x": 5.512,
+  "y": 26.492
+ },
+ "R13": {
+  "device": "0603WAF1002T5E",
+  "footprint": "R0603",
+  "layer": "TOP",
+  "rot": 0,
+  "x": 37.846,
+  "y": 17.399
+ },
+ "R14": {
+  "device": "0603WAF4701T5E",
+  "footprint": "R0603",
+  "layer": "BOTTOM",
+  "rot": 270,
+  "x": 5.512,
+  "y": 14.757
+ },
+ "R15": {
+  "device": "0603WAF4701T5E",
+  "footprint": "R0603",
+  "layer": "BOTTOM",
+  "rot": 90,
+  "x": 14.249,
+  "y": 18.745
+ },
+ "R16": {
+  "device": "0603WAF1002T5E",
+  "footprint": "R0603",
+  "layer": "BOTTOM",
+  "rot": 270,
+  "x": 7.493,
+  "y": 17.755
+ },
+ "R17": {
+  "device": "0603WAF1002T5E",
+  "footprint": "R0603",
+  "layer": "BOTTOM",
+  "rot": 0,
+  "x": 3.251,
+  "y": 30.988
+ },
+ "R2": {
+  "device": "0603WAF1003T5E",
+  "footprint": "R0603",
+  "layer": "TOP",
+  "rot": 0,
+  "x": 32.512,
+  "y": 48.26
+ },
+ "R21": {
+  "device": "0603WAF1003T5E",
+  "footprint": "R0603",
+  "layer": "TOP",
+  "rot": 0,
+  "x": 36.5,
+  "y": 39.751
+ },
+ "R26": {
+  "device": "0603WAF5101T5E",
+  "footprint": "R0603",
+  "layer": "TOP",
+  "rot": 0,
+  "x": 19.253,
+  "y": 13.741
+ },
+ "R27": {
+  "device": "0603WAF5101T5E",
+  "footprint": "R0603",
+  "layer": "TOP",
+  "rot": 0,
+  "x": 19.253,
+  "y": 11.989
+ },
+ "R28": {
+  "device": "0603WAF2001T5E",
+  "footprint": "R0603",
+  "layer": "TOP",
+  "rot": 180,
+  "x": 30.505,
+  "y": 29.997
+ },
+ "R29": {
+  "device": "0603WAF1002T5E",
+  "footprint": "R0603",
+  "layer": "TOP",
+  "rot": 180,
+  "x": 27.991,
+  "y": 28.499
+ },
+ "R3": {
+  "device": "0603WAF470JT5E",
+  "footprint": "R0603",
+  "layer": "TOP",
+  "rot": 0,
+  "x": 7.01,
+  "y": 48.26
+ },
+ "R30": {
+  "device": "0603WAF1001T5E",
+  "footprint": "R0603",
+  "layer": "TOP",
+  "rot": 180,
+  "x": 29.337,
+  "y": 20.32
+ },
+ "R31": {
+  "device": "0603WAF1000T5E",
+  "footprint": "R0603",
+  "layer": "TOP",
+  "rot": 90,
+  "x": 27.0,
+  "y": 30.988
+ },
+ "R32": {
+  "device": "0603WAF1003T5E",
+  "footprint": "R0603",
+  "layer": "TOP",
+  "rot": 0,
+  "x": 23.495,
+  "y": 39.243
+ },
+ "R33": {
+  "device": "0603WAF0000T5E",
+  "footprint": "R0603",
+  "layer": "BOTTOM",
+  "rot": 90,
+  "x": 10.998,
+  "y": 21.006
+ },
+ "R34": {
+  "device": "0603WAF1003T5E",
+  "footprint": "R0603",
+  "layer": "BOTTOM",
+  "rot": 0,
+  "x": 27.254,
+  "y": 15.748
+ },
+ "R35": {
+  "device": "0603WAF1003T5E",
+  "footprint": "R0603",
+  "layer": "BOTTOM",
+  "rot": 0,
+  "x": 27.254,
+  "y": 17.501
+ },
+ "R36": {
+  "device": "0603WAF3301T5E",
+  "footprint": "R0603",
+  "layer": "TOP",
+  "rot": 270.0,
+  "x": 7.239,
+  "y": 4.75
+ },
+ "R37": {
+  "device": "0603WAF2201T5E_C4190",
+  "footprint": "R0603",
+  "layer": "TOP",
+  "rot": 270.0,
+  "x": 10.262,
+  "y": 4.75
+ },
+ "R38": {
+  "device": "0603WAF2201T5E_C4190",
+  "footprint": "R0603",
+  "layer": "TOP",
+  "rot": 270.0,
+  "x": 13.259,
+  "y": 4.75
+ },
+ "R4": {
+  "device": "0603WAF1003T5E",
+  "footprint": "R0603",
+  "layer": "TOP",
+  "rot": 0,
+  "x": 10.008,
+  "y": 48.26
+ },
+ "R5": {
+  "device": "0603WAF470JT5E",
+  "footprint": "R0603",
+  "layer": "TOP",
+  "rot": 0,
+  "x": 14.503,
+  "y": 48.26
+ },
+ "R6": {
+  "device": "0603WAF1003T5E",
+  "footprint": "R0603",
+  "layer": "TOP",
+  "rot": 0,
+  "x": 17.501,
+  "y": 48.26
+ },
+ "R7": {
+  "device": "0603WAF470JT5E",
+  "footprint": "R0603",
+  "layer": "TOP",
+  "rot": 0,
+  "x": 21.996,
+  "y": 48.26
+ },
+ "R8": {
+  "device": "0603WAF1003T5E",
+  "footprint": "R0603",
+  "layer": "TOP",
+  "rot": 0,
+  "x": 24.994,
+  "y": 48.26
+ },
+ "R9": {
+  "device": "0603WAF1002T5E",
+  "footprint": "R0603",
+  "layer": "BOTTOM",
+  "rot": 90,
+  "x": 25.248,
+  "y": 25.756
+ },
+ "SW1": {
+  "device": "TS-1187A-B-A-B",
+  "footprint": "SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL_H1.5",
+  "layer": "TOP",
+  "rot": 90,
+  "x": 4.496,
+  "y": 26.01
+ },
+ "U10": {
+  "device": "TP4056",
+  "footprint": "ESOP-8_L4.9-W3.9-P1.27-LS6.0-BL-EP",
+  "layer": "TOP",
+  "rot": 0,
+  "x": 32.004,
+  "y": 25.502
+ },
+ "U11": {
+  "device": "DW01A",
+  "footprint": "SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BR",
+  "layer": "TOP",
+  "rot": 0,
+  "x": 29.997,
+  "y": 32.995
+ },
+ "U12": {
+  "device": "VL53L3CXV0DH/1",
+  "footprint": "OPTO-SMD_12P_VL53L3CXV0DH",
+  "layer": "BOTTOM",
+  "rot": 0,
+  "x": 19.99,
+  "y": 27.508
+ },
+ "U13": {
+  "device": "LTC2954ITS8-2#TRMPBF",
+  "footprint": "TSOT-23-8_L2.9-W1.6-P0.65-LS2.8-BL",
+  "layer": "TOP",
+  "rot": 0,
+  "x": 29.489,
+  "y": 37.008
+ },
+ "U2": {
+  "device": "WS2812B",
+  "footprint": "LED-SMD_4P-L2.0-W1.8-TL",
+  "layer": "TOP",
+  "rot": 0,
+  "x": 27.0,
+  "y": 2.489
+ },
+ "U3": {
+  "device": "WS2812B",
+  "footprint": "LED-SMD_4P-L2.0-W1.8-TL",
+  "layer": "TOP",
+  "rot": 0,
+  "x": 29.997,
+  "y": 2.489
+ },
+ "U4": {
+  "device": "ESP32-C3-MINI-1U-N4",
+  "footprint": "WIFIM-SMD_61P-L13.2-W12.5-P0.80",
+  "layer": "TOP",
+  "rot": 0,
+  "x": 10.033,
+  "y": 14.986
+ },
+ "U5": {
+  "device": "PMW3901MB-TXQT",
+  "footprint": "COB-28_L6.0-W6.0-P0.65-TL-EP",
+  "layer": "BOTTOM",
+  "rot": 0,
+  "x": 13.487,
+  "y": 27.508
+ },
+ "U6": {
+  "device": "MAX17048G+T10",
+  "footprint": "TDFN-8_L2.0-W2.0-P0.50-BL-EP1.2",
+  "layer": "TOP",
+  "rot": 0,
+  "x": 36.754,
+  "y": 21.006
+ },
+ "U7": {
+  "device": "PCF8574T",
+  "footprint": "SOP-16_L10.3-W7.5-P1.27-LS10.4-BL",
+  "layer": "TOP",
+  "rot": 90,
+  "x": 27.991,
+  "y": 13.005
+ },
+ "U8": {
+  "device": "ICM-42688-P",
+  "footprint": "LGA-14_L3.0-W2.5-P0.50-TL",
+  "layer": "BOTTOM",
+  "rot": 0,
+  "x": 7.366,
+  "y": 31.369
+ },
+ "U9": {
+  "device": "ME6211C18M5G-N",
+  "footprint": "SOT-23-5_L3.0-W1.7-P0.95-LS2.8-BR",
+  "layer": "BOTTOM",
+  "rot": 0,
+  "x": 13.487,
+  "y": 34.493
+ },
+ "USBC1": {
+  "device": "TYPE-C-31-M-12",
+  "footprint": "USB-C_SMD-TYPE-C-31-M-12_1",
+  "layer": "TOP",
+  "rot": 180,
+  "x": 19.99,
+  "y": 3.505
+ }
+}
