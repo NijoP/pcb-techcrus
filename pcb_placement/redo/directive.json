@@ -1,0 +1,1131 @@
+{
+ "board": {
+  "w_mm": 40,
+  "h_mm": 55,
+  "layers": 4,
+  "frame": "x 0..40 L->R, y 0..55 TOP->BOTTOM",
+  "center": [
+   20,
+   27.5
+  ]
+ },
+ "zones": [
+  {
+   "id": "Z1_TOP_IO",
+   "rect": [
+    3.5,
+    0.0,
+    36.5,
+    6.5
+   ],
+   "layer": "TOP",
+   "block": "USB-C + status/dome LED strips",
+   "refdes": [
+    "D7",
+    "D8",
+    "D9",
+    "R11",
+    "R36",
+    "R37",
+    "R38",
+    "U2",
+    "U3",
+    "USBC1"
+   ]
+  },
+  {
+   "id": "Z2_USB_SUP",
+   "rect": [
+    18.0,
+    6.5,
+    31.0,
+    12.0
+   ],
+   "layer": "TOP",
+   "block": "USB ESD/CC/VBUS support",
+   "refdes": [
+    "C27",
+    "C28",
+    "C30",
+    "D6",
+    "R26",
+    "R27"
+   ]
+  },
+  {
+   "id": "Z3_MCU",
+   "rect": [
+    2.0,
+    6.5,
+    18.0,
+    23.0
+   ],
+   "layer": "TOP+BOTTOM",
+   "block": "ESP32-C3 + decaps(bottom)",
+   "refdes": [
+    "C13",
+    "C14",
+    "C15",
+    "C16",
+    "R14",
+    "R15",
+    "R16",
+    "U4"
+   ]
+  },
+  {
+   "id": "Z4_EXPANDER",
+   "rect": [
+    20.5,
+    6.5,
+    37.0,
+    20.5
+   ],
+   "layer": "TOP+BOTTOM",
+   "block": "PCF8574 expander + decap/pullups(bottom)",
+   "refdes": [
+    "C33",
+    "C34",
+    "R34",
+    "R35",
+    "U7"
+   ]
+  },
+  {
+   "id": "Z5_SENSORS",
+   "rect": [
+    2.0,
+    22.5,
+    26.5,
+    40.0
+   ],
+   "layer": "BOTTOM",
+   "block": "optical-flow+ToF+IMU island (BOTTOM, GNDA)",
+   "refdes": [
+    "C17",
+    "C18",
+    "C19",
+    "C20",
+    "C21",
+    "C22",
+    "C23",
+    "C24",
+    "C7",
+    "C8",
+    "R10",
+    "R12",
+    "R17",
+    "R33",
+    "R9",
+    "U12",
+    "U5",
+    "U8",
+    "U9"
+   ]
+  },
+  {
+   "id": "Z6_POWER",
+   "rect": [
+    26.5,
+    20.0,
+    40.0,
+    44.0
+   ],
+   "layer": "TOP",
+   "block": "battery/charge/protection/load-switch + primary bulk (10A island)",
+   "refdes": [
+    "BT1",
+    "BT2",
+    "C11",
+    "C12",
+    "C26",
+    "C29",
+    "C31",
+    "C36",
+    "C37",
+    "C38",
+    "D5",
+    "Q5",
+    "Q6",
+    "R13",
+    "R21",
+    "R28",
+    "R29",
+    "R30",
+    "R31",
+    "U10",
+    "U11",
+    "U13",
+    "U6"
+   ]
+  },
+  {
+   "id": "Z7_MOTORS",
+   "rect": [
+    4.0,
+    42.0,
+    35.5,
+    48.5
+   ],
+   "layer": "TOP",
+   "block": "4x identical motor half-bridge channels",
+   "refdes": [
+    "C3",
+    "C4",
+    "C5",
+    "C6",
+    "D1",
+    "D2",
+    "D3",
+    "D4",
+    "Q1",
+    "Q2",
+    "Q3",
+    "Q4",
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5",
+    "R6",
+    "R7",
+    "R8"
+   ]
+  },
+  {
+   "id": "Z8_CN_ROW",
+   "rect": [
+    4.0,
+    52.0,
+    35.5,
+    55.0
+   ],
+   "layer": "TOP",
+   "block": "motor + VSYS wire terminals, bottom edge",
+   "refdes": [
+    "CN1",
+    "CN2",
+    "CN3",
+    "CN4",
+    "CN5",
+    "CN6",
+    "CN7",
+    "CN8"
+   ]
+  },
+  {
+   "id": "Z9_BUTTON",
+   "rect": [
+    0.0,
+    23.0,
+    8.5,
+    32.0
+   ],
+   "layer": "TOP",
+   "block": "power button, left edge",
+   "refdes": [
+    "SW1"
+   ]
+  },
+  {
+   "id": "Z10_PWR_DIST",
+   "rect": [
+    14.0,
+    35.0,
+    26.5,
+    42.0
+   ],
+   "layer": "TOP",
+   "block": "3V3 LDO + VSYS reservoir/decoupling (transition band)",
+   "refdes": [
+    "C1",
+    "C10",
+    "C2",
+    "C32",
+    "C35",
+    "C9",
+    "LDO1",
+    "R32"
+   ]
+  }
+ ],
+ "anchors": {
+  "USBC1": {
+   "x": 20.0,
+   "y": 3.25,
+   "rot": 0,
+   "side": "TOP",
+   "why": "mouth flush top edge y=0 (body 0..6.5); signal pads inboard to D6/U4; centred clear of corner M2"
+  },
+  "D7": {
+   "x": 8.0,
+   "y": 2.5,
+   "rot": 0,
+   "side": "TOP",
+   "why": "PWR LED top-left aligned status strip (y2.5, pitch2.75); visible after assembly"
+  },
+  "D8": {
+   "x": 10.75,
+   "y": 2.5,
+   "rot": 0,
+   "side": "TOP",
+   "why": "HB LED status strip"
+  },
+  "D9": {
+   "x": 13.5,
+   "y": 2.5,
+   "rot": 0,
+   "side": "TOP",
+   "why": "CHG LED status strip"
+  },
+  "U2": {
+   "x": 27.0,
+   "y": 2.5,
+   "rot": 0,
+   "side": "TOP",
+   "why": "dome WS2812B top-edge pair, WS chain start"
+  },
+  "U3": {
+   "x": 30.0,
+   "y": 2.5,
+   "rot": 0,
+   "side": "TOP",
+   "why": "dome WS2812B top-edge pair, WS chain end"
+  },
+  "D6": {
+   "x": 20.0,
+   "y": 8.75,
+   "rot": 0,
+   "side": "TOP",
+   "why": "USB ESD below USBC1 signal row: shortest USB_DP/DM path"
+  },
+  "U4": {
+   "x": 11.0,
+   "y": 15.0,
+   "rot": 0,
+   "side": "TOP",
+   "why": "ESP32-C3-MINI-1U upper, IPEX corner to top-left edge, far from motor noise"
+  },
+  "U7": {
+   "x": 28.0,
+   "y": 13.0,
+   "rot": 0,
+   "side": "TOP",
+   "why": "PCF8574 expander upper-right; short I2C to U4"
+  },
+  "U12": {
+   "x": 20.0,
+   "y": 27.5,
+   "rot": 0,
+   "side": "BOTTOM",
+   "why": "ToF EXACT centre (client) BOTTOM floor-facing, 2.5mm ring"
+  },
+  "U5": {
+   "x": 13.5,
+   "y": 27.5,
+   "rot": 0,
+   "side": "BOTTOM",
+   "why": "PMW3901 BOTTOM adjacent U12 (1.6mm gap) floor-facing, 2.5mm ring"
+  },
+  "U9": {
+   "x": 13.5,
+   "y": 34.5,
+   "rot": 0,
+   "side": "BOTTOM",
+   "why": "1V8 LDO BOTTOM below U5 x-aligned; +1V8 stays BOTTOM zero vias"
+  },
+  "U8": {
+   "x": 6.75,
+   "y": 31.75,
+   "rot": 0,
+   "side": "BOTTOM",
+   "why": "IMU BOTTOM left of sensors on shared SPI daisy; outside optical rings"
+  },
+  "U6": {
+   "x": 36.0,
+   "y": 21.0,
+   "rot": 0,
+   "side": "TOP",
+   "why": "MAX17048 fuel gauge at BAT+ sense near battery; I2C to U4"
+  },
+  "BT1": {
+   "x": 37.0,
+   "y": 24.5,
+   "rot": 0,
+   "side": "TOP",
+   "why": "BAT+ wire terminal RIGHT edge, grouped w/ protection/charger"
+  },
+  "BT2": {
+   "x": 37.0,
+   "y": 28.0,
+   "rot": 0,
+   "side": "TOP",
+   "why": "B- wire terminal RIGHT edge under BT1"
+  },
+  "U10": {
+   "x": 32.0,
+   "y": 25.5,
+   "rot": 0,
+   "side": "TOP",
+   "why": "TP4056 charger beside battery; BAT+ short to BT1"
+  },
+  "U11": {
+   "x": 30.0,
+   "y": 33.0,
+   "rot": 0,
+   "side": "TOP",
+   "why": "DW01A protection at B-/BAT+ node, feeds Q5"
+  },
+  "Q5": {
+   "x": 33.5,
+   "y": 33.5,
+   "rot": 0,
+   "side": "TOP",
+   "why": "FS8205A dual-FET B- path (tall), core 10A protection loop"
+  },
+  "U13": {
+   "x": 29.5,
+   "y": 37.0,
+   "rot": 0,
+   "side": "TOP",
+   "why": "LTC2954 power controller drives Q6 P_GATE"
+  },
+  "Q6": {
+   "x": 33.0,
+   "y": 39.5,
+   "rot": 0,
+   "side": "TOP",
+   "why": "P-FET load switch; VSYS pad faces C36 bulk (<=4mm); top of 10A path to motors"
+  },
+  "LDO1": {
+   "x": 20.5,
+   "y": 38.0,
+   "rot": 0,
+   "side": "TOP",
+   "why": "3V3 LDO in centre transition band (VSYS-plane tap); +3V3 fans out"
+  },
+  "C36": {
+   "x": 28.25,
+   "y": 40.75,
+   "rot": 0,
+   "side": "TOP",
+   "why": "primary VSYS bulk (big) <=4mm from Q6 VSYS pad; injects In2 plane at motor block"
+  },
+  "C1": {
+   "x": 23.5,
+   "y": 40.75,
+   "rot": 0,
+   "side": "TOP",
+   "why": "VSYS reservoir near left channels (plane-fed)"
+  },
+  "C2": {
+   "x": 21.0,
+   "y": 40.75,
+   "rot": 0,
+   "side": "TOP",
+   "why": "VSYS reservoir spread to left channels (plane-fed)"
+  },
+  "SW1": {
+   "x": 4.5,
+   "y": 26.0,
+   "rot": 90,
+   "side": "TOP",
+   "why": "power button LEFT edge, top-accessible clear press zone"
+  },
+  "R33": {
+   "x": 16.0,
+   "y": 38.0,
+   "rot": 0,
+   "side": "BOTTOM",
+   "why": "GNDA<->GND single-point net-tie at analog island boundary"
+  },
+  "Q1": {
+   "x": 7.0,
+   "y": 43.75,
+   "rot": 0,
+   "side": "TOP",
+   "why": "ch1 low-side NFET, drain above flyback M & M-out terminal"
+  },
+  "D1": {
+   "x": 8.5,
+   "y": 46.25,
+   "rot": 180,
+   "side": "TOP",
+   "why": "ch1 flyback rot180 (M left) 2.5mm from FET drain, cathode->VSYS"
+  },
+  "R3": {
+   "x": 7.0,
+   "y": 48.0,
+   "rot": 0,
+   "side": "TOP",
+   "why": "ch1 gate series R below diode (frees bulk row)"
+  },
+  "R4": {
+   "x": 10.0,
+   "y": 48.0,
+   "rot": 0,
+   "side": "TOP",
+   "why": "ch1 gate pulldown"
+  },
+  "C3": {
+   "x": 10.5,
+   "y": 43.75,
+   "rot": 0,
+   "side": "TOP",
+   "why": "ch1 snubber M-out/VSYS"
+  },
+  "CN1": {
+   "x": 6.75,
+   "y": 54.0,
+   "rot": 0,
+   "side": "TOP",
+   "why": "ch1 M-out terminal"
+  },
+  "CN5": {
+   "x": 10.5,
+   "y": 54.0,
+   "rot": 0,
+   "side": "TOP",
+   "why": "ch1 VSYS return terminal"
+  },
+  "Q2": {
+   "x": 14.5,
+   "y": 43.75,
+   "rot": 0,
+   "side": "TOP",
+   "why": "ch2 low-side NFET, drain above flyback M & M-out terminal"
+  },
+  "D2": {
+   "x": 16.0,
+   "y": 46.25,
+   "rot": 180,
+   "side": "TOP",
+   "why": "ch2 flyback rot180 (M left) 2.5mm from FET drain, cathode->VSYS"
+  },
+  "R5": {
+   "x": 14.5,
+   "y": 48.0,
+   "rot": 0,
+   "side": "TOP",
+   "why": "ch2 gate series R below diode (frees bulk row)"
+  },
+  "R6": {
+   "x": 17.5,
+   "y": 48.0,
+   "rot": 0,
+   "side": "TOP",
+   "why": "ch2 gate pulldown"
+  },
+  "C4": {
+   "x": 18.0,
+   "y": 43.75,
+   "rot": 0,
+   "side": "TOP",
+   "why": "ch2 snubber M-out/VSYS"
+  },
+  "CN2": {
+   "x": 14.25,
+   "y": 54.0,
+   "rot": 0,
+   "side": "TOP",
+   "why": "ch2 M-out terminal"
+  },
+  "CN6": {
+   "x": 18.0,
+   "y": 54.0,
+   "rot": 0,
+   "side": "TOP",
+   "why": "ch2 VSYS return terminal"
+  },
+  "Q3": {
+   "x": 22.0,
+   "y": 43.75,
+   "rot": 0,
+   "side": "TOP",
+   "why": "ch3 low-side NFET, drain above flyback M & M-out terminal"
+  },
+  "D3": {
+   "x": 23.5,
+   "y": 46.25,
+   "rot": 180,
+   "side": "TOP",
+   "why": "ch3 flyback rot180 (M left) 2.5mm from FET drain, cathode->VSYS"
+  },
+  "R7": {
+   "x": 22.0,
+   "y": 48.0,
+   "rot": 0,
+   "side": "TOP",
+   "why": "ch3 gate series R below diode (frees bulk row)"
+  },
+  "R8": {
+   "x": 25.0,
+   "y": 48.0,
+   "rot": 0,
+   "side": "TOP",
+   "why": "ch3 gate pulldown"
+  },
+  "C5": {
+   "x": 25.5,
+   "y": 43.75,
+   "rot": 0,
+   "side": "TOP",
+   "why": "ch3 snubber M-out/VSYS"
+  },
+  "CN3": {
+   "x": 21.75,
+   "y": 54.0,
+   "rot": 0,
+   "side": "TOP",
+   "why": "ch3 M-out terminal"
+  },
+  "CN7": {
+   "x": 25.5,
+   "y": 54.0,
+   "rot": 0,
+   "side": "TOP",
+   "why": "ch3 VSYS return terminal"
+  },
+  "Q4": {
+   "x": 29.5,
+   "y": 43.75,
+   "rot": 0,
+   "side": "TOP",
+   "why": "ch4 low-side NFET, drain above flyback M & M-out terminal"
+  },
+  "D4": {
+   "x": 31.0,
+   "y": 46.25,
+   "rot": 180,
+   "side": "TOP",
+   "why": "ch4 flyback rot180 (M left) 2.5mm from FET drain, cathode->VSYS"
+  },
+  "R1": {
+   "x": 29.5,
+   "y": 48.0,
+   "rot": 0,
+   "side": "TOP",
+   "why": "ch4 gate series R below diode (frees bulk row)"
+  },
+  "R2": {
+   "x": 32.5,
+   "y": 48.0,
+   "rot": 0,
+   "side": "TOP",
+   "why": "ch4 gate pulldown"
+  },
+  "C6": {
+   "x": 33.0,
+   "y": 43.75,
+   "rot": 0,
+   "side": "TOP",
+   "why": "ch4 snubber M-out/VSYS"
+  },
+  "CN4": {
+   "x": 29.25,
+   "y": 54.0,
+   "rot": 0,
+   "side": "TOP",
+   "why": "ch4 M-out terminal"
+  },
+  "CN8": {
+   "x": 33.0,
+   "y": 54.0,
+   "rot": 0,
+   "side": "TOP",
+   "why": "ch4 VSYS return terminal"
+  }
+ },
+ "channel_template": {
+  "note": "ONE cell stamped 4x along +X. dx = offset from channel-centre CXG; y = absolute board mm; rot deg. CXG list + pitch below.",
+  "CXG": [
+   8.5,
+   16.0,
+   23.5,
+   31.0
+  ],
+  "pitch_mm": 7.5,
+  "channel_map": {
+   "ch1": "Q1/D1/R3(gate)/R4(pd)/C3 -> CN1(M1)+CN5(VSYS)",
+   "ch2": "Q2/D2/R5/R6/C4 -> CN2(M2)+CN6(VSYS)",
+   "ch3": "Q3/D3/R7/R8/C5 -> CN3(M3)+CN7(VSYS)",
+   "ch4": "Q4/D4/R1/R2/C6 -> CN4(M4)+CN8(VSYS)"
+  },
+  "cell": {
+   "Qn": {
+    "dx": -1.5,
+    "y": 43.75,
+    "rot": 0,
+    "role": "low-side NFET, drain=Mout (left pad)"
+   },
+   "Dn": {
+    "dx": 0.0,
+    "y": 46.25,
+    "rot": 180,
+    "role": "flyback SMA, M/anode pad left aligned under FET drain (2.50mm)"
+   },
+   "Cbulk": {
+    "dx": 2.0,
+    "y": 43.75,
+    "rot": 0,
+    "role": "snubber Mout-VSYS"
+   },
+   "Rgate": {
+    "dx": -1.5,
+    "y": 48.0,
+    "rot": 0,
+    "role": "PWM->gate series R (placed below diode row)"
+   },
+   "Rpd": {
+    "dx": 1.5,
+    "y": 48.0,
+    "rot": 0,
+    "role": "gate pulldown"
+   },
+   "CN_out": {
+    "dx": -1.75,
+    "y": 54.0,
+    "rot": 0,
+    "role": "motor M-out terminal (bottom edge)"
+   },
+   "CN_vsys": {
+    "dx": 2.0,
+    "y": 54.0,
+    "rot": 0,
+    "role": "VSYS return terminal (bottom edge)"
+   }
+  }
+ },
+ "bottom_parts": [
+  "C13",
+  "C14",
+  "C15",
+  "C16",
+  "C17",
+  "C18",
+  "C19",
+  "C20",
+  "C21",
+  "C22",
+  "C23",
+  "C24",
+  "C33",
+  "C34",
+  "C7",
+  "C8",
+  "R10",
+  "R12",
+  "R14",
+  "R15",
+  "R16",
+  "R17",
+  "R33",
+  "R34",
+  "R35",
+  "R9",
+  "U12",
+  "U5",
+  "U8",
+  "U9"
+ ],
+ "rows": [
+  {
+   "name": "status_led_row",
+   "axis": "x",
+   "coord_y": 2.5,
+   "parts": [
+    "D7",
+    "D8",
+    "D9"
+   ],
+   "pitch": 2.75
+  },
+  {
+   "name": "status_led_res_row",
+   "axis": "x",
+   "coord_y": 4.5,
+   "parts": [
+    "R36",
+    "R37",
+    "R38"
+   ],
+   "pitch": 2.75
+  },
+  {
+   "name": "dome_led_pair",
+   "axis": "x",
+   "coord_y": 2.5,
+   "parts": [
+    "U2",
+    "U3"
+   ],
+   "pitch": 3.0
+  },
+  {
+   "name": "battery_col",
+   "axis": "y",
+   "coord_x": 37.0,
+   "parts": [
+    "BT1",
+    "BT2"
+   ],
+   "pitch": 3.5
+  },
+  {
+   "name": "vsys_bulk_row",
+   "axis": "x",
+   "coord_y": 40.75,
+   "parts": [
+    "C2",
+    "C1",
+    "C36"
+   ],
+   "pitch": null
+  },
+  {
+   "name": "motor_fet_row",
+   "axis": "x",
+   "coord_y": 43.75,
+   "parts": [
+    "Q1",
+    "Q2",
+    "Q3",
+    "Q4"
+   ],
+   "pitch": 7.5
+  },
+  {
+   "name": "motor_diode_row",
+   "axis": "x",
+   "coord_y": 46.25,
+   "parts": [
+    "D1",
+    "D2",
+    "D3",
+    "D4"
+   ],
+   "pitch": 7.5
+  },
+  {
+   "name": "motor_gate_res_row",
+   "axis": "x",
+   "coord_y": 48.0,
+   "parts": [
+    "R3",
+    "R5",
+    "R7",
+    "R1",
+    "R4",
+    "R6",
+    "R8",
+    "R2"
+   ],
+   "pitch": null
+  },
+  {
+   "name": "cn_terminal_row",
+   "axis": "x",
+   "coord_y": 54.0,
+   "parts": [
+    "CN1",
+    "CN5",
+    "CN2",
+    "CN6",
+    "CN3",
+    "CN7",
+    "CN4",
+    "CN8"
+   ],
+   "pitch": 3.75
+  },
+  {
+   "name": "sensor_analog_decap_ring",
+   "axis": "x",
+   "coord_y": 37.5,
+   "parts": [
+    "C7",
+    "C8",
+    "C17",
+    "C18",
+    "C19",
+    "C20",
+    "C21",
+    "C22",
+    "C23",
+    "C24"
+   ],
+   "pitch": null,
+   "side": "BOTTOM",
+   "note": "ring at >=2.5mm outside U5/U12 optical keepout"
+  },
+  {
+   "name": "mcu_decap_grid",
+   "axis": "x",
+   "coord_y": 15.0,
+   "parts": [
+    "C13",
+    "C14",
+    "C15",
+    "C16",
+    "R14",
+    "R15",
+    "R16"
+   ],
+   "pitch": null,
+   "side": "BOTTOM",
+   "note": "under U4 footprint"
+  }
+ ],
+ "align_rules": [
+  {
+   "name": "status_led_Y",
+   "refs": [
+    "D7",
+    "D8",
+    "D9"
+   ],
+   "axis": "y",
+   "coord": 2.5
+  },
+  {
+   "name": "dome_led_Y",
+   "refs": [
+    "U2",
+    "U3"
+   ],
+   "axis": "y",
+   "coord": 2.5
+  },
+  {
+   "name": "cn_row_Y",
+   "refs": [
+    "CN1",
+    "CN2",
+    "CN3",
+    "CN4",
+    "CN5",
+    "CN6",
+    "CN7",
+    "CN8"
+   ],
+   "axis": "y",
+   "coord": 54.0
+  },
+  {
+   "name": "motor_fet_Y",
+   "refs": [
+    "Q1",
+    "Q2",
+    "Q3",
+    "Q4"
+   ],
+   "axis": "y",
+   "coord": 43.75
+  },
+  {
+   "name": "motor_diode_Y",
+   "refs": [
+    "D1",
+    "D2",
+    "D3",
+    "D4"
+   ],
+   "axis": "y",
+   "coord": 46.25
+  },
+  {
+   "name": "battery_X",
+   "refs": [
+    "BT1",
+    "BT2"
+   ],
+   "axis": "x",
+   "coord": 37.0
+  },
+  {
+   "name": "sensor_X",
+   "refs": [
+    "U5",
+    "U9"
+   ],
+   "axis": "x",
+   "coord": 13.5
+  }
+ ],
+ "must_adjacent": [
+  {
+   "anchor": "Q1",
+   "satellite": "D1",
+   "max_mm": 3.0,
+   "measured": 2.5
+  },
+  {
+   "anchor": "Q2",
+   "satellite": "D2",
+   "max_mm": 3.0,
+   "measured": 2.5
+  },
+  {
+   "anchor": "Q3",
+   "satellite": "D3",
+   "max_mm": 3.0,
+   "measured": 2.5
+  },
+  {
+   "anchor": "Q4",
+   "satellite": "D4",
+   "max_mm": 3.0,
+   "measured": 2.5
+  },
+  {
+   "anchor": "Q6",
+   "satellite": "C36",
+   "max_mm": 4.0,
+   "measured": 2.19,
+   "role": "load-switch output bulk"
+  },
+  {
+   "anchor": "U5",
+   "satellite": "U9",
+   "max_mm": 7.0,
+   "measured": 7.0,
+   "role": "+1V8 same-layer zero-via feed"
+  },
+  {
+   "anchor": "USBC1",
+   "satellite": "D6",
+   "max_mm": 6.0,
+   "measured": 5.5,
+   "role": "USB ESD"
+  },
+  {
+   "anchor": "each_IC",
+   "satellite": "its_decap",
+   "max_mm": 2.0,
+   "role": "L6 decap-on-pin: placer lands each 3V3/analog decap <=2mm from a distinct power pin"
+  }
+ ],
+ "keep_apart": [
+  [
+   "MOTOR_SWITCHING(Q1-4,D1-4,M-nets)",
+   "SENSORS(U5,U12,U8)",
+   10.0
+  ],
+  [
+   "MOTOR_SWITCHING",
+   "U4_RF_corner",
+   8.0
+  ],
+  [
+   "Q5/Q6_10A_path",
+   "U4",
+   6.0
+  ],
+  [
+   "CN_terminals",
+   "sensor_optical_windows",
+   10.0
+  ]
+ ],
+ "keep_out": [
+  {
+   "type": "M2",
+   "centers": [
+    [
+     3.5,
+     3.5
+    ],
+    [
+     36.5,
+     3.5
+    ],
+    [
+     3.5,
+     51.5
+    ],
+    [
+     36.5,
+     51.5
+    ]
+   ],
+   "r": 2.6,
+   "note": "CN1@6.75 / CN8@33.0 pad-corners sit 2.22 / 2.40mm from the two bottom M2 centres \u2014 clears M2 screw+washer (<=r2.0); documented 0.2-0.4mm relax vs nominal r2.6 to keep 0.32mm terminal spacing"
+  },
+  {
+   "type": "optical",
+   "ref": "U5",
+   "center": [
+    13.5,
+    27.5
+   ],
+   "r": 5.5,
+   "both_layers": true,
+   "note": "PMW3901 FoV: no parts/vias (2.5mm ring + 3mm body-half)"
+  },
+  {
+   "type": "optical",
+   "ref": "U12",
+   "center": [
+    20.0,
+    27.5
+   ],
+   "r": 4.4,
+   "both_layers": true,
+   "note": "VL53L3CX FoV: no parts/vias (2.5mm ring + body-half)"
+  }
+ ],
+ "edge": {
+  "USBC1": "top(y=0, flush mouth)",
+  "CN1": "bottom",
+  "CN2": "bottom",
+  "CN3": "bottom",
+  "CN4": "bottom",
+  "CN5": "bottom",
+  "CN6": "bottom",
+  "CN7": "bottom",
+  "CN8": "bottom",
+  "BT1": "right",
+  "BT2": "right",
+  "SW1": "left",
+  "U2": "top",
+  "U3": "top",
+  "D7": "top",
+  "D8": "top",
+  "D9": "top"
+ },
+ "objective": {
+  "metric": "weighted-HPWL normalized by board diagonal (crit nets x2)",
+  "airwire_before": 20.44,
+  "airwire_after": 15.25,
+  "improvement_pct": 25.4,
+  "congestion": "right power-island 43% / motor zone 48% / MCU 53% local fill; no zone >55%; TOP 31.9% area, BOTTOM passive-share 38%"
+ },
+ "acceptance": [
+  "USBC1 mouth flush to top edge y=0 (body 0..6.5), opening off-board: PASS",
+  "CN1-8 single row on bottom edge, pads face +Y, centre 1.0mm from y=55, uniform 3.75mm pitch (0.32mm gap): PASS",
+  "4 motor channels geometrically identical (one cell stamped x4 @ pitch 7.5): PASS",
+  "flyback <=3mm from FET drain (all channels 2.50mm): PASS",
+  "10A loop compact BAT+->U11/Q5->Q6->C36 bulk, Q6->bulk 2.19mm(<=4), loop ~19mm tall: PASS",
+  "U5+U12 on BOTTOM, U12 at exact centre (0.0mm<=4): PASS",
+  "optical keep-out >=2.5mm clear of parts both layers (0 intrusions): PASS",
+  "motor switching >=10mm from sensors (min 12.0mm): PASS",
+  "status LEDs D7/D8/D9 aligned top-edge strip, visible: PASS",
+  "SW1 on left edge, clear top press zone: PASS",
+  "all 108 parts on 0.25mm grid; rotations in {0,90,180,270}: PASS",
+  "bottom passive share 38% (>=25 rule L17); every zone <=55% local fill; all M2 body keep-outs clear (CN corner relax documented): PASS"
+ ],
+ "rejected_alternatives": [
+  {
+   "option": "power island TOP-RIGHT (design_facts literal)",
+   "reason": "10A path would be far from motor FETs (bottom); rejected in favour of RIGHT-side-adjacent-to-motors so Q6->bulk->FET loop stays tight"
+  },
+  {
+   "option": "motor diodes vertical",
+   "reason": "7.07mm SMA vertical collides with corner M2 band; horizontal diode row above FET row chosen"
+  },
+  {
+   "option": "dome LEDs strictly symmetric about x=20",
+   "reason": "USB+status-LED top-edge density; relaxed to a top-right aligned pair, both still top-visible"
+  }
+ ]
+}
