@@ -10,3 +10,8 @@ __pycache__/
 # large source media (kept local; transcripts in detials/*.md capture the content)
 detials/*.wav
 detials/*.m4a
+
+# junk / large binaries / editor local-history (nested git)
+*.mp3
+*.zip
+**/.history/

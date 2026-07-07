@@ -1,0 +1,1916 @@
+{
+ "nets": {
+  "+1V8": [
+   "C20.1",
+   "C21.1",
+   "U5.2",
+   "U9.5"
+  ],
+  "+3V3": [
+   "C13.1",
+   "C14.1",
+   "C15.1",
+   "C17.1",
+   "C18.1",
+   "C19.1",
+   "C22.1",
+   "C33.1",
+   "C34.1",
+   "C35.1",
+   "C7.1",
+   "C8.1",
+   "LDO1.5",
+   "R10.2",
+   "R12.2",
+   "R13.2",
+   "R14.2",
+   "R15.2",
+   "R16.2",
+   "R17.2",
+   "R30.2",
+   "R34.2",
+   "R35.2",
+   "R36.1",
+   "R37.1",
+   "R9.2",
+   "U12.1",
+   "U12.11",
+   "U4.3",
+   "U5.3",
+   "U5.7",
+   "U7.16",
+   "U8.5",
+   "U8.8",
+   "U9.1",
+   "U9.3"
+  ],
+  "B-": [
+   "BT2.1",
+   "C31.2",
+   "Q5.2",
+   "Q5.3",
+   "U11.6"
+  ],
+  "BAT+": [
+   "BT1.1",
+   "C11.1",
+   "C12.1",
+   "C26.2",
+   "C29.1",
+   "C37.1",
+   "Q6.2",
+   "R21.2",
+   "R31.1",
+   "U10.5",
+   "U13.1",
+   "U6.2",
+   "U6.3"
+  ],
+  "CC1": [
+   "R26.1",
+   "USBC1.A5"
+  ],
+  "CC2": [
+   "R27.1",
+   "USBC1.B5"
+  ],
+  "CHG_PROG": [
+   "R28.1",
+   "U10.2"
+  ],
+  "CHG_STAT": [
+   "R30.1",
+   "U10.7",
+   "U7.6"
+  ],
+  "CHG_TEMP": [
+   "R29.1",
+   "U10.1"
+  ],
+  "DW_VDD": [
+   "C31.1",
+   "R31.2",
+   "U11.5"
+  ],
+  "EN": [
+   "C16.1",
+   "R16.1",
+   "U4.8"
+  ],
+  "EXP_INT": [
+   "U7.13"
+  ],
+  "FG_ALRT": [
+   "R13.1",
+   "U6.5",
+   "U7.7"
+  ],
+  "GND": [
+   "C1.2",
+   "C10.2",
+   "C11.2",
+   "C12.2",
+   "C13.2",
+   "C14.2",
+   "C15.2",
+   "C16.2",
+   "C2.2",
+   "C27.2",
+   "C28.2",
+   "C29.2",
+   "C30.2",
+   "C32.2",
+   "C33.2",
+   "C34.2",
+   "C35.2",
+   "C36.2",
+   "C37.2",
+   "C38.2",
+   "C9.2",
+   "D6.2",
+   "D7.2",
+   "LDO1.2",
+   "Q1.2",
+   "Q2.2",
+   "Q3.2",
+   "Q4.2",
+   "Q5.6",
+   "Q5.7",
+   "R2.2",
+   "R26.2",
+   "R27.2",
+   "R28.2",
+   "R29.2",
+   "R33.2",
+   "R4.2",
+   "R6.2",
+   "R8.2",
+   "SW1.2",
+   "U10.3",
+   "U10.9",
+   "U11.2",
+   "U13.4",
+   "U2.3",
+   "U3.3",
+   "U4.1",
+   "U4.11",
+   "U4.14",
+   "U4.2",
+   "U4.36",
+   "U4.37",
+   "U4.38",
+   "U4.39",
+   "U4.40",
+   "U4.41",
+   "U4.42",
+   "U4.43",
+   "U4.44",
+   "U4.45",
+   "U4.46",
+   "U4.47",
+   "U4.48",
+   "U4.49",
+   "U4.50",
+   "U4.51",
+   "U4.52",
+   "U4.53",
+   "U4.54",
+   "U4.55",
+   "U4.56",
+   "U4.57",
+   "U4.58",
+   "U4.59",
+   "U4.60",
+   "U4.61",
+   "U6.1",
+   "U6.4",
+   "U6.6",
+   "U6.9",
+   "U7.1",
+   "U7.2",
+   "U7.3",
+   "U7.8",
+   "USBC1.1",
+   "USBC1.2",
+   "USBC1.3",
+   "USBC1.4",
+   "USBC1.A1B12",
+   "USBC1.B1A12"
+  ],
+  "GNDA": [
+   "C17.2",
+   "C18.2",
+   "C19.2",
+   "C20.2",
+   "C21.2",
+   "C22.2",
+   "C23.2",
+   "C24.2",
+   "C7.2",
+   "C8.2",
+   "R33.1",
+   "U12.12",
+   "U12.2",
+   "U12.3",
+   "U12.4",
+   "U12.6",
+   "U5.1",
+   "U5.21",
+   "U5.29",
+   "U8.10",
+   "U8.11",
+   "U8.2",
+   "U8.3",
+   "U8.6",
+   "U8.7",
+   "U9.2"
+  ],
+  "I2C_SCL": [
+   "R15.1",
+   "U12.10",
+   "U4.22",
+   "U6.7",
+   "U7.14"
+  ],
+  "I2C_SDA": [
+   "R14.1",
+   "U12.9",
+   "U4.5",
+   "U6.8",
+   "U7.15"
+  ],
+  "IMU_CS": [
+   "R17.1",
+   "U4.23",
+   "U8.12"
+  ],
+  "IMU_INT": [
+   "U4.6",
+   "U8.4"
+  ],
+  "LDO_EN": [
+   "LDO1.3",
+   "R32.1"
+  ],
+  "LED1_DIN": [
+   "R11.2",
+   "U2.4"
+  ],
+  "LEDCHG_A": [
+   "D9.1",
+   "R38.2"
+  ],
+  "LEDHB_A": [
+   "D8.1",
+   "R37.2"
+  ],
+  "LEDPWR_A": [
+   "D7.1",
+   "R36.2"
+  ],
+  "LED_CHG": [
+   "D9.2",
+   "U10.6"
+  ],
+  "LED_HB": [
+   "D8.2",
+   "U7.12"
+  ],
+  "M1": [
+   "C3.1",
+   "CN1.1",
+   "D1.1",
+   "Q1.3"
+  ],
+  "M2": [
+   "C4.1",
+   "CN2.1",
+   "D2.1",
+   "Q2.3"
+  ],
+  "M3": [
+   "C5.1",
+   "CN3.1",
+   "D3.1",
+   "Q3.3"
+  ],
+  "M4": [
+   "C6.1",
+   "CN4.1",
+   "D4.1",
+   "Q4.3"
+  ],
+  "OF_CS": [
+   "R12.1",
+   "U4.21",
+   "U5.19"
+  ],
+  "OF_INT": [
+   "U5.15",
+   "U7.11"
+  ],
+  "OF_VREG": [
+   "C23.1",
+   "C24.1",
+   "U5.4"
+  ],
+  "PDT_T": [
+   "C38.1",
+   "U13.7"
+  ],
+  "PWM1": [
+   "R3.1",
+   "U4.12"
+  ],
+  "PWM2": [
+   "R5.1",
+   "U4.13"
+  ],
+  "PWM3": [
+   "R7.1",
+   "U4.30"
+  ],
+  "PWM4": [
+   "R1.1",
+   "U4.31"
+  ],
+  "PWR_BTN_N": [
+   "SW1.1",
+   "U13.2"
+  ],
+  "PWR_INT": [
+   "R34.1",
+   "U13.5",
+   "U7.5"
+  ],
+  "PWR_KILL": [
+   "R35.1",
+   "U13.8",
+   "U7.4"
+  ],
+  "P_GATE": [
+   "C26.1",
+   "Q6.1",
+   "R21.1",
+   "U13.6"
+  ],
+  "Q1_G": [
+   "Q1.1",
+   "R3.2",
+   "R4.1"
+  ],
+  "Q2_G": [
+   "Q2.1",
+   "R5.2",
+   "R6.1"
+  ],
+  "Q3_G": [
+   "Q3.1",
+   "R7.2",
+   "R8.1"
+  ],
+  "Q4_G": [
+   "Q4.1",
+   "R1.2",
+   "R2.1"
+  ],
+  "Q7_DRAIN": [
+   "Q5.1",
+   "Q5.8"
+  ],
+  "Q7_OCG": [
+   "Q5.5",
+   "U11.3"
+  ],
+  "Q7_ODG": [
+   "Q5.4",
+   "U11.1"
+  ],
+  "SPI_MISO": [
+   "U4.19",
+   "U5.18",
+   "U8.1"
+  ],
+  "SPI_MOSI": [
+   "U4.20",
+   "U5.16",
+   "U8.14"
+  ],
+  "SPI_SCLK": [
+   "U4.18",
+   "U5.17",
+   "U8.13"
+  ],
+  "TOF_INT": [
+   "R10.1",
+   "U12.7",
+   "U7.10"
+  ],
+  "TOF_XSHUT": [
+   "R9.1",
+   "U12.5",
+   "U7.9"
+  ],
+  "USB_DM": [
+   "D6.3",
+   "D6.4",
+   "U4.26",
+   "USBC1.A7",
+   "USBC1.B7"
+  ],
+  "USB_DP": [
+   "D6.1",
+   "D6.6",
+   "U4.27",
+   "USBC1.A6",
+   "USBC1.B6"
+  ],
+  "VBUS": [
+   "C27.1",
+   "C28.1",
+   "C30.1",
+   "D5.2",
+   "D6.5",
+   "R38.1",
+   "U10.4",
+   "U10.8",
+   "USBC1.A4B9",
+   "USBC1.B4A9"
+  ],
+  "VSYS": [
+   "C1.1",
+   "C10.1",
+   "C2.1",
+   "C3.2",
+   "C32.1",
+   "C36.1",
+   "C4.2",
+   "C5.2",
+   "C6.2",
+   "C9.1",
+   "CN5.1",
+   "CN6.1",
+   "CN7.1",
+   "CN8.1",
+   "D1.2",
+   "D2.2",
+   "D3.2",
+   "D4.2",
+   "D5.1",
+   "LDO1.1",
+   "Q6.3",
+   "R32.2",
+   "U2.1",
+   "U3.1"
+  ],
+  "WS_D2": [
+   "U2.2",
+   "U3.4"
+  ],
+  "WS_DIN": [
+   "R11.1",
+   "U4.16"
+  ],
+  "WS_DOUT": [
+   "U3.2"
+  ]
+ },
+ "components": {
+  "USBC1": {
+   "dev": "type-c-31-m-12",
+   "val": "",
+   "lcsc": "C165948",
+   "mfrId": "TYPE-C-31-M-12",
+   "fp": "usb-c_smd-type-c-31-m-12_1",
+   "npins": 16,
+   "intended": "J1",
+   "role": "USB-C receptacle (16P)",
+   "func": "USB / Charge input"
+  },
+  "D6": {
+   "dev": "usblc6-2sc6",
+   "val": "",
+   "lcsc": "C323793",
+   "mfrId": "USBLC6-2SC6",
+   "fp": "sot-23-6_l2.9-w1.6-p0.95-ls2.8-bl",
+   "npins": 6,
+   "intended": "D5",
+   "role": "USB ESD TVS array",
+   "func": "USB / Protection"
+  },
+  "R26": {
+   "dev": "0603waf5101t5e",
+   "val": "5.1kohm",
+   "lcsc": "C23186",
+   "mfrId": "0603WAF5101T5E",
+   "fp": "r0603",
+   "npins": 2,
+   "intended": "R",
+   "role": "Resistor",
+   "func": "Passive"
+  },
+  "R27": {
+   "dev": "0603waf5101t5e",
+   "val": "5.1kohm",
+   "lcsc": "C23186",
+   "mfrId": "0603WAF5101T5E",
+   "fp": "r0603",
+   "npins": 2,
+   "intended": "R",
+   "role": "Resistor",
+   "func": "Passive"
+  },
+  "C27": {
+   "dev": "cl10a106ma8nrnc",
+   "val": "10uF",
+   "lcsc": "C96446",
+   "mfrId": "CL10A106MA8NRNC",
+   "fp": "c0603",
+   "npins": 2,
+   "intended": "C",
+   "role": "Capacitor",
+   "func": "Passive"
+  },
+  "C29": {
+   "dev": "cl10a106ma8nrnc",
+   "val": "10uF",
+   "lcsc": "C96446",
+   "mfrId": "CL10A106MA8NRNC",
+   "fp": "c0603",
+   "npins": 2,
+   "intended": "C",
+   "role": "Capacitor",
+   "func": "Passive"
+  },
+  "C33": {
+   "dev": "cl10a106ma8nrnc",
+   "val": "10uF",
+   "lcsc": "C96446",
+   "mfrId": "CL10A106MA8NRNC",
+   "fp": "c0603",
+   "npins": 2,
+   "intended": "C",
+   "role": "Capacitor",
+   "func": "Passive"
+  },
+  "C14": {
+   "dev": "cl10a106ma8nrnc",
+   "val": "10uF",
+   "lcsc": "C96446",
+   "mfrId": "CL10A106MA8NRNC",
+   "fp": "c0603",
+   "npins": 2,
+   "intended": "C",
+   "role": "Capacitor",
+   "func": "Passive"
+  },
+  "C8": {
+   "dev": "cl10a106ma8nrnc",
+   "val": "10uF",
+   "lcsc": "C96446",
+   "mfrId": "CL10A106MA8NRNC",
+   "fp": "c0603",
+   "npins": 2,
+   "intended": "C",
+   "role": "Capacitor",
+   "func": "Passive"
+  },
+  "C28": {
+   "dev": "cc0603krx7r9bb104",
+   "val": "100nF",
+   "lcsc": "C14663",
+   "mfrId": "CC0603KRX7R9BB104",
+   "fp": "c0603",
+   "npins": 2,
+   "intended": "C",
+   "role": "Capacitor",
+   "func": "Passive"
+  },
+  "C31": {
+   "dev": "cc0603krx7r9bb104",
+   "val": "100nF",
+   "lcsc": "C14663",
+   "mfrId": "CC0603KRX7R9BB104",
+   "fp": "c0603",
+   "npins": 2,
+   "intended": "C",
+   "role": "Capacitor",
+   "func": "Passive"
+  },
+  "C35": {
+   "dev": "cc0603krx7r9bb104",
+   "val": "100nF",
+   "lcsc": "C14663",
+   "mfrId": "CC0603KRX7R9BB104",
+   "fp": "c0603",
+   "npins": 2,
+   "intended": "C",
+   "role": "Capacitor",
+   "func": "Passive"
+  },
+  "C12": {
+   "dev": "cc0603krx7r9bb104",
+   "val": "100nF",
+   "lcsc": "C14663",
+   "mfrId": "CC0603KRX7R9BB104",
+   "fp": "c0603",
+   "npins": 2,
+   "intended": "C",
+   "role": "Capacitor",
+   "func": "Passive"
+  },
+  "C13": {
+   "dev": "cc0603krx7r9bb104",
+   "val": "100nF",
+   "lcsc": "C14663",
+   "mfrId": "CC0603KRX7R9BB104",
+   "fp": "c0603",
+   "npins": 2,
+   "intended": "C",
+   "role": "Capacitor",
+   "func": "Passive"
+  },
+  "C15": {
+   "dev": "cc0603krx7r9bb104",
+   "val": "100nF",
+   "lcsc": "C14663",
+   "mfrId": "CC0603KRX7R9BB104",
+   "fp": "c0603",
+   "npins": 2,
+   "intended": "C",
+   "role": "Capacitor",
+   "func": "Passive"
+  },
+  "C16": {
+   "dev": "cc0603krx7r9bb104",
+   "val": "100nF",
+   "lcsc": "C14663",
+   "mfrId": "CC0603KRX7R9BB104",
+   "fp": "c0603",
+   "npins": 2,
+   "intended": "C",
+   "role": "Capacitor",
+   "func": "Passive"
+  },
+  "C17": {
+   "dev": "cc0603krx7r9bb104",
+   "val": "100nF",
+   "lcsc": "C14663",
+   "mfrId": "CC0603KRX7R9BB104",
+   "fp": "c0603",
+   "npins": 2,
+   "intended": "C",
+   "role": "Capacitor",
+   "func": "Passive"
+  },
+  "C21": {
+   "dev": "cc0603krx7r9bb104",
+   "val": "100nF",
+   "lcsc": "C14663",
+   "mfrId": "CC0603KRX7R9BB104",
+   "fp": "c0603",
+   "npins": 2,
+   "intended": "C",
+   "role": "Capacitor",
+   "func": "Passive"
+  },
+  "C22": {
+   "dev": "cc0603krx7r9bb104",
+   "val": "100nF",
+   "lcsc": "C14663",
+   "mfrId": "CC0603KRX7R9BB104",
+   "fp": "c0603",
+   "npins": 2,
+   "intended": "C",
+   "role": "Capacitor",
+   "func": "Passive"
+  },
+  "C24": {
+   "dev": "cc0603krx7r9bb104",
+   "val": "100nF",
+   "lcsc": "C14663",
+   "mfrId": "CC0603KRX7R9BB104",
+   "fp": "c0603",
+   "npins": 2,
+   "intended": "C",
+   "role": "Capacitor",
+   "func": "Passive"
+  },
+  "C7": {
+   "dev": "cc0603krx7r9bb104",
+   "val": "100nF",
+   "lcsc": "C14663",
+   "mfrId": "CC0603KRX7R9BB104",
+   "fp": "c0603",
+   "npins": 2,
+   "intended": "C",
+   "role": "Capacitor",
+   "func": "Passive"
+  },
+  "C3": {
+   "dev": "cc0603krx7r9bb104",
+   "val": "100nF",
+   "lcsc": "C14663",
+   "mfrId": "CC0603KRX7R9BB104",
+   "fp": "c0603",
+   "npins": 2,
+   "intended": "C",
+   "role": "Capacitor",
+   "func": "Passive"
+  },
+  "C4": {
+   "dev": "cc0603krx7r9bb104",
+   "val": "100nF",
+   "lcsc": "C14663",
+   "mfrId": "CC0603KRX7R9BB104",
+   "fp": "c0603",
+   "npins": 2,
+   "intended": "C",
+   "role": "Capacitor",
+   "func": "Passive"
+  },
+  "C5": {
+   "dev": "cc0603krx7r9bb104",
+   "val": "100nF",
+   "lcsc": "C14663",
+   "mfrId": "CC0603KRX7R9BB104",
+   "fp": "c0603",
+   "npins": 2,
+   "intended": "C",
+   "role": "Capacitor",
+   "func": "Passive"
+  },
+  "C6": {
+   "dev": "cc0603krx7r9bb104",
+   "val": "100nF",
+   "lcsc": "C14663",
+   "mfrId": "CC0603KRX7R9BB104",
+   "fp": "c0603",
+   "npins": 2,
+   "intended": "C",
+   "role": "Capacitor",
+   "func": "Passive"
+  },
+  "C9": {
+   "dev": "cc0603krx7r9bb104",
+   "val": "100nF",
+   "lcsc": "C14663",
+   "mfrId": "CC0603KRX7R9BB104",
+   "fp": "c0603",
+   "npins": 2,
+   "intended": "C",
+   "role": "Capacitor",
+   "func": "Passive"
+  },
+  "C10": {
+   "dev": "cc0603krx7r9bb104",
+   "val": "100nF",
+   "lcsc": "C14663",
+   "mfrId": "CC0603KRX7R9BB104",
+   "fp": "c0603",
+   "npins": 2,
+   "intended": "C",
+   "role": "Capacitor",
+   "func": "Passive"
+  },
+  "C37": {
+   "dev": "cc0603krx7r9bb104",
+   "val": "100nF",
+   "lcsc": "CC0603KRX7R9BB104.1",
+   "mfrId": "CC0603KRX7R9BB104",
+   "fp": "c0603",
+   "npins": 2,
+   "intended": "C",
+   "role": "Capacitor",
+   "func": "Passive"
+  },
+  "U10": {
+   "dev": "tp4056",
+   "val": "",
+   "lcsc": "C9900002169",
+   "mfrId": "TP4056",
+   "fp": "esop-8_l4.9-w3.9-p1.27-ls6.0-bl-ep",
+   "npins": 9,
+   "intended": "U4",
+   "role": "Li-ion linear charger",
+   "func": "Charge"
+  },
+  "R28": {
+   "dev": "0603waf2001t5e",
+   "val": "2kohm",
+   "lcsc": "C22975",
+   "mfrId": "0603WAF2001T5E",
+   "fp": "r0603",
+   "npins": 2,
+   "intended": "R",
+   "role": "Resistor",
+   "func": "Passive"
+  },
+  "R29": {
+   "dev": "0603waf1002t5e",
+   "val": "10kohm",
+   "lcsc": "C25804",
+   "mfrId": "0603WAF1002T5E",
+   "fp": "r0603",
+   "npins": 2,
+   "intended": "R",
+   "role": "Resistor",
+   "func": "Passive"
+  },
+  "R13": {
+   "dev": "0603waf1002t5e",
+   "val": "10kohm",
+   "lcsc": "C25804",
+   "mfrId": "0603WAF1002T5E",
+   "fp": "r0603",
+   "npins": 2,
+   "intended": "R",
+   "role": "Resistor",
+   "func": "Passive"
+  },
+  "R16": {
+   "dev": "0603waf1002t5e",
+   "val": "10kohm",
+   "lcsc": "C25804",
+   "mfrId": "0603WAF1002T5E",
+   "fp": "r0603",
+   "npins": 2,
+   "intended": "R",
+   "role": "Resistor",
+   "func": "Passive"
+  },
+  "R17": {
+   "dev": "0603waf1002t5e",
+   "val": "10kohm",
+   "lcsc": "C25804",
+   "mfrId": "0603WAF1002T5E",
+   "fp": "r0603",
+   "npins": 2,
+   "intended": "R",
+   "role": "Resistor",
+   "func": "Passive"
+  },
+  "R12": {
+   "dev": "0603waf1002t5e",
+   "val": "10kohm",
+   "lcsc": "C25804",
+   "mfrId": "0603WAF1002T5E",
+   "fp": "r0603",
+   "npins": 2,
+   "intended": "R",
+   "role": "Resistor",
+   "func": "Passive"
+  },
+  "R9": {
+   "dev": "0603waf1002t5e",
+   "val": "10kohm",
+   "lcsc": "C25804",
+   "mfrId": "0603WAF1002T5E",
+   "fp": "r0603",
+   "npins": 2,
+   "intended": "R",
+   "role": "Resistor",
+   "func": "Passive"
+  },
+  "R10": {
+   "dev": "0603waf1002t5e",
+   "val": "10kohm",
+   "lcsc": "C25804",
+   "mfrId": "0603WAF1002T5E",
+   "fp": "r0603",
+   "npins": 2,
+   "intended": "R",
+   "role": "Resistor",
+   "func": "Passive"
+  },
+  "R30": {
+   "dev": "0603waf1001t5e",
+   "val": "1kohm",
+   "lcsc": "C21190",
+   "mfrId": "0603WAF1001T5E",
+   "fp": "r0603",
+   "npins": 2,
+   "intended": "R",
+   "role": "Resistor",
+   "func": "Passive"
+  },
+  "C30": {
+   "dev": "cl10a105kb8nnnc",
+   "val": "1uF",
+   "lcsc": "C15849",
+   "mfrId": "CL10A105KB8NNNC",
+   "fp": "c0603",
+   "npins": 2,
+   "intended": "C",
+   "role": "Capacitor",
+   "func": "Passive"
+  },
+  "C26": {
+   "dev": "cl10a105kb8nnnc",
+   "val": "1uF",
+   "lcsc": "C15849",
+   "mfrId": "CL10A105KB8NNNC",
+   "fp": "c0603",
+   "npins": 2,
+   "intended": "C",
+   "role": "Capacitor",
+   "func": "Passive"
+  },
+  "C32": {
+   "dev": "cl10a105kb8nnnc",
+   "val": "1uF",
+   "lcsc": "C15849",
+   "mfrId": "CL10A105KB8NNNC",
+   "fp": "c0603",
+   "npins": 2,
+   "intended": "C",
+   "role": "Capacitor",
+   "func": "Passive"
+  },
+  "C34": {
+   "dev": "cl10a105kb8nnnc",
+   "val": "1uF",
+   "lcsc": "C15849",
+   "mfrId": "CL10A105KB8NNNC",
+   "fp": "c0603",
+   "npins": 2,
+   "intended": "C",
+   "role": "Capacitor",
+   "func": "Passive"
+  },
+  "C11": {
+   "dev": "cl10a105kb8nnnc",
+   "val": "1uF",
+   "lcsc": "C15849",
+   "mfrId": "CL10A105KB8NNNC",
+   "fp": "c0603",
+   "npins": 2,
+   "intended": "C",
+   "role": "Capacitor",
+   "func": "Passive"
+  },
+  "C18": {
+   "dev": "cl10a105kb8nnnc",
+   "val": "1uF",
+   "lcsc": "C15849",
+   "mfrId": "CL10A105KB8NNNC",
+   "fp": "c0603",
+   "npins": 2,
+   "intended": "C",
+   "role": "Capacitor",
+   "func": "Passive"
+  },
+  "C19": {
+   "dev": "cl10a105kb8nnnc",
+   "val": "1uF",
+   "lcsc": "C15849",
+   "mfrId": "CL10A105KB8NNNC",
+   "fp": "c0603",
+   "npins": 2,
+   "intended": "C",
+   "role": "Capacitor",
+   "func": "Passive"
+  },
+  "C20": {
+   "dev": "cl10a105kb8nnnc",
+   "val": "1uF",
+   "lcsc": "C15849",
+   "mfrId": "CL10A105KB8NNNC",
+   "fp": "c0603",
+   "npins": 2,
+   "intended": "C",
+   "role": "Capacitor",
+   "func": "Passive"
+  },
+  "C38": {
+   "dev": "cl10a105kb8nnnc",
+   "val": "1uF",
+   "lcsc": "CL10A105KB8NNNC.1",
+   "mfrId": "CL10A105KB8NNNC",
+   "fp": "c0603",
+   "npins": 2,
+   "intended": "C",
+   "role": "Capacitor",
+   "func": "Passive"
+  },
+  "U11": {
+   "dev": "dw01a",
+   "val": "",
+   "lcsc": "C841289",
+   "mfrId": "DW01A",
+   "fp": "sot-23-6_l2.9-w1.6-p0.95-ls2.8-br",
+   "npins": 6,
+   "intended": "U5",
+   "role": "Battery protection controller",
+   "func": "Protection"
+  },
+  "Q5": {
+   "dev": "fs8205a",
+   "val": "",
+   "lcsc": "C14212",
+   "mfrId": "FS8205A",
+   "fp": "tssop-8_l4.4-w3.0-p0.65-ls6.4-bl-2",
+   "npins": 8,
+   "intended": "Q7",
+   "role": "Dual N-FET (protection switch)",
+   "func": "Protection"
+  },
+  "R31": {
+   "dev": "0603waf1000t5e",
+   "val": "100ohm",
+   "lcsc": "C22775",
+   "mfrId": "0603WAF1000T5E",
+   "fp": "r0603",
+   "npins": 2,
+   "intended": "R",
+   "role": "Resistor",
+   "func": "Passive"
+  },
+  "Q6": {
+   "dev": "ao3401a_c15127",
+   "val": "",
+   "lcsc": "C15127",
+   "mfrId": "AO3401A",
+   "fp": "sot-23_l2.9-w1.3-p1.90-ls2.4-br",
+   "npins": 3,
+   "intended": "Q5",
+   "role": "P-FET master load switch",
+   "func": "Power latch"
+  },
+  "Q1": {
+   "dev": "ao3400a_c20917",
+   "val": "",
+   "lcsc": "C20917",
+   "mfrId": "AO3400A",
+   "fp": "sot-23-3_l2.9-w1.3-p1.90-ls2.4-br",
+   "npins": 3,
+   "intended": "Q",
+   "role": "N-FET (motor / latch / kill)",
+   "func": "Motor or Power latch"
+  },
+  "Q2": {
+   "dev": "ao3400a_c20917",
+   "val": "",
+   "lcsc": "C20917",
+   "mfrId": "AO3400A",
+   "fp": "sot-23-3_l2.9-w1.3-p1.90-ls2.4-br",
+   "npins": 3,
+   "intended": "Q",
+   "role": "N-FET (motor / latch / kill)",
+   "func": "Motor or Power latch"
+  },
+  "Q3": {
+   "dev": "ao3400a_c20917",
+   "val": "",
+   "lcsc": "C20917",
+   "mfrId": "AO3400A",
+   "fp": "sot-23-3_l2.9-w1.3-p1.90-ls2.4-br",
+   "npins": 3,
+   "intended": "Q",
+   "role": "N-FET (motor / latch / kill)",
+   "func": "Motor or Power latch"
+  },
+  "Q4": {
+   "dev": "ao3400a_c20917",
+   "val": "",
+   "lcsc": "C20917",
+   "mfrId": "AO3400A",
+   "fp": "sot-23-3_l2.9-w1.3-p1.90-ls2.4-br",
+   "npins": 3,
+   "intended": "Q",
+   "role": "N-FET (motor / latch / kill)",
+   "func": "Motor or Power latch"
+  },
+  "SW1": {
+   "dev": "ts-1187a-b-a-b",
+   "val": "",
+   "lcsc": "C318884",
+   "mfrId": "TS-1187A-B-A-B",
+   "fp": "sw-smd_4p-l5.1-w5.1-p3.70-ls6.5-tl_h1.5",
+   "npins": 4,
+   "intended": "SW1",
+   "role": "Tactile button",
+   "func": "Power button"
+  },
+  "D5": {
+   "dev": "ss14_c2480",
+   "val": "",
+   "lcsc": "C2480",
+   "mfrId": "SS14",
+   "fp": "sma_l4.2-w2.6-ls5.0-rd_1",
+   "npins": 2,
+   "intended": "D6",
+   "role": "Schottky 1A (USB->VSYS OR)",
+   "func": "Power OR-ing"
+  },
+  "R21": {
+   "dev": "0603waf1003t5e",
+   "val": "100kohm",
+   "lcsc": "C25803",
+   "mfrId": "0603WAF1003T5E",
+   "fp": "r0603",
+   "npins": 2,
+   "intended": "R",
+   "role": "Resistor",
+   "func": "Passive"
+  },
+  "R32": {
+   "dev": "0603waf1003t5e",
+   "val": "100kohm",
+   "lcsc": "C25803",
+   "mfrId": "0603WAF1003T5E",
+   "fp": "r0603",
+   "npins": 2,
+   "intended": "R",
+   "role": "Resistor",
+   "func": "Passive"
+  },
+  "R4": {
+   "dev": "0603waf1003t5e",
+   "val": "100kohm",
+   "lcsc": "C25803",
+   "mfrId": "0603WAF1003T5E",
+   "fp": "r0603",
+   "npins": 2,
+   "intended": "R",
+   "role": "Resistor",
+   "func": "Passive"
+  },
+  "R6": {
+   "dev": "0603waf1003t5e",
+   "val": "100kohm",
+   "lcsc": "C25803",
+   "mfrId": "0603WAF1003T5E",
+   "fp": "r0603",
+   "npins": 2,
+   "intended": "R",
+   "role": "Resistor",
+   "func": "Passive"
+  },
+  "R8": {
+   "dev": "0603waf1003t5e",
+   "val": "100kohm",
+   "lcsc": "C25803",
+   "mfrId": "0603WAF1003T5E",
+   "fp": "r0603",
+   "npins": 2,
+   "intended": "R",
+   "role": "Resistor",
+   "func": "Passive"
+  },
+  "R2": {
+   "dev": "0603waf1003t5e",
+   "val": "100kohm",
+   "lcsc": "C25803",
+   "mfrId": "0603WAF1003T5E",
+   "fp": "r0603",
+   "npins": 2,
+   "intended": "R",
+   "role": "Resistor",
+   "func": "Passive"
+  },
+  "R34": {
+   "dev": "0603waf1003t5e",
+   "val": "100kohm",
+   "lcsc": "0603WAF1003T5E.1",
+   "mfrId": "0603WAF1003T5E",
+   "fp": "r0603",
+   "npins": 2,
+   "intended": "R",
+   "role": "Resistor",
+   "func": "Passive"
+  },
+  "R35": {
+   "dev": "0603waf1003t5e",
+   "val": "100kohm",
+   "lcsc": "0603WAF1003T5E.1",
+   "mfrId": "0603WAF1003T5E",
+   "fp": "r0603",
+   "npins": 2,
+   "intended": "R",
+   "role": "Resistor",
+   "func": "Passive"
+  },
+  "C23": {
+   "dev": "cl10a475ko8nnnc",
+   "val": "4.7uF",
+   "lcsc": "C19666",
+   "mfrId": "CL10A475KO8NNNC",
+   "fp": "c0603",
+   "npins": 2,
+   "intended": "C",
+   "role": "Capacitor",
+   "func": "Passive"
+  },
+  "LDO1": {
+   "dev": "me6211c33m5g-n",
+   "val": "",
+   "lcsc": "C82942",
+   "mfrId": "ME6211C33M5G-N",
+   "fp": "sot-23-5_l3.0-w1.7-p0.95-ls2.8-bl",
+   "npins": 5,
+   "intended": "U7",
+   "role": "3.3V LDO",
+   "func": "Power / 3V3 rail"
+  },
+  "R33": {
+   "dev": "0603waf0000t5e",
+   "val": "0ohm",
+   "lcsc": "C21189",
+   "mfrId": "0603WAF0000T5E",
+   "fp": "r0603",
+   "npins": 2,
+   "intended": "R",
+   "role": "Resistor",
+   "func": "Passive"
+  },
+  "U6": {
+   "dev": "max17048g+t10",
+   "val": "",
+   "lcsc": "C2682616",
+   "mfrId": "MAX17048G+T10",
+   "fp": "tdfn-8_l2.0-w2.0-p0.50-bl-ep1.2",
+   "npins": 9,
+   "intended": "U6",
+   "role": "Fuel gauge (I2C)",
+   "func": "Battery monitor"
+  },
+  "U7": {
+   "dev": "pcf8574t",
+   "val": "",
+   "lcsc": "C398075",
+   "mfrId": "PCF8574T",
+   "fp": "sop-16_l10.3-w7.5-p1.27-ls10.4-bl",
+   "npins": 16,
+   "intended": "U9",
+   "role": "I2C GPIO expander",
+   "func": "IO expander"
+  },
+  "R14": {
+   "dev": "0603waf4701t5e",
+   "val": "4.7kohm",
+   "lcsc": "C23162",
+   "mfrId": "0603WAF4701T5E",
+   "fp": "r0603",
+   "npins": 2,
+   "intended": "R",
+   "role": "Resistor",
+   "func": "Passive"
+  },
+  "R15": {
+   "dev": "0603waf4701t5e",
+   "val": "4.7kohm",
+   "lcsc": "C23162",
+   "mfrId": "0603WAF4701T5E",
+   "fp": "r0603",
+   "npins": 2,
+   "intended": "R",
+   "role": "Resistor",
+   "func": "Passive"
+  },
+  "U4": {
+   "dev": "esp32-c3-mini-1u-n4",
+   "val": "",
+   "lcsc": "C2911374",
+   "mfrId": "ESP32-C3-MINI-1U-N4",
+   "fp": "wifim-smd_61p-l13.2-w12.5-p0.80",
+   "npins": 61,
+   "intended": "U1",
+   "role": "MCU module (RISC-V, Wi-Fi/BLE)",
+   "func": "MCU"
+  },
+  "U8": {
+   "dev": "icm-42688-p",
+   "val": "",
+   "lcsc": "C1850418",
+   "mfrId": "ICM-42688-P",
+   "fp": "lga-14_l3.0-w2.5-p0.50-tl",
+   "npins": 14,
+   "intended": "U2",
+   "role": "6-axis IMU (SPI)",
+   "func": "Sensor / IMU"
+  },
+  "U5": {
+   "dev": "pmw3901mb-txqt",
+   "val": "",
+   "lcsc": "C9900000235",
+   "mfrId": "PMW3901MB-TXQT",
+   "fp": "cob-28_l6.0-w6.0-p0.65-tl-ep",
+   "npins": 29,
+   "intended": "U8",
+   "role": "Optical-flow sensor (SPI, bare COB)",
+   "func": "Sensor / optical flow"
+  },
+  "U9": {
+   "dev": "me6211c18m5g-n",
+   "val": "",
+   "lcsc": "C236671",
+   "mfrId": "ME6211C18M5G-N",
+   "fp": "sot-23-5_l3.0-w1.7-p0.95-ls2.8-br",
+   "npins": 5,
+   "intended": "U10",
+   "role": "1.8V LDO (PMW3901 VDD)",
+   "func": "Power / 1V8 rail"
+  },
+  "D1": {
+   "dev": "ss54_c22452",
+   "val": "",
+   "lcsc": "C22452",
+   "mfrId": "SS54",
+   "fp": "sma_l4.4-w2.8-ls5.4-r-rd",
+   "npins": 2,
+   "intended": "D",
+   "role": "Schottky 5A (motor flyback)",
+   "func": "Motor"
+  },
+  "D2": {
+   "dev": "ss54_c22452",
+   "val": "",
+   "lcsc": "C22452",
+   "mfrId": "SS54",
+   "fp": "sma_l4.4-w2.8-ls5.4-r-rd",
+   "npins": 2,
+   "intended": "D",
+   "role": "Schottky 5A (motor flyback)",
+   "func": "Motor"
+  },
+  "D3": {
+   "dev": "ss54_c22452",
+   "val": "",
+   "lcsc": "C22452",
+   "mfrId": "SS54",
+   "fp": "sma_l4.4-w2.8-ls5.4-r-rd",
+   "npins": 2,
+   "intended": "D",
+   "role": "Schottky 5A (motor flyback)",
+   "func": "Motor"
+  },
+  "D4": {
+   "dev": "ss54_c22452",
+   "val": "",
+   "lcsc": "C22452",
+   "mfrId": "SS54",
+   "fp": "sma_l4.4-w2.8-ls5.4-r-rd",
+   "npins": 2,
+   "intended": "D",
+   "role": "Schottky 5A (motor flyback)",
+   "func": "Motor"
+  },
+  "CN5": {
+   "dev": "5017",
+   "val": "",
+   "lcsc": "C9900015874",
+   "mfrId": "5017",
+   "fp": "conn-smd_5017",
+   "npins": 1,
+   "intended": "CN",
+   "role": "1-pin wire terminal",
+   "func": "Motor terminal"
+  },
+  "CN6": {
+   "dev": "5017",
+   "val": "",
+   "lcsc": "C9900015874",
+   "mfrId": "5017",
+   "fp": "conn-smd_5017",
+   "npins": 1,
+   "intended": "CN",
+   "role": "1-pin wire terminal",
+   "func": "Motor terminal"
+  },
+  "CN7": {
+   "dev": "5017",
+   "val": "",
+   "lcsc": "C9900015874",
+   "mfrId": "5017",
+   "fp": "conn-smd_5017",
+   "npins": 1,
+   "intended": "CN",
+   "role": "1-pin wire terminal",
+   "func": "Motor terminal"
+  },
+  "CN8": {
+   "dev": "5017",
+   "val": "",
+   "lcsc": "C9900015874",
+   "mfrId": "5017",
+   "fp": "conn-smd_5017",
+   "npins": 1,
+   "intended": "CN",
+   "role": "1-pin wire terminal",
+   "func": "Motor terminal"
+  },
+  "CN1": {
+   "dev": "5017",
+   "val": "",
+   "lcsc": "C9900015874",
+   "mfrId": "5017",
+   "fp": "conn-smd_5017",
+   "npins": 1,
+   "intended": "CN",
+   "role": "1-pin wire terminal",
+   "func": "Motor terminal"
+  },
+  "CN2": {
+   "dev": "5017",
+   "val": "",
+   "lcsc": "C9900015874",
+   "mfrId": "5017",
+   "fp": "conn-smd_5017",
+   "npins": 1,
+   "intended": "CN",
+   "role": "1-pin wire terminal",
+   "func": "Motor terminal"
+  },
+  "CN3": {
+   "dev": "5017",
+   "val": "",
+   "lcsc": "C9900015874",
+   "mfrId": "5017",
+   "fp": "conn-smd_5017",
+   "npins": 1,
+   "intended": "CN",
+   "role": "1-pin wire terminal",
+   "func": "Motor terminal"
+  },
+  "CN4": {
+   "dev": "5017",
+   "val": "",
+   "lcsc": "C9900015874",
+   "mfrId": "5017",
+   "fp": "conn-smd_5017",
+   "npins": 1,
+   "intended": "CN",
+   "role": "1-pin wire terminal",
+   "func": "Motor terminal"
+  },
+  "BT1": {
+   "dev": "5017",
+   "val": "",
+   "lcsc": "5017_C9900015874.1",
+   "mfrId": "5017",
+   "fp": "conn-smd_5017",
+   "npins": 1,
+   "intended": "CN",
+   "role": "1-pin wire terminal",
+   "func": "Motor terminal"
+  },
+  "BT2": {
+   "dev": "5017",
+   "val": "",
+   "lcsc": "5017_C9900015874.1",
+   "mfrId": "5017",
+   "fp": "conn-smd_5017",
+   "npins": 1,
+   "intended": "CN",
+   "role": "1-pin wire terminal",
+   "func": "Motor terminal"
+  },
+  "R3": {
+   "dev": "0603waf470jt5e",
+   "val": "47ohm",
+   "lcsc": "C23182",
+   "mfrId": "0603WAF470JT5E",
+   "fp": "r0603",
+   "npins": 2,
+   "intended": "R",
+   "role": "Resistor",
+   "func": "Passive"
+  },
+  "R5": {
+   "dev": "0603waf470jt5e",
+   "val": "47ohm",
+   "lcsc": "C23182",
+   "mfrId": "0603WAF470JT5E",
+   "fp": "r0603",
+   "npins": 2,
+   "intended": "R",
+   "role": "Resistor",
+   "func": "Passive"
+  },
+  "R7": {
+   "dev": "0603waf470jt5e",
+   "val": "47ohm",
+   "lcsc": "C23182",
+   "mfrId": "0603WAF470JT5E",
+   "fp": "r0603",
+   "npins": 2,
+   "intended": "R",
+   "role": "Resistor",
+   "func": "Passive"
+  },
+  "R1": {
+   "dev": "0603waf470jt5e",
+   "val": "47ohm",
+   "lcsc": "C23182",
+   "mfrId": "0603WAF470JT5E",
+   "fp": "r0603",
+   "npins": 2,
+   "intended": "R",
+   "role": "Resistor",
+   "func": "Passive"
+  },
+  "C1": {
+   "dev": "cl10a226mq8nrnc",
+   "val": "22uF",
+   "lcsc": "C59461",
+   "mfrId": "CL10A226MQ8NRNC",
+   "fp": "c0603",
+   "npins": 2,
+   "intended": "C",
+   "role": "Capacitor",
+   "func": "Passive"
+  },
+  "C2": {
+   "dev": "cl10a226mq8nrnc",
+   "val": "22uF",
+   "lcsc": "C59461",
+   "mfrId": "CL10A226MQ8NRNC",
+   "fp": "c0603",
+   "npins": 2,
+   "intended": "C",
+   "role": "Capacitor",
+   "func": "Passive"
+  },
+  "U2": {
+   "dev": "ws2812b",
+   "val": "",
+   "lcsc": "C9900011976",
+   "mfrId": "WS2812B",
+   "fp": "led-smd_4p-l2.0-w1.8-tl",
+   "npins": 4,
+   "intended": "LED",
+   "role": "Addressable RGB LED",
+   "func": "Light dome"
+  },
+  "U3": {
+   "dev": "ws2812b",
+   "val": "",
+   "lcsc": "C9900011976",
+   "mfrId": "WS2812B",
+   "fp": "led-smd_4p-l2.0-w1.8-tl",
+   "npins": 4,
+   "intended": "LED",
+   "role": "Addressable RGB LED",
+   "func": "Light dome"
+  },
+  "R11": {
+   "dev": "0603waf3300t5e",
+   "val": "330ohm",
+   "lcsc": "C23138",
+   "mfrId": "0603WAF3300T5E",
+   "fp": "r0603",
+   "npins": 2,
+   "intended": "R",
+   "role": "Resistor",
+   "func": "Passive"
+  },
+  "U12": {
+   "dev": "vl53l3cxv0dh/1",
+   "val": "",
+   "lcsc": "C1864163",
+   "mfrId": "VL53L3CXV0DH/1",
+   "fp": "opto-smd_12p_vl53l3cxv0dh",
+   "npins": 12,
+   "intended": "U3",
+   "role": "ToF ranging sensor (I2C)  [DOC SPEC = VL53L4CD]",
+   "func": "Sensor / ToF"
+  },
+  "C36": {
+   "dev": "ca45-b-6.3v-220uf-m",
+   "val": "",
+   "lcsc": "CA45-B-6.3V-220UF-M.1",
+   "mfrId": "CA45-B-6.3V-220UF-M",
+   "fp": "cap-smd_l3.5-w2.8-fd",
+   "npins": 2,
+   "intended": "?",
+   "role": "ca45-b-6.3v-220uf-m",
+   "func": "?"
+  },
+  "U13": {
+   "dev": "ltc2954its8-2#trmpbf",
+   "val": "",
+   "lcsc": "LTC2954ITS8-2#TRMPBF.1",
+   "mfrId": "LTC2954ITS8-2#TRMPBF",
+   "fp": "tsot-23-8_l2.9-w1.6-p0.65-ls2.8-bl",
+   "npins": 8,
+   "intended": "?",
+   "role": "ltc2954its8-2#trmpbf",
+   "func": "?"
+  },
+  "D7": {
+   "dev": "kt-0603w",
+   "val": "",
+   "lcsc": "0603White light_C2290.1",
+   "mfrId": "KT-0603W",
+   "fp": "led0603-r-rd_white",
+   "npins": 2,
+   "intended": "?",
+   "role": "kt-0603w",
+   "func": "?"
+  },
+  "R36": {
+   "dev": "0603waf3301t5e",
+   "val": "3.3kohm",
+   "lcsc": "0603WAF3301T5E.1",
+   "mfrId": "0603WAF3301T5E",
+   "fp": "r0603",
+   "npins": 2,
+   "intended": "R",
+   "role": "Resistor",
+   "func": "Passive"
+  },
+  "D8": {
+   "dev": "kt-0603w",
+   "val": "",
+   "lcsc": "0603White light_C2290.1",
+   "mfrId": "KT-0603W",
+   "fp": "led0603-r-rd_white",
+   "npins": 2,
+   "intended": "?",
+   "role": "kt-0603w",
+   "func": "?"
+  },
+  "R37": {
+   "dev": "0603waf2201t5e_c4190",
+   "val": "2.2kohm",
+   "lcsc": "0603WAF2201T5E.1",
+   "mfrId": "0603WAF2201T5E",
+   "fp": "r0603",
+   "npins": 2,
+   "intended": "R",
+   "role": "Resistor",
+   "func": "Passive"
+  },
+  "D9": {
+   "dev": "kt-0603w",
+   "val": "",
+   "lcsc": "0603White light_C2290.1",
+   "mfrId": "KT-0603W",
+   "fp": "led0603-r-rd_white",
+   "npins": 2,
+   "intended": "?",
+   "role": "kt-0603w",
+   "func": "?"
+  },
+  "R38": {
+   "dev": "0603waf2201t5e_c4190",
+   "val": "2.2kohm",
+   "lcsc": "0603WAF2201T5E.1",
+   "mfrId": "0603WAF2201T5E",
+   "fp": "r0603",
+   "npins": 2,
+   "intended": "R",
+   "role": "Resistor",
+   "func": "Passive"
+  }
+ },
+ "unconnected": [
+  {
+   "pin": "USBC1.B8",
+   "name": "SBU2",
+   "nc": false,
+   "dev": "type-c-31-m-12"
+  },
+  {
+   "pin": "USBC1.A8",
+   "name": "SBU1",
+   "nc": false,
+   "dev": "type-c-31-m-12"
+  },
+  {
+   "pin": "U11.4",
+   "name": "NC",
+   "nc": false,
+   "dev": "dw01a"
+  },
+  {
+   "pin": "SW1.4",
+   "name": "D",
+   "nc": false,
+   "dev": "ts-1187a-b-a-b"
+  },
+  {
+   "pin": "SW1.3",
+   "name": "C",
+   "nc": false,
+   "dev": "ts-1187a-b-a-b"
+  },
+  {
+   "pin": "LDO1.4",
+   "name": "NC",
+   "nc": false,
+   "dev": "me6211c33m5g-n"
+  },
+  {
+   "pin": "U4.4",
+   "name": "NC",
+   "nc": false,
+   "dev": "esp32-c3-mini-1u-n4"
+  },
+  {
+   "pin": "U4.7",
+   "name": "NC",
+   "nc": false,
+   "dev": "esp32-c3-mini-1u-n4"
+  },
+  {
+   "pin": "U4.9",
+   "name": "NC",
+   "nc": false,
+   "dev": "esp32-c3-mini-1u-n4"
+  },
+  {
+   "pin": "U4.10",
+   "name": "NC",
+   "nc": false,
+   "dev": "esp32-c3-mini-1u-n4"
+  },
+  {
+   "pin": "U4.15",
+   "name": "NC",
+   "nc": false,
+   "dev": "esp32-c3-mini-1u-n4"
+  },
+  {
+   "pin": "U4.17",
+   "name": "NC",
+   "nc": false,
+   "dev": "esp32-c3-mini-1u-n4"
+  },
+  {
+   "pin": "U4.24",
+   "name": "NC",
+   "nc": false,
+   "dev": "esp32-c3-mini-1u-n4"
+  },
+  {
+   "pin": "U4.25",
+   "name": "NC",
+   "nc": false,
+   "dev": "esp32-c3-mini-1u-n4"
+  },
+  {
+   "pin": "U4.28",
+   "name": "NC",
+   "nc": false,
+   "dev": "esp32-c3-mini-1u-n4"
+  },
+  {
+   "pin": "U4.29",
+   "name": "NC",
+   "nc": false,
+   "dev": "esp32-c3-mini-1u-n4"
+  },
+  {
+   "pin": "U4.32",
+   "name": "NC",
+   "nc": false,
+   "dev": "esp32-c3-mini-1u-n4"
+  },
+  {
+   "pin": "U4.33",
+   "name": "NC",
+   "nc": false,
+   "dev": "esp32-c3-mini-1u-n4"
+  },
+  {
+   "pin": "U4.34",
+   "name": "NC",
+   "nc": false,
+   "dev": "esp32-c3-mini-1u-n4"
+  },
+  {
+   "pin": "U4.35",
+   "name": "NC",
+   "nc": false,
+   "dev": "esp32-c3-mini-1u-n4"
+  },
+  {
+   "pin": "U8.9",
+   "name": "INT2/FSYNC/CLKIN",
+   "nc": false,
+   "dev": "icm-42688-p"
+  },
+  {
+   "pin": "U5.5",
+   "name": "NC",
+   "nc": false,
+   "dev": "pmw3901mb-txqt"
+  },
+  {
+   "pin": "U5.6",
+   "name": "NC",
+   "nc": false,
+   "dev": "pmw3901mb-txqt"
+  },
+  {
+   "pin": "U5.8",
+   "name": "NC",
+   "nc": false,
+   "dev": "pmw3901mb-txqt"
+  },
+  {
+   "pin": "U5.9",
+   "name": "NC",
+   "nc": false,
+   "dev": "pmw3901mb-txqt"
+  },
+  {
+   "pin": "U5.10",
+   "name": "NC",
+   "nc": false,
+   "dev": "pmw3901mb-txqt"
+  },
+  {
+   "pin": "U5.11",
+   "name": "NC",
+   "nc": false,
+   "dev": "pmw3901mb-txqt"
+  },
+  {
+   "pin": "U5.12",
+   "name": "NC",
+   "nc": false,
+   "dev": "pmw3901mb-txqt"
+  },
+  {
+   "pin": "U5.13",
+   "name": "NC",
+   "nc": false,
+   "dev": "pmw3901mb-txqt"
+  },
+  {
+   "pin": "U5.14",
+   "name": "NC",
+   "nc": false,
+   "dev": "pmw3901mb-txqt"
+  },
+  {
+   "pin": "U5.20",
+   "name": "LED_N",
+   "nc": false,
+   "dev": "pmw3901mb-txqt"
+  },
+  {
+   "pin": "U5.22",
+   "name": "NC",
+   "nc": false,
+   "dev": "pmw3901mb-txqt"
+  },
+  {
+   "pin": "U5.23",
+   "name": "NC",
+   "nc": false,
+   "dev": "pmw3901mb-txqt"
+  },
+  {
+   "pin": "U5.24",
+   "name": "NC",
+   "nc": false,
+   "dev": "pmw3901mb-txqt"
+  },
+  {
+   "pin": "U5.25",
+   "name": "NC",
+   "nc": false,
+   "dev": "pmw3901mb-txqt"
+  },
+  {
+   "pin": "U5.26",
+   "name": "NC",
+   "nc": false,
+   "dev": "pmw3901mb-txqt"
+  },
+  {
+   "pin": "U5.27",
+   "name": "NC",
+   "nc": false,
+   "dev": "pmw3901mb-txqt"
+  },
+  {
+   "pin": "U5.28",
+   "name": "NC",
+   "nc": false,
+   "dev": "pmw3901mb-txqt"
+  },
+  {
+   "pin": "U9.4",
+   "name": "NC",
+   "nc": false,
+   "dev": "me6211c18m5g-n"
+  },
+  {
+   "pin": "U12.8",
+   "name": "DNC",
+   "nc": false,
+   "dev": "vl53l3cxv0dh/1"
+  },
+  {
+   "pin": "U13.3",
+   "name": "ONT",
+   "nc": false,
+   "dev": "ltc2954its8-2#trmpbf"
+  }
+ ]
+}

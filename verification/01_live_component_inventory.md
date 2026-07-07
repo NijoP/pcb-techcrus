@@ -1,0 +1,117 @@
+# 01 — Live Schematic Component Inventory (as extracted from EasyEDA, 2026-07-01)
+
+Source: live EasyEDA Pro project `6bc5d40…` (page P1.Schematic1), extracted via CDP. **108 parts.**
+
+> Live designators are **Annotate-renumbered** and differ from `docs/net_connection.md`. The "Intended"
+> column maps each live part to the doc designator **by device/function**. Use this map for all net checks.
+
+| Live Des | Device | Value | LCSC | Footprint | Pins | Function | Intended (doc) |
+|---|---|---|---|---|---|---|---|
+| BT1 | 5017 |  | 5017_C9900015874.1 | conn-smd_5017 | 1 | Motor terminal | CN = 1-pin wire terminal |
+| BT2 | 5017 |  | 5017_C9900015874.1 | conn-smd_5017 | 1 | Motor terminal | CN = 1-pin wire terminal |
+| CN1 | 5017 |  | C9900015874 | conn-smd_5017 | 1 | Motor terminal | CN = 1-pin wire terminal |
+| C1 | cl10a226mq8nrnc | 22uF | C59461 | c0603 | 2 | Passive | C = Capacitor |
+| CN2 | 5017 |  | C9900015874 | conn-smd_5017 | 1 | Motor terminal | CN = 1-pin wire terminal |
+| C2 | cl10a226mq8nrnc | 22uF | C59461 | c0603 | 2 | Passive | C = Capacitor |
+| C3 | cc0603krx7r9bb104 | 100nF | C14663 | c0603 | 2 | Passive | C = Capacitor |
+| CN3 | 5017 |  | C9900015874 | conn-smd_5017 | 1 | Motor terminal | CN = 1-pin wire terminal |
+| C4 | cc0603krx7r9bb104 | 100nF | C14663 | c0603 | 2 | Passive | C = Capacitor |
+| CN4 | 5017 |  | C9900015874 | conn-smd_5017 | 1 | Motor terminal | CN = 1-pin wire terminal |
+| C5 | cc0603krx7r9bb104 | 100nF | C14663 | c0603 | 2 | Passive | C = Capacitor |
+| CN5 | 5017 |  | C9900015874 | conn-smd_5017 | 1 | Motor terminal | CN = 1-pin wire terminal |
+| C6 | cc0603krx7r9bb104 | 100nF | C14663 | c0603 | 2 | Passive | C = Capacitor |
+| CN6 | 5017 |  | C9900015874 | conn-smd_5017 | 1 | Motor terminal | CN = 1-pin wire terminal |
+| C7 | cc0603krx7r9bb104 | 100nF | C14663 | c0603 | 2 | Passive | C = Capacitor |
+| CN7 | 5017 |  | C9900015874 | conn-smd_5017 | 1 | Motor terminal | CN = 1-pin wire terminal |
+| C8 | cl10a106ma8nrnc | 10uF | C96446 | c0603 | 2 | Passive | C = Capacitor |
+| CN8 | 5017 |  | C9900015874 | conn-smd_5017 | 1 | Motor terminal | CN = 1-pin wire terminal |
+| C9 | cc0603krx7r9bb104 | 100nF | C14663 | c0603 | 2 | Passive | C = Capacitor |
+| C10 | cc0603krx7r9bb104 | 100nF | C14663 | c0603 | 2 | Passive | C = Capacitor |
+| C11 | cl10a105kb8nnnc | 1uF | C15849 | c0603 | 2 | Passive | C = Capacitor |
+| C12 | cc0603krx7r9bb104 | 100nF | C14663 | c0603 | 2 | Passive | C = Capacitor |
+| C13 | cc0603krx7r9bb104 | 100nF | C14663 | c0603 | 2 | Passive | C = Capacitor |
+| C14 | cl10a106ma8nrnc | 10uF | C96446 | c0603 | 2 | Passive | C = Capacitor |
+| C15 | cc0603krx7r9bb104 | 100nF | C14663 | c0603 | 2 | Passive | C = Capacitor |
+| C16 | cc0603krx7r9bb104 | 100nF | C14663 | c0603 | 2 | Passive | C = Capacitor |
+| C17 | cc0603krx7r9bb104 | 100nF | C14663 | c0603 | 2 | Passive | C = Capacitor |
+| C18 | cl10a105kb8nnnc | 1uF | C15849 | c0603 | 2 | Passive | C = Capacitor |
+| C19 | cl10a105kb8nnnc | 1uF | C15849 | c0603 | 2 | Passive | C = Capacitor |
+| C20 | cl10a105kb8nnnc | 1uF | C15849 | c0603 | 2 | Passive | C = Capacitor |
+| C21 | cc0603krx7r9bb104 | 100nF | C14663 | c0603 | 2 | Passive | C = Capacitor |
+| C22 | cc0603krx7r9bb104 | 100nF | C14663 | c0603 | 2 | Passive | C = Capacitor |
+| C23 | cl10a475ko8nnnc | 4.7uF | C19666 | c0603 | 2 | Passive | C = Capacitor |
+| C24 | cc0603krx7r9bb104 | 100nF | C14663 | c0603 | 2 | Passive | C = Capacitor |
+| C26 | cl10a105kb8nnnc | 1uF | C15849 | c0603 | 2 | Passive | C = Capacitor |
+| C27 | cl10a106ma8nrnc | 10uF | C96446 | c0603 | 2 | Passive | C = Capacitor |
+| C28 | cc0603krx7r9bb104 | 100nF | C14663 | c0603 | 2 | Passive | C = Capacitor |
+| C29 | cl10a106ma8nrnc | 10uF | C96446 | c0603 | 2 | Passive | C = Capacitor |
+| C30 | cl10a105kb8nnnc | 1uF | C15849 | c0603 | 2 | Passive | C = Capacitor |
+| C31 | cc0603krx7r9bb104 | 100nF | C14663 | c0603 | 2 | Passive | C = Capacitor |
+| C32 | cl10a105kb8nnnc | 1uF | C15849 | c0603 | 2 | Passive | C = Capacitor |
+| C33 | cl10a106ma8nrnc | 10uF | C96446 | c0603 | 2 | Passive | C = Capacitor |
+| C34 | cl10a105kb8nnnc | 1uF | C15849 | c0603 | 2 | Passive | C = Capacitor |
+| C35 | cc0603krx7r9bb104 | 100nF | C14663 | c0603 | 2 | Passive | C = Capacitor |
+| C36 | ca45-b-6.3v-220uf-m |  | CA45-B-6.3V-220UF-M.1 | cap-smd_l3.5-w2.8-fd | 2 | ? | ? = ca45-b-6.3v-220uf-m |
+| C37 | cc0603krx7r9bb104 | 100nF | CC0603KRX7R9BB104.1 | c0603 | 2 | Passive | C = Capacitor |
+| C38 | cl10a105kb8nnnc | 1uF | CL10A105KB8NNNC.1 | c0603 | 2 | Passive | C = Capacitor |
+| D1 | ss54_c22452 |  | C22452 | sma_l4.4-w2.8-ls5.4-r-rd | 2 | Motor | D = Schottky 5A (motor flyback) |
+| D2 | ss54_c22452 |  | C22452 | sma_l4.4-w2.8-ls5.4-r-rd | 2 | Motor | D = Schottky 5A (motor flyback) |
+| D3 | ss54_c22452 |  | C22452 | sma_l4.4-w2.8-ls5.4-r-rd | 2 | Motor | D = Schottky 5A (motor flyback) |
+| D4 | ss54_c22452 |  | C22452 | sma_l4.4-w2.8-ls5.4-r-rd | 2 | Motor | D = Schottky 5A (motor flyback) |
+| D5 | ss14_c2480 |  | C2480 | sma_l4.2-w2.6-ls5.0-rd_1 | 2 | Power OR-ing | D6 = Schottky 1A (USB->VSYS OR) |
+| D6 | usblc6-2sc6 |  | C323793 | sot-23-6_l2.9-w1.6-p0.95-ls2.8-bl | 6 | USB / Protection | D5 = USB ESD TVS array |
+| D7 | kt-0603w |  | 0603White light_C2290.1 | led0603-r-rd_white | 2 | ? | ? = kt-0603w |
+| D8 | kt-0603w |  | 0603White light_C2290.1 | led0603-r-rd_white | 2 | ? | ? = kt-0603w |
+| D9 | kt-0603w |  | 0603White light_C2290.1 | led0603-r-rd_white | 2 | ? | ? = kt-0603w |
+| LDO1 | me6211c33m5g-n |  | C82942 | sot-23-5_l3.0-w1.7-p0.95-ls2.8-bl | 5 | Power / 3V3 rail | U7 = 3.3V LDO |
+| Q1 | ao3400a_c20917 |  | C20917 | sot-23-3_l2.9-w1.3-p1.90-ls2.4-br | 3 | Motor or Power latch | Q = N-FET (motor / latch / kill) |
+| Q2 | ao3400a_c20917 |  | C20917 | sot-23-3_l2.9-w1.3-p1.90-ls2.4-br | 3 | Motor or Power latch | Q = N-FET (motor / latch / kill) |
+| Q3 | ao3400a_c20917 |  | C20917 | sot-23-3_l2.9-w1.3-p1.90-ls2.4-br | 3 | Motor or Power latch | Q = N-FET (motor / latch / kill) |
+| Q4 | ao3400a_c20917 |  | C20917 | sot-23-3_l2.9-w1.3-p1.90-ls2.4-br | 3 | Motor or Power latch | Q = N-FET (motor / latch / kill) |
+| Q5 | fs8205a |  | C14212 | tssop-8_l4.4-w3.0-p0.65-ls6.4-bl-2 | 8 | Protection | Q7 = Dual N-FET (protection switch) |
+| Q6 | ao3401a_c15127 |  | C15127 | sot-23_l2.9-w1.3-p1.90-ls2.4-br | 3 | Power latch | Q5 = P-FET master load switch |
+| R1 | 0603waf470jt5e | 47ohm | C23182 | r0603 | 2 | Passive | R = Resistor |
+| R2 | 0603waf1003t5e | 100kohm | C25803 | r0603 | 2 | Passive | R = Resistor |
+| R3 | 0603waf470jt5e | 47ohm | C23182 | r0603 | 2 | Passive | R = Resistor |
+| R4 | 0603waf1003t5e | 100kohm | C25803 | r0603 | 2 | Passive | R = Resistor |
+| R5 | 0603waf470jt5e | 47ohm | C23182 | r0603 | 2 | Passive | R = Resistor |
+| R6 | 0603waf1003t5e | 100kohm | C25803 | r0603 | 2 | Passive | R = Resistor |
+| R7 | 0603waf470jt5e | 47ohm | C23182 | r0603 | 2 | Passive | R = Resistor |
+| R8 | 0603waf1003t5e | 100kohm | C25803 | r0603 | 2 | Passive | R = Resistor |
+| R9 | 0603waf1002t5e | 10kohm | C25804 | r0603 | 2 | Passive | R = Resistor |
+| R10 | 0603waf1002t5e | 10kohm | C25804 | r0603 | 2 | Passive | R = Resistor |
+| R11 | 0603waf3300t5e | 330ohm | C23138 | r0603 | 2 | Passive | R = Resistor |
+| R12 | 0603waf1002t5e | 10kohm | C25804 | r0603 | 2 | Passive | R = Resistor |
+| R13 | 0603waf1002t5e | 10kohm | C25804 | r0603 | 2 | Passive | R = Resistor |
+| R14 | 0603waf4701t5e | 4.7kohm | C23162 | r0603 | 2 | Passive | R = Resistor |
+| R15 | 0603waf4701t5e | 4.7kohm | C23162 | r0603 | 2 | Passive | R = Resistor |
+| R16 | 0603waf1002t5e | 10kohm | C25804 | r0603 | 2 | Passive | R = Resistor |
+| R17 | 0603waf1002t5e | 10kohm | C25804 | r0603 | 2 | Passive | R = Resistor |
+| R21 | 0603waf1003t5e | 100kohm | C25803 | r0603 | 2 | Passive | R = Resistor |
+| R26 | 0603waf5101t5e | 5.1kohm | C23186 | r0603 | 2 | Passive | R = Resistor |
+| R27 | 0603waf5101t5e | 5.1kohm | C23186 | r0603 | 2 | Passive | R = Resistor |
+| R28 | 0603waf2001t5e | 2kohm | C22975 | r0603 | 2 | Passive | R = Resistor |
+| R29 | 0603waf1002t5e | 10kohm | C25804 | r0603 | 2 | Passive | R = Resistor |
+| R30 | 0603waf1001t5e | 1kohm | C21190 | r0603 | 2 | Passive | R = Resistor |
+| R31 | 0603waf1000t5e | 100ohm | C22775 | r0603 | 2 | Passive | R = Resistor |
+| R32 | 0603waf1003t5e | 100kohm | C25803 | r0603 | 2 | Passive | R = Resistor |
+| R33 | 0603waf0000t5e | 0ohm | C21189 | r0603 | 2 | Passive | R = Resistor |
+| R34 | 0603waf1003t5e | 100kohm | 0603WAF1003T5E.1 | r0603 | 2 | Passive | R = Resistor |
+| R35 | 0603waf1003t5e | 100kohm | 0603WAF1003T5E.1 | r0603 | 2 | Passive | R = Resistor |
+| R36 | 0603waf3301t5e | 3.3kohm | 0603WAF3301T5E.1 | r0603 | 2 | Passive | R = Resistor |
+| R37 | 0603waf2201t5e_c4190 | 2.2kohm | 0603WAF2201T5E.1 | r0603 | 2 | Passive | R = Resistor |
+| R38 | 0603waf2201t5e_c4190 | 2.2kohm | 0603WAF2201T5E.1 | r0603 | 2 | Passive | R = Resistor |
+| SW1 | ts-1187a-b-a-b |  | C318884 | sw-smd_4p-l5.1-w5.1-p3.70-ls6.5-tl_h1.5 | 4 | Power button | SW1 = Tactile button |
+| USBC1 | type-c-31-m-12 |  | C165948 | usb-c_smd-type-c-31-m-12_1 | 16 | USB / Charge input | J1 = USB-C receptacle (16P) |
+| U2 | ws2812b |  | C9900011976 | led-smd_4p-l2.0-w1.8-tl | 4 | Light dome | LED = Addressable RGB LED |
+| U3 | ws2812b |  | C9900011976 | led-smd_4p-l2.0-w1.8-tl | 4 | Light dome | LED = Addressable RGB LED |
+| U4 | esp32-c3-mini-1u-n4 |  | C2911374 | wifim-smd_61p-l13.2-w12.5-p0.80 | 61 | MCU | U1 = MCU module (RISC-V, Wi-Fi/BLE) |
+| U5 | pmw3901mb-txqt |  | C9900000235 | cob-28_l6.0-w6.0-p0.65-tl-ep | 29 | Sensor / optical flow | U8 = Optical-flow sensor (SPI, bare COB) |
+| U6 | max17048g+t10 |  | C2682616 | tdfn-8_l2.0-w2.0-p0.50-bl-ep1.2 | 9 | Battery monitor | U6 = Fuel gauge (I2C) |
+| U7 | pcf8574t |  | C398075 | sop-16_l10.3-w7.5-p1.27-ls10.4-bl | 16 | IO expander | U9 = I2C GPIO expander |
+| U8 | icm-42688-p |  | C1850418 | lga-14_l3.0-w2.5-p0.50-tl | 14 | Sensor / IMU | U2 = 6-axis IMU (SPI) |
+| U9 | me6211c18m5g-n |  | C236671 | sot-23-5_l3.0-w1.7-p0.95-ls2.8-br | 5 | Power / 1V8 rail | U10 = 1.8V LDO (PMW3901 VDD) |
+| U10 | tp4056 |  | C9900002169 | esop-8_l4.9-w3.9-p1.27-ls6.0-bl-ep | 9 | Charge | U4 = Li-ion linear charger |
+| U11 | dw01a |  | C841289 | sot-23-6_l2.9-w1.6-p0.95-ls2.8-br | 6 | Protection | U5 = Battery protection controller |
+| U12 | vl53l3cxv0dh/1 |  | C1864163 | opto-smd_12p_vl53l3cxv0dh | 12 | Sensor / ToF | U3 = ToF ranging sensor (I2C)  [DOC SPEC = VL53L4CD] |
+| U13 | ltc2954its8-2#trmpbf |  | LTC2954ITS8-2#TRMPBF.1 | tsot-23-8_l2.9-w1.6-p0.65-ls2.8-bl | 8 | ? | ? = ltc2954its8-2#trmpbf |
